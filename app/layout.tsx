@@ -1,58 +1,11 @@
 import type { Metadata } from "next";
-import {
-  Hind_Siliguri,
-  Noto_Sans_Bengali,
-  Playfair_Display,
-  Inter,
-  Amiri,
-} from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { AudioMount } from "@/components/audio/AudioMount";
 import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
-
-// Bengali Headlines
-const hindSiliguri = Hind_Siliguri({
-  weight: ["500", "600", "700"],
-  subsets: ["bengali", "latin"],
-  display: "swap",
-  variable: "--font-hind-siliguri",
-});
-
-// Bengali Body
-const notoSansBengali = Noto_Sans_Bengali({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["bengali", "latin"],
-  display: "swap",
-  variable: "--font-noto-bengali",
-});
-
-// English Headlines
-const playfairDisplay = Playfair_Display({
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-playfair",
-});
-
-// English Body
-const inter = Inter({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-// Arabic (Hadith/Quran)
-const amiri = Amiri({
-  weight: ["400", "700"],
-  subsets: ["arabic"],
-  display: "swap",
-  variable: "--font-amiri",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -155,7 +108,7 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      className={`${hindSiliguri.variable} ${notoSansBengali.variable} ${playfairDisplay.variable} ${inter.variable} ${amiri.variable} antialiased`}
+      className="antialiased"
     >
       <head>
         {/* 🛡️ Sentinel: Sanitize JSON by escaping < to prevent XSS via dangerouslySetInnerHTML */}

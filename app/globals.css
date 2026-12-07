@@ -93,14 +93,14 @@
   --color-background: var(--color-white-pure);
   --color-foreground: var(--color-charcoal);
 
-  /* Font families */
-  --font-sans: var(--font-noto-bengali), var(--font-inter), system-ui, sans-serif;
-  --font-hind-siliguri: var(--font-hind-siliguri);
-  --font-noto-bengali: var(--font-noto-bengali);
-  --font-noto-sans-bengali: var(--font-noto-bengali);
-  --font-playfair: var(--font-playfair);
-  --font-inter: var(--font-inter);
-  --font-amiri: var(--font-amiri);
+  /* Font families (self-hosted via app/fonts.css + public/fonts) */
+  --font-sans: "Noto Sans Bengali", "Noto Sans Bengali Fallback", "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-hind-siliguri: "Hind Siliguri", "Hind Siliguri Fallback", Arial, sans-serif;
+  --font-noto-bengali: "Noto Sans Bengali", "Noto Sans Bengali Fallback", Arial, sans-serif;
+  --font-noto-sans-bengali: "Noto Sans Bengali", "Noto Sans Bengali Fallback", Arial, sans-serif;
+  --font-playfair: "Playfair Display", "Playfair Display Fallback", Georgia, serif;
+  --font-inter: "Inter", "Inter Fallback", Arial, sans-serif;
+  --font-amiri: "Amiri", "Amiri Fallback", "Times New Roman", serif;
 }
 
 @layer base {
@@ -109,7 +109,7 @@
     color: var(--foreground);
     font-size: 16px;
     line-height: 1.7;
-    font-family: var(--font-noto-bengali), var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-sans);
   }
 }
 

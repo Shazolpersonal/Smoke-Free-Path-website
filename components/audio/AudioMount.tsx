@@ -13,14 +13,9 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { useAudioPlayer } from "./AudioProvider";
 import { AUDIO_CONFIG, A11Y_TEXT } from "./audio-config";
 
 /** `ssr: false` — these components read `window` inside effects. */
-const MemorialModal = dynamic(
-  () => import("./MemorialModal").then((m) => m.MemorialModal),
-  { ssr: false }
-);
 const MiniPlayer = dynamic(
   () => import("./MiniPlayer").then((m) => m.MiniPlayer),
   { ssr: false }
@@ -35,7 +30,6 @@ const ExpandedPlayer = dynamic(
 );
 
 export function AudioMount() {
-  const { hasHeard, hasSkipped, hasDismissed } = useAudioPlayer();
   const [toast, setToast] = useState<string | null>(null);
 
   // Listen for the custom completion event dispatched by AudioProvider.
@@ -62,15 +56,8 @@ export function AudioMount() {
       window.removeEventListener("sfp:audio-completed", onCompleted as EventListener);
   }, []);
 
-  /*
-   * Only ship the MemorialModal bundle if the visitor hasn't yet decided
-   * (heard / skipped / dismissed). Tiny bundle saving for returning users.
-   */
-  const shouldRenderModal = !hasHeard && !hasSkipped && !hasDismissed;
-
   return (
     <>
-      {shouldRenderModal && <MemorialModal />}
       <SkipPill />
       <MiniPlayer />
       {/*

@@ -153,7 +153,6 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   const transcriptLoadedRef = useRef(false);
   const milestonesReachedRef = useRef<Set<number>>(new Set());
   const lastMilestonePersistTimeRef = useRef(0);
-  const modalShownLoggedRef = useRef(false);
 
   /* ----- flags: hydrated from localStorage via useSyncExternalStore ----- */
 
@@ -194,33 +193,16 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   /* ----- uiMode state machine ----- */
   // `userOverride` captures explicit user actions (play, expand, dismiss …).
-  // `modalElapsed` is flipped by the first-visit timer so the computed mode
-  // switches from "hidden" to "modal" without setting state inside an effect
-  // body. This satisfies react-hooks/set-state-in-effect while preserving the
-  // desired delay.
+  // Visitors land directly on the page with the corner audio pill visible
+  // (no blocking first-visit modal popup).
   const [userOverride, setUserOverride] = useState<AudioUiMode | null>(null);
-  const [modalElapsed, setModalElapsed] = useState(false);
   const [transcript, setTranscript] = useState<Transcript | null>(null);
 
   const uiMode: AudioUiMode = useMemo(() => {
     if (userOverride) return userOverride;
     if (hasDismissed) return "hidden";
-    if (hasHeard || hasSkipped) return "pill";
-    return modalElapsed ? "modal" : "hidden";
-  }, [userOverride, modalElapsed, hasHeard, hasSkipped, hasDismissed]);
-
-  /* ----- first-visit modal timer (uses callbacks, not sync setState) ----- */
-  useEffect(() => {
-    if (hasHeard || hasSkipped || hasDismissed || modalElapsed) return;
-    const timer = window.setTimeout(() => {
-      setModalElapsed(true);
-      if (!modalShownLoggedRef.current) {
-        modalShownLoggedRef.current = true;
-        track("audio_modal_shown");
-      }
-    }, AUDIO_CONFIG.modalDelayMs);
-    return () => window.clearTimeout(timer);
-  }, [hasHeard, hasSkipped, hasDismissed, modalElapsed]);
+    return "pill";
+  }, [userOverride, hasDismissed]);
 
   /* ----- audio element event wiring ----- */
   useEffect(() => {

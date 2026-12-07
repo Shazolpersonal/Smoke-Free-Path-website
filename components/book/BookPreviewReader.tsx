@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
@@ -178,6 +178,25 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
   const activeChapter = BOOK_PREVIEW_CHAPTERS.find((c) => c.id === activeId);
   const activeLocked = LOCKED_BOOK_CHAPTERS.find((c) => c.id === activeId);
   const isSos = activeId === "sos-guide";
+
+  // Support direct /book#sos deep links by activating the SOS guide tab
+  useEffect(() => {
+    let timer: number | undefined;
+    const syncSosHash = () => {
+      if (window.location.hash === "#sos") {
+        setActiveId("sos-guide");
+        timer = window.setTimeout(() => {
+          document.getElementById("sos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 320);
+      }
+    };
+    syncSosHash();
+    window.addEventListener("hashchange", syncSosHash);
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      window.removeEventListener("hashchange", syncSosHash);
+    };
+  }, []);
 
   const switchSection = (id: string) => {
     setActiveId(id);
@@ -470,11 +489,12 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
             {isSos && (
               <motion.div
                 key="sos-guide"
+                id="sos"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25, ease: EASE_LUXE }}
-                className="w-full max-w-[74ch] min-w-0 mx-auto space-y-6"
+                className="w-full max-w-[74ch] min-w-0 mx-auto space-y-6 scroll-mt-28"
               >
                 <div className="space-y-2.5">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold font-hind-siliguri ${styles.sosEyebrow}`}>

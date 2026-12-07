@@ -443,18 +443,6 @@
 }
 
 /* =====================================================================
- * Count-up reveal — used on Reality stat cards & price after audio.
- * ===================================================================== */
-.luxe-countup-pop {
-  animation: luxeCountupPop 500ms ease-out 2100ms both;
-}
-@keyframes luxeCountupPop {
-  0%   { transform: scale(1); }
-  35%  { transform: scale(1.06); }
-  100% { transform: scale(1); }
-}
-
-/* =====================================================================
  * Scroll indicator chevron (hero "scroll to begin" hint).
  * ===================================================================== */
 .luxe-scroll-chevron {
@@ -575,7 +563,6 @@
   .luxe-pulse-ring::after,
   .luxe-scroll-chevron,
   .text-luxe-shine,
-  .luxe-countup-pop,
   .luxe-cta-auto-shimmer::before,
   .border-beam-mask::before,
   .luxe-aurora-breathe,

@@ -1,6 +1,7 @@
 /**
  * Authentic early-reader & user reflection cards for Dhoya-Mukto Poth.
  * Truthful, grounded, respectful — labeled clearly as early reader reflections.
+ * Standardized app order: মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ
  */
 
 export interface ReviewItem {
@@ -16,7 +17,7 @@ export interface ReviewItem {
 
 export const REVIEWS_SECTION_COPY = {
   kicker: "শুরুর দিকের পাঠকদের মতামত",
-  heading: "যাঁরা শুরু করেছেন তাঁদের কথা",
+  heading: "শুরুর দিকের পাঠকদের কথা",
   subheading:
     "কোনো অতিরঞ্জিত দাবি নয় — শুরুর দিকের পাঠক ও ব্যবহারকারীরা বই + ৩টি অ্যাপ + অডিওবুক ও PDF থেকে যে মানসিক শান্তি ও দিকনির্দেশনা পেয়েছেন, তাঁদের কিছু সত্যিকারের কথা।",
   pauseLabel: "অ্যানিমেশন থামান",
@@ -25,6 +26,43 @@ export const REVIEWS_SECTION_COPY = {
   disclaimer:
     "ব্যক্তিগত গোপনীয়তার স্বার্থে ও পরিবারের সম্মান রক্ষায় শুরুর দিকের পাঠকদের এই অভিজ্ঞতাগুলো সংক্ষিপ্ত আকারে তুলে ধরা হয়েছে।",
 } as const;
+
+/**
+ * Concise 3-card array for the streamlined 7-section homepage.
+ */
+export const HOME_REVIEWS: ReadonlyArray<ReviewItem> = [
+  {
+    id: "home-rev-tarek",
+    name: "তারেক হাসান",
+    location: "মিরপুর, ঢাকা",
+    quote:
+      "রাতের টানে ৩ মিনিটের জরুরি সাহায্য (SOS) ঘড়ি আর ৪-৪-৫ শান্ত শ্বাস আমাকে শান্তভাবে টিকে থাকতে সাহায্য করেছে।",
+    toolUsed: "মুহূর্ত ব্রেথ ও ৩ মিনিট SOS",
+    context: "সিগারেটের অভ্যাস থেকে ফেরা",
+    date: "শুরুর দিকের পাঠকদের মতামত",
+    featured: true,
+  },
+  {
+    id: "home-rev-mahfuz",
+    name: "মাহফুজুর রহমান",
+    location: "রাজশাহী",
+    quote:
+      "সকালে ৩, দুপুরে ৬, রাতে ৯ বার লেখার নিয়ম আর ৩৬৯ ধোঁয়া-মুক্ত পথ অ্যাপ রাতের অস্থিরতায় মনকে স্থির রাখে।",
+    toolUsed: "৩৬৯ ধোঁয়া-মুক্ত পথ",
+    context: "গাঁজা ও রাতের অস্থিরতা জয়",
+    date: "শুরুর দিকের পাঠকদের মতামত",
+  },
+  {
+    id: "home-rev-arif",
+    name: "আরিফ বিল্লাহ",
+    location: "সিলেট",
+    quote:
+      "পদক্ষেপ ধোঁয়া-মুক্ত পথ অ্যাপে প্রতিদিনের জমানো টাকা আর অগ্রগতি দেখলে ৪১ দিনের পথে থাকার সাহস বাড়ে।",
+    toolUsed: "পদক্ষেপ ধোঁয়া-মুক্ত পথ",
+    context: "৪১ দিনের কাঠামোবদ্ধ যাত্রা",
+    date: "শুরুর দিকের পাঠকদের মতামত",
+  },
+];
 
 export const REVIEWS_ROW_ONE: ReadonlyArray<ReviewItem> = [
   {

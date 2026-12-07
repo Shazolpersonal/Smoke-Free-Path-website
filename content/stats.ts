@@ -2,6 +2,7 @@
  * Verified Statistics & Sources for Bangladesh Tobacco & Substance Use
  * Every statistic carries its verified source and year beside it.
  * Note: Personal cigarette spending is framed strictly as a calculator ("হিসাব করে দেখুন"), never as a research claim.
+ * Note: All Bengali strings use Bengali numerals strictly; cannabis/yaba counts are separate overlapping estimates (never summed).
  */
 
 export interface VerifiedStatItem {
@@ -25,32 +26,32 @@ export interface StatSourceRef {
 export const STAT_SOURCES: readonly StatSourceRef[] = [
   {
     id: "tobacco-atlas",
-    name: "Tobacco Atlas — Bangladesh",
-    year: "2025",
+    name: "Tobacco Atlas — বাংলাদেশ",
+    year: "২০২৫",
     url: "https://tobaccoatlas.org/factsheets/bangladesh/",
   },
   {
     id: "who-gats",
-    name: "WHO Global Adult Tobacco Survey (GATS) Bangladesh",
-    year: "2017",
+    name: "WHO Global Adult Tobacco Survey (GATS) — বাংলাদেশ",
+    year: "২০১৭",
     url: "https://www.who.int/bangladesh/news/detail/19-09-2019-dissemination-of-findings-of-the-global-adult-tobacco-survey-(gats)-bangladesh-2017",
   },
   {
     id: "du-jhu",
     name: "ঢাকা বিশ্ববিদ্যালয় + জনস হপকিন্স গবেষণা",
-    year: "2026",
+    year: "২০২৬",
     url: "https://www.economicsforhealth.org/files/research/1068/clean-economic-cost-of-tobacco-march-3-md2.pdf",
   },
   {
     id: "bmu-dnc",
     name: "BMU / মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর জরিপ",
-    year: "2025 (প্রকাশ: জানুয়ারি ২০২৬)",
+    year: "২০২৫ (প্রকাশ: জানুয়ারি ২০২৬)",
     url: "https://unb.com.bd/category/Bangladesh/82-lakh-users-of-recreational-drugs-in-bangladesh-survey/178108",
   },
   {
     id: "globocan",
-    name: "GLOBOCAN (IARC / WHO) — Bangladesh",
-    year: "2024",
+    name: "GLOBOCAN (IARC / WHO) — বাংলাদেশ",
+    year: "২০২৪",
     url: "https://gco.iarc.who.int/media/globocan/factsheets/populations/50-bangladesh-fact-sheet.pdf",
   },
 ] as const;
@@ -69,7 +70,8 @@ export const TOP_5_STATS: readonly VerifiedStatItem[] = [
     id: "adult-tobacco-users",
     category: "তামাক ব্যবহারকারী",
     number: "৩৫.৩%",
-    label: "তামাক ব্যবহারকারী প্রাপ্তবয়স্ক: ৩৫.৩% — প্রায় ৩ কোটি ৭৮ লাখ (পুরুষ ৪৬.০%, নারী ২৫.২%)",
+    label:
+      "তামাক ব্যবহারকারী প্রাপ্তবয়স্ক: ৩৫.৩% — প্রায় ৩ কোটি ৭৮ লাখ (পুরুষ ৪৬.০%, নারী ২৫.২%)",
     source: "WHO GATS (সর্বশেষ জাতীয় জরিপ)",
     year: "২০১৭",
     sourceUrl:
@@ -92,7 +94,7 @@ export const TOP_5_STATS: readonly VerifiedStatItem[] = [
     category: "মাদক ব্যবহারকারী",
     number: "৮১,৯৪,৬০৫ জন",
     label:
-      "সব ধরনের মাদক ব্যবহারকারী: ৮১,৯৪,৬০৫ জন (জনসংখ্যার ৪.৮৮%) — গাঁজা প্রায় ৬১ লাখ, ইয়াবা প্রায় ২৩ লাখ",
+      "সব ধরনের মাদক ব্যবহারকারী: ৮১,৯৪,৬০৫ জন (জনসংখ্যার ৪.৮৮%) — আলাদা আলাদা হিসাবে গাঁজা প্রায় ৬১ লাখ ও ইয়াবা প্রায় ২৩ লাখ (একজন একাধিক মাদক ব্যবহার করতে পারেন, তাই আলাদা হিসাব যোগ করা হয় না)",
     source: "BMU / মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর জরিপ (প্রকাশ: জানুয়ারি ২০২৬)",
     year: "২০২৫",
     sourceUrl:
@@ -174,7 +176,8 @@ export const VERIFIED_STATS: readonly VerifiedStatItem[] = [
     id: "health-sector-cost",
     category: "স্বাস্থ্য খাতের ক্ষতি",
     number: "৭৩,০৬৩ কোটি টাকা",
-    label: "স্বাস্থ্য খাতের ক্ষতি (সরাসরি চিকিৎসা ৩০,৭৭১ কোটি + কর্মক্ষমতা হারানো ৪২,২৯২ কোটি টাকা)",
+    label:
+      "স্বাস্থ্য খাতের ক্ষতি (সরাসরি চিকিৎসা ৩০,৭৭১ কোটি + কর্মক্ষমতা হারানো ৪২,২৯২ কোটি টাকা)",
     source: "ঢাকা বিশ্ববিদ্যালয় + জনস হপকিন্স",
     year: "২০২৬",
     sourceUrl:
@@ -191,25 +194,27 @@ export const VERIFIED_STATS: readonly VerifiedStatItem[] = [
   {
     id: "cheap-cigarette-pack",
     category: "কম দামের প্যাকেট",
-    number: "৬২ টাকা",
-    label: "কম দামের সিগারেট প্যাকেট (১০ শলাকা)",
+    number: "৳৬২ (১০ শলাকা)",
+    label: "কম দামের সিগারেট ১০ শলাকার প্যাকেট ৳৬২ — সে হিসাবে ২০ শলাকা = ৳১২৪",
     source: "জাতীয় রাজস্ব বোর্ড (NBR)",
     year: "২০২৬–২৭ অর্থবছর",
   },
   {
     id: "annual-pack-calculator",
     category: "বছরের হিসাব (ক্যালকুলেটর)",
-    number: "৪৫,২৬০–৫১,১০০ টাকা",
-    label: "হিসাব করে দেখুন: দিনে ১ প্যাকেট সিগারেটে বছরে খরচ প্রায় ৪৫,২৬০–৫১,১০০ টাকা",
+    number: "৳৪৫,২৬০ / ৳৫১,১০০",
+    label:
+      "হিসাব করে দেখুন: ১ প্যাকেট = ২০ শলাকা, ৳১২৪/দিন, বছরে ৳৪৫,২৬০ (সরকারি দামে) / ৳৫১,১০০ (খুচরা, প্রতি শলাকা ৳৭)",
     source: "ব্যক্তিগত খরচের হিসাব (গবেষণা নয়)",
     year: "২০২৬",
     isCalculator: true,
   },
   {
     id: "cannabis-users",
-    category: "গাঁজা ব্যবহারকারী",
+    category: "গাঁজা ব্যবহারকারী (আলাদা হিসাব)",
     number: "৬০,৭৯,৯১৪ জন",
-    label: "বাংলাদেশে গাঁজা ব্যবহারকারীর আনুমানিক সংখ্যা (প্রায় ৬১ লাখ)",
+    label:
+      "বাংলাদেশে গাঁজা ব্যবহারকারীর আলাদা আনুমানিক হিসাব (প্রায় ৬১ লাখ; একাধিক মাদক ব্যবহারকারীরা এতে ওভারল্যাপ হতে পারেন)",
     source: "BMU / মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর জরিপ (প্রকাশ: জানুয়ারি ২০২৬)",
     year: "২০২৫",
     sourceUrl:
@@ -217,9 +222,10 @@ export const VERIFIED_STATS: readonly VerifiedStatItem[] = [
   },
   {
     id: "yaba-users",
-    category: "ইয়াবা ব্যবহারকারী",
+    category: "ইয়াবা ব্যবহারকারী (আলাদা হিসাব)",
     number: "২২,৯২,৭০৫ জন",
-    label: "বাংলাদেশে ইয়াবা ব্যবহারকারীর আনুমানিক সংখ্যা (প্রায় ২৩ লাখ)",
+    label:
+      "বাংলাদেশে ইয়াবা ব্যবহারকারীর আলাদা আনুমানিক হিসাব (প্রায় ২৩ লাখ; একাধিক মাদক ব্যবহারকারীরা এতে ওভারল্যাপ হতে পারেন)",
     source: "BMU / মাদকদ্রব্য নিয়ন্ত্রণ অধিদপ্তর জরিপ (প্রকাশ: জানুয়ারি ২০২৬)",
     year: "২০২৫",
     sourceUrl:
@@ -300,6 +306,7 @@ export const healthStats = {
   quitAttemptPercent: 44.9,
   quitSuccessPercent: 5.5,
   cheapPackPriceBdt: 62,
+  dailyPack20Bdt: 124,
   calculatorAnnualMinBdt: 45260,
   calculatorAnnualMaxBdt: 51100,
 } as const;

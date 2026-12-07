@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useRef, useState, useSyncExternalStore } from "react";
 import {
   motion,
-  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -295,64 +294,15 @@ export function BlurTextReveal({
 }
 
 /* =====================================================================
- * 5. NumberTicker — Smooth viewport-triggered Bengali/ASCII ticker
+ * 5. NumberTicker — Static immediate number display (count-up disabled)
  * ===================================================================== */
 export function NumberTicker({
   displayText,
-  duration = 1900,
   className,
 }: {
   displayText: string;
   duration?: number;
   className?: string;
 }) {
-  const shouldReduceMotion = useReducedMotion();
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-8% 0px" });
-  const parsed = extractFirstNumber(displayText);
-  const [current, setCurrent] = useState<number>(0);
-
-  useEffect(() => {
-    if (!parsed || !isInView || shouldReduceMotion) return;
-
-    let raf = 0;
-    let startTime: number | null = null;
-    const target = parsed.value;
-
-    const tick = (now: number) => {
-      if (startTime === null) startTime = now;
-      const progress = Math.min((now - startTime) / duration, 1);
-      // easeOutQuart
-      const eased = 1 - Math.pow(1 - progress, 4);
-      setCurrent(Math.round(eased * target));
-      if (progress < 1) {
-        raf = window.requestAnimationFrame(tick);
-      }
-    };
-
-    raf = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(raf);
-  }, [isInView, shouldReduceMotion, duration, parsed?.value]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!parsed || shouldReduceMotion || !isInView) {
-    return (
-      <span ref={ref} className={className}>
-        {displayText}
-      </span>
-    );
-  }
-
-  const shownNum = parsed.hasBengaliDigits
-    ? toBnNumberString(current, parsed.hasGrouping)
-    : parsed.hasGrouping
-      ? current.toLocaleString("en-US")
-      : String(current);
-
-  return (
-    <span ref={ref} className={className}>
-      {parsed.prefix}
-      {shownNum}
-      {parsed.suffix}
-    </span>
-  );
+  return <span className={className}>{displayText}</span>;
 }

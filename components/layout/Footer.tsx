@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ShareBar } from "@/components/ui/ShareBar";
 import {
+  SITE_URL,
   WHATSAPP_NUMBER,
   SUPPORT_EMAIL,
   toIntlBdPhone,
@@ -14,9 +16,9 @@ export function Footer() {
   ];
 
   const resourcesLinks = [
-    { href: "/#faq", label: "FAQ" },
+    { href: "/faq", label: "FAQ" },
     { href: "/install-guide", label: "ইনস্টল ও ব্যবহার গাইড" },
-    { href: "/#story", label: "আমাদের গল্প" },
+    { href: "/story", label: "আমাদের গল্প" },
     { href: "/contact", label: "যোগাযোগ" },
   ];
 
@@ -178,6 +180,16 @@ export function Footer() {
               </li>
             </ul>
           </div>
+        </div>
+
+        {/* Share Bar */}
+        <div className="pt-8 pb-8 border-t border-gold-royal/20 flex justify-center">
+          <ShareBar
+            tone="dark"
+            url={SITE_URL}
+            message="নেশা ছাড়া যায়। পথটা জানলেই হয়। — ধোঁয়া-মুক্ত পথ"
+            className="justify-center"
+          />
         </div>
 
         {/* Bottom Bar */}

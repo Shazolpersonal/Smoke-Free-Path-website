@@ -6,7 +6,8 @@ import { motion } from "framer-motion";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { CopyNumberButton } from "@/components/ui";
+import { CopyNumberButton, IslamicQuote } from "@/components/ui";
+import { copyBn } from "@/content";
 import { submitOrder, OrderData } from "@/lib/order";
 import {
   BKASH_NUMBER,
@@ -499,6 +500,36 @@ export default function GiftPage() {
           </form>
         </div>
       </div>
+
+      {/* Religious Trust Section (moved from homepage) */}
+      <section
+        aria-labelledby="gift-islamic-heading"
+        className="max-w-3xl mx-auto mt-12 rounded-3xl bg-white-pure/95 border border-gold-royal/30 p-6 sm:p-10 shadow-luxe-md text-center space-y-6"
+      >
+        <div className="flex justify-center">
+          <span
+            className="text-2xl text-gold-bronze font-amiri select-none"
+            lang="ar"
+            dir="rtl"
+          >
+            ﷽
+          </span>
+        </div>
+        <h2
+          id="gift-islamic-heading"
+          className="text-2xl sm:text-3xl font-bold text-emerald-deep font-hind-siliguri leading-[1.3]"
+        >
+          {copyBn.islamic.heading}
+        </h2>
+        <IslamicQuote
+          arabic={copyBn.islamic.arabicQuote}
+          translation={copyBn.islamic.translation}
+          source={copyBn.islamic.source}
+        />
+        <p className="text-base sm:text-lg text-charcoal/90 font-noto-bengali leading-[1.85] whitespace-pre-line max-w-[60ch] mx-auto text-left sm:text-center">
+          {copyBn.islamic.body}
+        </p>
+      </section>
     </div>
   );
 }

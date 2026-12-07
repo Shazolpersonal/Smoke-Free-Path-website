@@ -67,12 +67,12 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
               </span>
               <motion.span
                 className={cn(
-                  "flex-shrink-0 w-9 h-9 rounded-full",
-                  "flex items-center justify-center text-xl",
+                  "flex-shrink-0 w-10 h-10 rounded-full",
+                  "flex items-center justify-center text-xl font-bold",
                   "border transition-colors duration-300",
                   isOpen
-                    ? "bg-gold-royal text-white-pure border-gold-royal shadow-gold-glow-soft"
-                    : "bg-emerald-deep/5 text-emerald-deep border-emerald-deep/20",
+                    ? "bg-gold-royal text-charcoal border-gold-royal shadow-gold-glow-soft"
+                    : "bg-emerald-deep/8 text-emerald-deep border-emerald-deep/25",
                 )}
                 animate={{ rotate: isOpen ? 45 : 0 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -95,7 +95,7 @@ export function FAQAccordion({ items, className }: FAQAccordionProps) {
                   }}
                   className="overflow-hidden"
                 >
-                  <div className="pl-6 pr-5 pb-5 text-charcoal/80 leading-relaxed border-t border-emerald-deep/10 pt-4 font-noto-bengali">
+                  <div className="pl-6 pr-5 pb-6 text-base text-charcoal/90 leading-[1.75] border-t border-emerald-deep/10 pt-4 font-noto-bengali">
                     {item.answer}
                   </div>
                 </motion.div>

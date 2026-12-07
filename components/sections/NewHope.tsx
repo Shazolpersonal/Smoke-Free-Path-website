@@ -40,14 +40,14 @@ export function NewHope() {
               aria-hidden="true"
               className="w-1.5 h-1.5 rounded-full bg-gold-royal"
             />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-glow font-inter">
+            <span className="text-xs font-bold text-gold-glow font-hind-siliguri tracking-normal">
               নতুন সূর্যোদয়
             </span>
           </span>
         </motion.div>
 
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-white-pure text-center mb-8 font-hind-siliguri leading-[1.2] tracking-tight"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-white-pure text-center mb-6 font-hind-siliguri leading-[1.25]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -57,7 +57,7 @@ export function NewHope() {
         </motion.h2>
 
         <motion.p
-          className="text-xl md:text-2xl text-white-pure/85 text-center mb-10 font-noto-bengali leading-relaxed max-w-3xl mx-auto"
+          className="text-lg md:text-2xl text-ink-on-dark text-center mb-10 font-noto-bengali leading-[1.75] max-w-[60ch] mx-auto"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -67,7 +67,7 @@ export function NewHope() {
         </motion.p>
 
         <motion.p
-          className="text-lg md:text-xl text-gold-glow font-semibold text-center mb-8 font-noto-bengali"
+          className="text-lg md:text-xl text-gold-glow font-semibold text-center mb-8 font-noto-bengali leading-[1.6]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -107,22 +107,22 @@ export function NewHope() {
                 aria-hidden="true"
                 className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-gold-soft via-gold-royal to-gold-soft opacity-40 group-hover:opacity-100 transition-opacity duration-500"
               />
-              <p className="text-lg text-white-pure/90 font-noto-bengali leading-relaxed pl-3">
+              <p className="text-base md:text-lg text-ink-on-dark font-noto-bengali leading-[1.75] pl-3">
                 {pillar}
               </p>
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.p
-          className="text-2xl md:text-3xl lg:text-[2.3rem] text-center font-bold font-hind-siliguri text-gold-gradient tracking-tight"
+        <motion.h3
+          className="text-2xl md:text-3xl lg:text-[2.25rem] text-center font-bold font-hind-siliguri text-gold-gradient leading-[1.35]"
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.85, delay: 0.55, ease: EASE_LUXE }}
         >
           {copyBn.newHope.closing}
-        </motion.p>
+        </motion.h3>
       </div>
     </SectionWrapper>
   );

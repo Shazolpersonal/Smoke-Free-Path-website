@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ShareBar } from "@/components/ui/ShareBar";
 import { SITE_URL } from "@/lib/config";
 
@@ -8,15 +9,16 @@ export const metadata = {
 
 export default function ThankYouPage() {
   return (
-    <div className="flex justify-center items-center py-12 px-4">
-      <div className="max-w-3xl w-full bg-white-pure rounded-2xl p-8 md:p-12 shadow-xl border border-gold-royal/20">
-        <div className="text-center mb-12">
-          <div className="w-20 h-20 bg-emerald-deep/10 text-emerald-deep rounded-full flex items-center justify-center mx-auto mb-6">
+    <div className="bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,var(--color-white-pure)_100%)] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8 flex items-center justify-center">
+      <div className="max-w-3xl w-full bg-white-pure rounded-3xl p-6 sm:p-8 md:p-12 shadow-luxe-lg border border-gold-royal/25">
+        <div className="text-center mb-10">
+          <div className="w-20 h-20 bg-emerald-deep/10 text-emerald-deep rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald-deep/20">
             <svg
               className="w-10 h-10"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <path
                 strokeLinecap="round"
@@ -26,52 +28,56 @@ export default function ThankYouPage() {
               />
             </svg>
           </div>
-          <h1 className="text-4xl font-bold text-charcoal mb-4 font-hind-siliguri">
+          <h1 className="text-3xl md:text-4xl font-bold text-emerald-deep mb-3 font-hind-siliguri leading-snug">
             ধন্যবাদ!
           </h1>
-          <p className="text-xl text-charcoal/80 font-noto-sans-bengali">
-            আপনার যাত্রা শুরু হয়ে গেছে।
+          <p className="text-lg md:text-xl text-charcoal/90 font-noto-bengali leading-relaxed">
+            আপনার মুক্তির যাত্রা শুরু হয়ে গেছে।
           </p>
         </div>
 
-        <div className="bg-charcoal/5 p-8 rounded-xl mb-12">
-          <h2 className="text-2xl font-bold text-charcoal mb-6 font-hind-siliguri border-b border-charcoal/10 pb-4">
+        <div className="bg-cream-parchment/65 p-6 md:p-8 rounded-2xl border border-emerald-deep/12 mb-10">
+          <h2 className="text-2xl font-bold text-emerald-deep mb-6 font-hind-siliguri border-b border-emerald-deep/12 pb-3">
             পরবর্তী ধাপ:
           </h2>
-          <ul className="space-y-4 font-noto-sans-bengali text-lg text-charcoal/90">
-            <li className="flex items-center gap-3">
-              <span className="text-emerald-deep">✅</span> পেমেন্ট গৃহীত হয়েছে
+          <ul className="space-y-4 font-noto-bengali text-base md:text-lg leading-[1.75] text-charcoal/90">
+            <li className="flex items-start gap-3">
+              <span className="text-emerald-deep shrink-0" aria-hidden="true">✅</span>
+              <span>আপনার অর্ডার ও পেমেন্ট তথ্য গৃহীত হয়েছে</span>
             </li>
-            <li className="flex items-center gap-3">
-              <span className="text-gold-royal">⏳</span> যাচাইকরণ চলছে (৬ ঘণ্টার মধ্যে)
+            <li className="flex items-start gap-3">
+              <span className="text-gold-bronze shrink-0" aria-hidden="true">⏳</span>
+              <span>লেনদেন যাচাই করা হচ্ছে (সাধারণত ৬ ঘণ্টার মধ্যে)</span>
             </li>
-            <li className="flex items-center gap-3">
-              <span>📧</span> ইমেইলে ডাউনলোড লিংক পাঠানো হবে
+            <li className="flex items-start gap-3">
+              <span className="shrink-0" aria-hidden="true">📧</span>
+              <span>ইমেইলে ৩টি অ্যাপ + অফলাইন ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF-এর ডাউনলোড লিংক পাঠানো হবে</span>
             </li>
-            <li className="flex items-center gap-3">
-              <span>📱</span> ইনস্টল করুন এবং যাত্রা শুরু করুন
+            <li className="flex items-start gap-3">
+              <span className="shrink-0" aria-hidden="true">📱</span>
+              <span>ফোন বা কম্পিউটারে সেটআপ করে ৪১ দিনের মুক্তির যাত্রা শুরু করুন</span>
             </li>
           </ul>
         </div>
 
-        <div className="text-center border-t border-charcoal/10 pt-8">
+        <div className="text-center border-t border-emerald-deep/12 pt-8">
           <h3 className="text-xl font-bold text-charcoal mb-6 font-hind-siliguri">
-            বন্ধুদের জানিয়ে দিন
+            প্রিয়জন বা বন্ধুদের জানিয়ে দিন
           </h3>
           <div className="flex justify-center mb-8">
             <ShareBar
               url={SITE_URL}
-              message="আমি একটি অসাধারণ জিনিস খুঁজে পেয়েছি যা ধূমপান ছাড়তে সাহায্য করতে পারে। যদি আপনি বা আপনার পরিচিত কেউ ধূমপায়ী হন, এটি দেখুন:"
+              message="আমি একটি অসাধারণ পূর্ণাঙ্গ সিস্টেম (৩টি অ্যাপ + ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও অডিওবুক) খুঁজে পেয়েছি যা সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা ছাড়তে সাহায্য করে। যদি আপনি বা আপনার পরিচিত কেউ মুক্তি চান, এটি দেখুন:"
             />
           </div>
-          <div className="text-charcoal/60 text-sm font-noto-sans-bengali space-y-2">
+          <div className="text-ink-muted text-base font-noto-bengali space-y-2 leading-relaxed">
             <p>
-              সাহায্য দরকার?{" "}
-              <a href="/contact" className="text-emerald-deep hover:underline">
-                WhatsApp এ মেসেজ দিন
-              </a>
+              সাহায্য প্রয়োজন?{" "}
+              <Link href="/contact" className="text-emerald-deep font-bold hover:underline inline-flex items-center min-h-[44px] py-1">
+                যোগাযোগ পেজে মেসেজ দিন
+              </Link>
             </p>
-            <p>ইমেইল পাননি? স্প্যাম ফোল্ডার চেক করুন</p>
+            <p>ইমেইল খুঁজে পাচ্ছেন না? অনুগ্রহ করে স্প্যাম বা প্রমোশনস ফোল্ডার দেখে নিন।</p>
           </div>
         </div>
       </div>

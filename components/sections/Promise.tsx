@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Shield, CheckCircle2 } from "lucide-react";
-import { SectionWrapper, CTAButton } from "@/components/ui";
+import { SectionWrapper, CTAButton, BorderBeam } from "@/components/ui";
 import { copyBn } from "@/content";
 import { EASE_LUXE, SPRING_SOFT } from "@/lib/motion";
 
@@ -28,19 +28,19 @@ export function Promise() {
           transition={SPRING_SOFT}
         >
           <div className="relative">
-            {/* Glow halo */}
+            {/* Glow halo + Metallic Shine Shield */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 -m-4 rounded-full bg-gold-royal/30 blur-2xl"
+              className="absolute inset-0 -m-4 rounded-full bg-gold-royal/30 blur-2xl luxe-aurora-breathe"
             />
-            <div className="relative p-6 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_100%)] rounded-full border-2 border-gold-soft shadow-gold-glow">
-              <Shield className="w-14 h-14 text-white-pure" strokeWidth={2} />
+            <div className="relative p-6 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_100%)] rounded-full border-2 border-gold-soft shadow-gold-glow luxe-cta-shimmer luxe-cta-auto-shimmer">
+              <Shield className="w-14 h-14 text-charcoal" strokeWidth={2} />
             </div>
           </div>
         </motion.div>
 
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-emerald-deep mb-4 font-hind-siliguri tracking-tight leading-tight"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-emerald-deep mb-4 font-hind-siliguri leading-[1.25]"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -50,7 +50,7 @@ export function Promise() {
         </motion.h2>
 
         <motion.h3
-          className="text-xl md:text-2xl text-gold-royal font-semibold mb-12 font-noto-bengali"
+          className="text-xl md:text-2xl text-gold-bronze font-bold mb-12 font-hind-siliguri"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -73,13 +73,14 @@ export function Promise() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2, ease: EASE_LUXE }}
         >
-          {/* Top accent bar */}
+          {/* Top accent bar & Gold Border Beam */}
+          <BorderBeam tone="gold" className="opacity-55" />
           <span
             aria-hidden="true"
             className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-gold-royal to-transparent"
           />
 
-          <p className="text-lg text-charcoal/80 mb-8 whitespace-pre-line font-noto-bengali leading-relaxed">
+          <p className="text-lg text-charcoal/90 mb-8 whitespace-pre-line font-noto-bengali leading-[1.8] max-w-[65ch]">
             {copyBn.promise.intro}
           </p>
 
@@ -110,7 +111,7 @@ export function Promise() {
                     <CheckCircle2 className="w-4 h-4" strokeWidth={2.4} />
                   </span>
                 </span>
-                <span className="text-lg text-charcoal/90 font-noto-bengali leading-relaxed">
+                <span className="text-lg text-charcoal/90 font-noto-bengali leading-[1.75]">
                   {benefit.replace("✓ ", "")}
                 </span>
               </motion.li>
@@ -126,7 +127,7 @@ export function Promise() {
             <h4 className="font-bold text-lg text-emerald-deep mb-4 font-hind-siliguri pl-2">
               {copyBn.promise.whyHeading}
             </h4>
-            <p className="text-charcoal/80 whitespace-pre-line text-base leading-relaxed font-noto-bengali pl-2">
+            <p className="text-charcoal/90 whitespace-pre-line text-base md:text-[1.0625rem] leading-[1.8] font-noto-bengali pl-2 max-w-[65ch]">
               {copyBn.promise.whyBody}
             </p>
           </div>
@@ -141,7 +142,7 @@ export function Promise() {
           <CTAButton
             variant="luxe"
             href="/policy/refund"
-            className="font-noto-bengali"
+            className="font-hind-siliguri"
           >
             {copyBn.promise.cta}
           </CTAButton>

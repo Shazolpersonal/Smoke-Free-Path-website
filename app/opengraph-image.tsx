@@ -6,28 +6,35 @@ export const dynamic = "force-static";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 export const alt =
-  "ধোঁয়া-মুক্ত পথ - তিনটি অ্যাপ। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা।";
+  "ধোঁয়া-মুক্ত পথ - ৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।";
+
+async function loadGoogleFont(url: string): Promise<ArrayBuffer | null> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const css = await res.text();
+    const match = css.match(/src: url\((.+?)\) format/);
+    if (!match) return null;
+    const fontRes = await fetch(match[1]);
+    if (!fontRes.ok) return null;
+    return await fontRes.arrayBuffer();
+  } catch {
+    return null;
+  }
+}
 
 export default async function Image() {
   // Fetch a Bengali font so the PNG renders Bangla correctly (next/og
-  // has no Bengali glyphs in its default font).
-  const hindSiliguriData = await fetch(
-    "https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@700&display=swap"
-  ).then(async (res) => {
-    const css = await res.text();
-    const match = css.match(/src: url\((.+?)\) format/);
-    if (!match) return null;
-    return fetch(match[1]).then((r) => r.arrayBuffer());
-  });
-
-  const notoBengaliData = await fetch(
-    "https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500&display=swap"
-  ).then(async (res) => {
-    const css = await res.text();
-    const match = css.match(/src: url\((.+?)\) format/);
-    if (!match) return null;
-    return fetch(match[1]).then((r) => r.arrayBuffer());
-  });
+  // has no Bengali glyphs in its default font). Wrapped in try/catch so
+  // offline static export builds degrade gracefully.
+  const [hindSiliguriData, notoBengaliData] = await Promise.all([
+    loadGoogleFont(
+      "https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@700&display=swap"
+    ),
+    loadGoogleFont(
+      "https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500&display=swap"
+    ),
+  ]);
 
   const fonts: Array<{
     name: string;
@@ -208,7 +215,7 @@ export default async function Image() {
               fontWeight: 500,
             }}
           >
-            ৩টি অ্যাপ • ৪১ দিনের যাত্রা • সারাজীবনের স্বাধীনতা
+            ৩টি অ্যাপ + ইন্টারঅ্যাক্টিভ বই ও অডিওবুক • ৪১ দিনের যাত্রা
           </span>
           <div
             style={{

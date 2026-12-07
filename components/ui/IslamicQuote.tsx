@@ -23,14 +23,19 @@ export function IslamicQuote({
   return (
     <div
       className={cn(
-        "relative p-8 md:p-14 rounded-2xl text-center",
-        "bg-white-pure shadow-luxe-md",
-        "border-2 border-gold-royal/40",
+        "relative p-8 md:p-14 rounded-2xl text-center overflow-hidden",
+        "bg-white-pure shadow-luxe-lg",
+        "border-2 border-gold-royal/45",
         className,
       )}
       role="figure"
       aria-label="ইসলামিক উদ্ধৃতি"
     >
+      {/* Subtle reverent golden aura behind sacred text */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_35%,rgba(212,160,23,0.10)_0%,transparent_75%)]"
+      />
       {/* Corner ornaments — decorative only */}
       <CornerOrnament
         className="absolute top-2 left-2"
@@ -51,7 +56,7 @@ export function IslamicQuote({
 
       {/* Arabic Quote */}
       <p
-        className="relative text-3xl md:text-4xl font-amiri text-gold-royal mb-8 leading-[2] tracking-wide"
+        className="relative text-2xl md:text-4xl font-amiri text-gold-bronze mb-8 leading-[2.0]"
         lang="ar"
         dir="rtl"
       >
@@ -64,12 +69,12 @@ export function IslamicQuote({
       </div>
 
       {/* Bengali Translation */}
-      <p className="relative text-lg md:text-xl text-charcoal mb-4 leading-relaxed font-noto-bengali">
+      <p className="relative text-lg md:text-xl text-charcoal mb-4 leading-[1.8] font-noto-bengali max-w-[60ch] mx-auto">
         {translation}
       </p>
 
       {/* Source Citation */}
-      <p className="relative text-sm md:text-base text-emerald-deep font-semibold font-hind-siliguri">
+      <p className="relative text-base text-emerald-deep font-semibold font-hind-siliguri">
         {source}
       </p>
     </div>

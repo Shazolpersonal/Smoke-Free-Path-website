@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { CopyNumberButton } from "@/components/ui";
 import { submitOrder, OrderData } from "@/lib/order";
 import {
   BKASH_NUMBER,
@@ -92,28 +94,40 @@ export default function CheckoutPage() {
   const locked = status.kind === "success";
 
   return (
-    <div className="bg-[#f4f1ea] min-h-screen py-24 px-4 md:px-8">
-      <div className="max-w-3xl mx-auto bg-white-pure rounded-2xl shadow-xl overflow-hidden border border-gold-royal/20">
-        <div className="bg-charcoal text-white-pure p-8 md:p-12 text-center relative">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-deep/20 to-transparent pointer-events-none"></div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 font-hind-siliguri relative z-10">
+    <div className="bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,var(--color-white-pure)_100%)] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">
+      <div className="max-w-3xl mx-auto bg-white-pure rounded-3xl shadow-luxe-lg overflow-hidden border border-gold-royal/25">
+        <div className="bg-[linear-gradient(135deg,var(--color-emerald-abyss)_0%,var(--color-emerald-night)_100%)] text-ink-on-dark p-8 md:p-12 text-center relative border-b border-gold-royal/25">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,160,23,0.14),transparent_60%)] pointer-events-none" />
+          <h1 className="text-3xl md:text-4xl font-bold mb-3 font-hind-siliguri text-ink-on-dark relative z-10 leading-snug">
             নিরাপদ চেকআউট
           </h1>
-          <p className="text-lg text-white-pure/80 font-noto-sans-bengali relative z-10">
-            তিনটি অ্যাপ। সারাজীবনের অ্যাক্সেস। মাত্র ৳৩৬৯।
+          <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
+            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF — একত্রে মাত্র ৳৩৬৯।
           </p>
         </div>
 
-        <div className="p-8 md:p-12">
+        <div className="p-6 sm:p-8 md:p-12">
+          {/* Bundle Contents Summary */}
+          <div className="mb-8 rounded-2xl border border-emerald-deep/15 bg-cream-parchment/70 p-5 md:p-6">
+            <p className="text-base font-bold text-emerald-deep font-hind-siliguri leading-[1.65] mb-3">
+              এই ৳৩৬৯ বান্ডেলে যা যা পাচ্ছেন (একবার পেমেন্ট, সারাজীবনের অ্যাক্সেস):
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
+              <li>✅ ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, পদক্ষেপ, ৩৬৯)</li>
+              <li>✅ ১৫ অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA)</li>
+              <li>✅ ১৬৩ MB বাংলা অডিওবুক (৩১টি অডিও ট্র্যাক)</li>
+              <li>✅ প্রিন্টেবল PDF + ৪১ দিনের ৩-৬-৯ ডায়েরি ও ওয়ার্কবুক</li>
+            </ul>
+          </div>
           {/* Global status banners (appear above the form) */}
           {status.kind === "success" && (
             <div
               role="status"
               aria-live="polite"
-              className="mb-8 rounded-xl border-2 border-emerald-deep bg-emerald-deep/5 p-6 text-center"
+              className="mb-8 rounded-2xl border-2 border-emerald-deep bg-emerald-deep/5 p-6 text-center"
             >
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-deep/15 text-emerald-deep">
-                <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -125,24 +139,24 @@ export default function CheckoutPage() {
               <h2 className="mb-2 text-2xl font-bold text-emerald-deep font-hind-siliguri">
                 অর্ডার গৃহীত হয়েছে ✨
               </h2>
-              <p className="mb-4 text-charcoal/80 font-noto-sans-bengali">
+              <p className="mb-4 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
                 {status.message}
               </p>
               {status.orderId && (
-                <p className="mb-4 text-xs font-mono text-charcoal/50">
+                <p className="mb-4 text-xs font-mono text-ink-muted">
                   Order ID: {status.orderId}
                 </p>
               )}
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
                 <Link
                   href="/thank-you"
-                  className="inline-block rounded-xl bg-emerald-deep px-6 py-3 font-bold text-white-pure transition-all hover:shadow-lg hover:shadow-emerald-deep/30 hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
                 >
                   পরবর্তী ধাপ দেখুন →
                 </Link>
                 <Link
                   href="/"
-                  className="inline-block rounded-xl border-2 border-charcoal/20 px-6 py-3 font-bold text-charcoal transition-all hover:border-emerald-deep hover:text-emerald-deep"
+                  className="inline-flex items-center justify-center min-h-[44px] rounded-xl border-2 border-emerald-deep/25 px-6 py-3 font-bold font-hind-siliguri text-charcoal transition-all hover:border-emerald-deep hover:text-emerald-deep"
                 >
                   হোমে ফিরে যান
                 </Link>
@@ -154,15 +168,15 @@ export default function CheckoutPage() {
             <div
               role="alert"
               aria-live="assertive"
-              className="mb-8 rounded-xl border-2 border-red-alert bg-red-alert/5 p-5 text-center"
+              className="mb-8 rounded-2xl border-2 border-red-alert bg-red-alert/5 p-5 text-center"
             >
-              <p className="font-bold text-red-alert font-noto-sans-bengali">
+              <p className="font-bold text-base text-red-alert font-noto-bengali">
                 ⚠️ {status.message}
               </p>
               <button
                 type="button"
                 onClick={() => setStatus({ kind: "idle" })}
-                className="mt-3 text-sm font-bold text-emerald-deep underline hover:text-emerald-deep/80"
+                className="mt-3 inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-sm font-bold font-hind-siliguri text-emerald-deep underline hover:text-emerald-bright"
               >
                 বন্ধ করুন
               </button>
@@ -175,13 +189,13 @@ export default function CheckoutPage() {
           >
             {/* 1. Basic Info */}
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-charcoal font-hind-siliguri border-b border-charcoal/10 pb-2">
+              <h2 className="text-2xl font-bold text-emerald-deep font-hind-siliguri border-b border-emerald-deep/12 pb-3">
                 ১. আপনার তথ্য
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-bold text-charcoal mb-2 font-noto-sans-bengali">
+                  <label htmlFor="name" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
                     আপনার নাম
                   </label>
                   <input
@@ -190,20 +204,20 @@ export default function CheckoutPage() {
                     disabled={busy}
                     aria-invalid={errors.name ? "true" : "false"}
                     aria-describedby={errors.name ? "name-error" : undefined}
-                    className={`w-full px-4 py-3 rounded-xl border ${
+                    className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                       errors.name
                         ? "border-red-alert bg-red-alert/5"
-                        : "border-charcoal/20 bg-charcoal/5"
-                    } focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
+                        : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
+                    } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="আপনার পুরো নাম"
                   />
                   {errors.name && (
-                    <p id="name-error" className="text-red-alert text-sm mt-1">{errors.name.message}</p>
+                    <p id="name-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.name.message}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-bold text-charcoal mb-2 font-noto-sans-bengali">
+                  <label htmlFor="email" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
                     ইমেইল ঠিকানা
                   </label>
                   <input
@@ -212,21 +226,21 @@ export default function CheckoutPage() {
                     disabled={busy}
                     aria-invalid={errors.email ? "true" : "false"}
                     aria-describedby={errors.email ? "email-error" : undefined}
-                    className={`w-full px-4 py-3 rounded-xl border ${
+                    className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                       errors.email
                         ? "border-red-alert bg-red-alert/5"
-                        : "border-charcoal/20 bg-charcoal/5"
-                    } focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
+                        : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
+                    } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="example@email.com"
                     type="email"
                   />
                   {errors.email && (
-                    <p id="email-error" className="text-red-alert text-sm mt-1">{errors.email.message}</p>
+                    <p id="email-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.email.message}</p>
                   )}
                 </div>
 
                 <div className="md:col-span-2">
-                  <label htmlFor="phone" className="block text-sm font-bold text-charcoal mb-2 font-noto-sans-bengali">
+                  <label htmlFor="phone" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
                     মোবাইল নম্বর (বাংলাদেশ)
                   </label>
                   <input
@@ -235,60 +249,60 @@ export default function CheckoutPage() {
                     disabled={busy}
                     aria-invalid={errors.phone ? "true" : "false"}
                     aria-describedby={errors.phone ? "phone-error" : undefined}
-                    className={`w-full px-4 py-3 rounded-xl border ${
+                    className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                       errors.phone
                         ? "border-red-alert bg-red-alert/5"
-                        : "border-charcoal/20 bg-charcoal/5"
-                    } focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
+                        : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
+                    } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="01XXXXXXXXX"
                     type="tel"
                   />
                   {errors.phone && (
-                    <p id="phone-error" className="text-red-alert text-sm mt-1">{errors.phone.message}</p>
+                    <p id="phone-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.phone.message}</p>
                   )}
                 </div>
               </div>
 
-              <div className="mt-4 p-4 bg-charcoal/5 rounded-xl border border-charcoal/10">
+              <div className="mt-4 p-5 bg-cream-parchment/55 rounded-2xl border border-emerald-deep/12">
                 <fieldset>
-                  <legend className="block text-sm font-bold text-charcoal mb-3 font-noto-sans-bengali">
+                  <legend className="block text-base font-semibold text-charcoal mb-3 font-hind-siliguri">
                     আপনি কার জন্য কিনছেন?
                   </legend>
-                  <div className="flex gap-6">
-                    <label htmlFor="purpose-self" className="flex items-center gap-2 cursor-pointer">
+                  <div className="flex flex-wrap gap-6">
+                    <label htmlFor="purpose-self" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
                       <input
                         id="purpose-self"
                         type="radio"
                         value="self"
                         {...register("purpose")}
                         disabled={busy}
-                        className="w-5 h-5 text-emerald-deep focus:ring-emerald-deep"
+                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
                       />
-                      <span className="font-noto-sans-bengali">নিজের জন্য</span>
+                      <span>নিজের জন্য</span>
                     </label>
-                    <label htmlFor="purpose-gift" className="flex items-center gap-2 cursor-pointer">
+                    <label htmlFor="purpose-gift" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
                       <input
                         id="purpose-gift"
                         type="radio"
                         value="gift"
                         {...register("purpose")}
                         disabled={busy}
-                        className="w-5 h-5 text-emerald-deep focus:ring-emerald-deep"
+                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
                       />
-                      <span className="font-noto-sans-bengali">উপহার হিসেবে</span>
+                      <span>উপহার হিসেবে</span>
                     </label>
                   </div>
                 </fieldset>
               </div>
 
               {isGift && (
-                <div className="mt-4 p-4 bg-gold-royal/10 rounded-xl border border-gold-royal/30">
-                  <p className="text-charcoal/80 font-noto-sans-bengali">
-                    উপহার দেওয়ার জন্য অনুগ্রহ করে{" "}
-                    <Link href="/gift" className="text-emerald-deep font-bold underline hover:text-gold-royal">
+                <div className="mt-4 p-5 bg-gold-royal/10 rounded-2xl border border-gold-royal/35">
+                  <p className="text-base text-charcoal/90 font-noto-bengali leading-relaxed">
+                    প্রিয়জনকে উপহার পাঠাতে অনুগ্রহ করে{" "}
+                    <Link href="/gift" className="text-emerald-deep font-bold underline hover:text-gold-bronze">
                       উপহার পেজে
                     </Link>{" "}
-                    যান।
+                    যান — সেখানে প্রাপকের নাম, ইমেইল ও শুভেচ্ছা বার্তা যুক্ত করতে পারবেন।
                   </p>
                 </div>
               )}
@@ -296,74 +310,93 @@ export default function CheckoutPage() {
 
             {/* 2. Payment */}
             <div className="space-y-6 pt-4">
-              <h2 className="text-2xl font-bold text-charcoal font-hind-siliguri border-b border-charcoal/10 pb-2">
+              <h2 className="text-2xl font-bold text-emerald-deep font-hind-siliguri border-b border-emerald-deep/12 pb-3">
                 ২. পেমেন্ট করুন
               </h2>
 
-              <div className="flex gap-4 mb-6">
+              <div className="flex gap-3 p-1.5 rounded-2xl bg-cream-parchment/80 border border-emerald-deep/12 mb-6">
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("bkash")}
                   disabled={busy}
                   aria-pressed={paymentMethod === "bkash"}
-                  className={`flex-1 py-4 rounded-xl font-bold transition-all disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2136E] focus-visible:ring-offset-2 ${
+                  className={`relative flex-1 min-h-[48px] py-3 rounded-xl font-bold text-base font-hind-siliguri transition-colors disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B80D58] focus-visible:ring-offset-2 ${
                     paymentMethod === "bkash"
-                      ? "bg-[#E2136E] text-white-pure shadow-lg scale-105"
-                      : "bg-charcoal/5 text-charcoal/60 hover:bg-charcoal/10"
+                      ? "text-white-pure"
+                      : "text-ink-muted hover:text-charcoal"
                   }`}
                 >
-                  bKash
+                  {paymentMethod === "bkash" && (
+                    <motion.span
+                      layoutId="checkout-pay-method"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-[#B80D58] shadow-luxe-md"
+                    />
+                  )}
+                  <span className="relative z-10">bKash (বিকাশ)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setPaymentMethod("nagad")}
                   disabled={busy}
                   aria-pressed={paymentMethod === "nagad"}
-                  className={`flex-1 py-4 rounded-xl font-bold transition-all disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ED1C24] focus-visible:ring-offset-2 ${
+                  className={`relative flex-1 min-h-[48px] py-3 rounded-xl font-bold text-base font-hind-siliguri transition-colors disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C4161D] focus-visible:ring-offset-2 ${
                     paymentMethod === "nagad"
-                      ? "bg-[#ED1C24] text-white-pure shadow-lg scale-105"
-                      : "bg-charcoal/5 text-charcoal/60 hover:bg-charcoal/10"
+                      ? "text-white-pure"
+                      : "text-ink-muted hover:text-charcoal"
                   }`}
                 >
-                  Nagad
+                  {paymentMethod === "nagad" && (
+                    <motion.span
+                      layoutId="checkout-pay-method"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-[#C4161D] shadow-luxe-md"
+                    />
+                  )}
+                  <span className="relative z-10">Nagad (নগদ)</span>
                 </button>
               </div>
 
-              <div className="bg-charcoal/5 p-6 md:p-8 rounded-xl border border-charcoal/10">
-                <ol className="space-y-4 font-noto-sans-bengali text-lg text-charcoal/90">
-                  <li className="flex gap-4">
-                    <span className="font-bold text-emerald-deep">১.</span>
-                    <span>আপনার {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপে যান।</span>
+              <div className="bg-cream-parchment/60 p-6 md:p-8 rounded-2xl border border-emerald-deep/12">
+                <ol className="space-y-4 font-noto-bengali text-base md:text-lg leading-[1.75] text-charcoal/90">
+                  <li className="flex gap-3.5">
+                    <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">১.</span>
+                    <span>আপনার {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপটি খুলুন।</span>
                   </li>
-                  <li className="flex gap-4">
-                    <span className="font-bold text-emerald-deep">২.</span>
-                    <span>
-                      <strong
-                        className="text-2xl block my-1 select-all tracking-wider text-charcoal"
-                        aria-label={`${paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} পার্সোনাল নম্বর ${activeNumber}`}
-                      >
-                        {formatBdPhoneDisplay(activeNumber)}
-                      </strong>
-                      এই <strong>পার্সোনাল</strong> নম্বরে <strong>Send Money</strong> করুন।
-                    </span>
+                  <li className="flex gap-3.5">
+                    <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">২.</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-3 my-1">
+                        <strong
+                          className="text-2xl font-inter font-bold tabular-nums select-all tracking-wide text-charcoal"
+                          aria-label={`${paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} পার্সোনাল নম্বর ${activeNumber}`}
+                        >
+                          {formatBdPhoneDisplay(activeNumber)}
+                        </strong>
+                        <CopyNumberButton number={activeNumber} />
+                      </div>
+                      <span>
+                        এই <strong>পার্সোনাল</strong> নম্বরে <strong>Send Money</strong> করুন।
+                      </span>
+                    </div>
                   </li>
-                  <li className="flex gap-4">
-                    <span className="font-bold text-emerald-deep">৩.</span>
-                    <span>অ্যামাউন্ট দিন: <strong>৳৩৬৯</strong></span>
+                  <li className="flex gap-3.5">
+                    <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৩.</span>
+                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳৩৬৯</strong></span>
                   </li>
-                  <li className="flex gap-4">
-                    <span className="font-bold text-emerald-deep">৪.</span>
+                  <li className="flex gap-3.5">
+                    <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৪.</span>
                     <span>রেফারেন্সে আপনার নাম লিখুন।</span>
                   </li>
-                  <li className="flex gap-4">
-                    <span className="font-bold text-emerald-deep">৫.</span>
-                    <span>পেমেন্ট সফল হলে Transaction ID (TrxID) নিচে দিন।</span>
+                  <li className="flex gap-3.5">
+                    <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৫.</span>
+                    <span>পেমেন্ট সফল হলে নিচের ঘরে Transaction ID (TrxID) লিখে দিন।</span>
                   </li>
                 </ol>
               </div>
 
               <div>
-                <label htmlFor="trxId" className="block text-sm font-bold text-charcoal mb-2 font-noto-sans-bengali">
+                <label htmlFor="trxId" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
                   Transaction ID (TrxID)
                 </label>
                 <input
@@ -372,34 +405,34 @@ export default function CheckoutPage() {
                   disabled={busy}
                   aria-invalid={errors.trxId ? "true" : "false"}
                   aria-describedby={errors.trxId ? "trxId-error" : undefined}
-                  className={`w-full px-4 py-3 rounded-xl border ${
+                  className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                     errors.trxId
                       ? "border-red-alert bg-red-alert/5"
-                      : "border-charcoal/20 bg-charcoal/5"
-                  } focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all uppercase disabled:cursor-not-allowed`}
-                  placeholder="e.g. 9E5BXXXXXXXX"
+                      : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
+                  } placeholder:text-ink-muted/75 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all uppercase disabled:cursor-not-allowed`}
+                  placeholder="যেমন: 9E5BXXXXXXXX"
                 />
                 {errors.trxId && (
-                  <p id="trxId-error" className="text-red-alert text-sm mt-1">{errors.trxId.message}</p>
+                  <p id="trxId-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.trxId.message}</p>
                 )}
               </div>
             </div>
 
             {/* 3. Submit */}
-            <div className="pt-8 border-t border-charcoal/10 text-center">
-              <p className="text-sm text-charcoal/60 mb-6 font-noto-sans-bengali">
-                আমরা ৬ ঘণ্টার মধ্যে আপনার ইমেইলে ডাউনলোড লিংক পাঠাব।
+            <div className="pt-8 border-t border-emerald-deep/12 text-center">
+              <p className="text-base text-ink-muted mb-6 font-noto-bengali leading-relaxed max-w-xl mx-auto">
+                অর্ডার পাঠানোর পর ৬ ঘণ্টার মধ্যে আপনার ইমেইলে ৩টি অ্যাপ, অফলাইন বই, অডিওবুক ও PDF-এর ডাউনলোড লিংক পৌঁছে যাবে।
                 <br />
-                স্প্যাম ফোল্ডার চেক করতে ভুলবেন না।
+                ইনবক্সে না পেলে অনুগ্রহ করে স্প্যাম ফোল্ডার দেখে নেবেন।
               </p>
               <button
                 type="submit"
                 disabled={busy || isGift || locked}
                 aria-busy={busy}
-                className={`w-full py-4 rounded-xl font-bold text-lg text-white-pure font-noto-sans-bengali transition-all shadow-lg ${
+                className={`w-full min-h-[52px] py-4 rounded-xl font-bold text-lg font-hind-siliguri transition-all ${
                   busy || isGift || locked
-                    ? "bg-charcoal/30 cursor-not-allowed"
-                    : "bg-emerald-deep hover:shadow-emerald-deep/30 hover:-translate-y-1"
+                    ? "bg-cream-deep text-ink-muted border border-emerald-deep/15 cursor-not-allowed"
+                    : "bg-emerald-deep text-white-pure shadow-luxe-md hover:bg-emerald-bright hover:shadow-luxe-lg hover:-translate-y-0.5"
                 }`}
               >
                 {busy ? (
@@ -409,6 +442,7 @@ export default function CheckoutPage() {
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
                       <circle
                         className="opacity-25"

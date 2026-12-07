@@ -1,5 +1,5 @@
-@plugin "@tailwindcss/typography";
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   /* =========================================================
@@ -26,11 +26,21 @@
   --color-emerald-abyss: #061812;   /* near-black forest, premium dark bg */
   --color-emerald-night: #0A2A1F;   /* deeper than brand emerald */
   --color-emerald-bright: #1B7A4F;  /* lifted emerald (hover, borders) */
+  --color-emerald-mint: #34D399;    /* high-contrast emerald text/icons on dark */
   --color-gold-glow: #F5C947;       /* lighter gold for glow + highlights */
   --color-gold-soft: #EAB730;       /* between royal and glow */
+  --color-gold-bronze: #8A6408;     /* accessible antique gold on light/cream */
   --color-cream-parchment: #F8F2E2; /* warm cream for reading surfaces */
   --color-cream-deep: #EEE4C9;      /* deeper cream for contrast */
   --color-ink-velvet: #0F1410;      /* near-black w/ emerald undertone */
+  --color-ink-muted: #4A524D;       /* accessible muted ink on light/cream */
+  --color-ink-on-dark: #F3EFE6;     /* primary warm ivory ink on dark */
+  --color-ink-on-dark-muted: #C8D1CC; /* accessible muted ink on dark */
+  --color-red-coral: #F87171;       /* accessible alert accent on dark */
+  --color-whatsapp-accessible: #0F7A6E;
+  --color-facebook-accessible: #1558B0;
+  --color-bkash-accessible: #B80D58;
+  --color-nagad-accessible: #C4161D;
 
   /* Default backgrounds */
   --background: var(--color-white-pure);
@@ -63,27 +73,44 @@
   --color-emerald-abyss: #061812;
   --color-emerald-night: #0A2A1F;
   --color-emerald-bright: #1B7A4F;
+  --color-emerald-mint: #34D399;
   --color-gold-glow: #F5C947;
   --color-gold-soft: #EAB730;
+  --color-gold-bronze: #8A6408;
   --color-cream-parchment: #F8F2E2;
   --color-cream-deep: #EEE4C9;
   --color-ink-velvet: #0F1410;
+  --color-ink-muted: #4A524D;
+  --color-ink-on-dark: #F3EFE6;
+  --color-ink-on-dark-muted: #C8D1CC;
+  --color-red-coral: #F87171;
+  --color-whatsapp-accessible: #0F7A6E;
+  --color-facebook-accessible: #1558B0;
+  --color-bkash-accessible: #B80D58;
+  --color-nagad-accessible: #C4161D;
 
   /* Semantic colors */
   --color-background: var(--color-white-pure);
   --color-foreground: var(--color-charcoal);
 
   /* Font families */
+  --font-sans: var(--font-noto-bengali), var(--font-inter), system-ui, sans-serif;
   --font-hind-siliguri: var(--font-hind-siliguri);
   --font-noto-bengali: var(--font-noto-bengali);
+  --font-noto-sans-bengali: var(--font-noto-bengali);
   --font-playfair: var(--font-playfair);
   --font-inter: var(--font-inter);
   --font-amiri: var(--font-amiri);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 16px;
+    line-height: 1.7;
+    font-family: var(--font-noto-bengali), var(--font-inter), system-ui, sans-serif;
+  }
 }
 
 /* =====================================================================
@@ -132,12 +159,26 @@ body {
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
+/* Restrict .text-gold-gradient strictly to dark backgrounds (emerald-abyss, ink-velvet).
+   For light/cream surfaces, use .text-gold-bronze-gradient or text-gold-bronze. */
 .text-gold-gradient {
   background: linear-gradient(
     90deg,
     var(--color-gold-soft) 0%,
     var(--color-gold-glow) 50%,
     var(--color-gold-royal) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.text-gold-bronze-gradient {
+  background: linear-gradient(
+    120deg,
+    #6D4E04 0%,
+    var(--color-gold-bronze) 50%,
+    #9D720B 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -245,6 +286,84 @@ body {
   background-position: -40% 0;
 }
 
+/* Periodic gentle light sweep for primary CTA buttons */
+.luxe-cta-auto-shimmer::before {
+  animation: luxeAutoShimmer 5.5s ease-in-out infinite;
+}
+@keyframes luxeAutoShimmer {
+  0%, 65% { background-position: 180% 0; }
+  100%    { background-position: -40% 0; }
+}
+
+/* =====================================================================
+ * BorderBeam — GPU-accelerated rotating perimeter light sweep
+ * ===================================================================== */
+.border-beam-mask {
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  overflow: hidden;
+}
+.border-beam-mask::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  animation: borderBeamSpin 6.5s linear infinite;
+}
+.border-beam-gold::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 265deg,
+    rgba(245, 201, 71, 0.85) 315deg,
+    rgba(212, 160, 23, 0.95) 340deg,
+    transparent 360deg
+  );
+}
+.border-beam-emerald::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 265deg,
+    rgba(111, 184, 151, 0.85) 315deg,
+    rgba(15, 81, 50, 0.95) 340deg,
+    transparent 360deg
+  );
+}
+.border-beam-serenity::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 265deg,
+    rgba(96, 165, 250, 0.85) 315deg,
+    rgba(30, 96, 145, 0.95) 340deg,
+    transparent 360deg
+  );
+}
+@keyframes borderBeamSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Living Aurora / Sunrise background drift */
+.luxe-aurora-breathe {
+  animation: luxeAuroraBreathe 14s ease-in-out infinite;
+}
+@keyframes luxeAuroraBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(12px, -16px, 0) scale(1.07);
+    opacity: 0.95;
+  }
+}
+
 /* Soft gold pulse ring for primary CTAs that want extra presence. */
 .luxe-pulse-ring {
   position: relative;
@@ -315,17 +434,12 @@ body {
 }
 
 /* =====================================================================
- * Ornamental drop cap — used on the FounderStory first paragraph.
+ * Editorial opening paragraph treatment — Bengali-safe (avoids
+ * ::first-letter float/Playfair which can detach Bengali vowel signs).
  * ===================================================================== */
-.luxe-dropcap::first-letter {
-  float: left;
-  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
-  font-size: 3.6rem;
-  line-height: 0.9;
-  padding: 0.5rem 0.6rem 0.1rem 0;
-  color: var(--color-gold-royal);
-  font-weight: 700;
-  text-shadow: 0 2px 6px rgba(212, 160, 23, 0.15);
+.luxe-dropcap::first-line {
+  font-weight: 600;
+  color: var(--color-emerald-deep);
 }
 
 /* =====================================================================
@@ -408,6 +522,46 @@ body {
 }
 
 /* =====================================================================
+ * Dual-Row Animated Review Marquee — GPU-accelerated 60fps infinite track
+ * ===================================================================== */
+@keyframes luxeMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes luxeMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.luxe-marquee-left {
+  animation: luxeMarqueeLeft 46s linear infinite;
+  will-change: transform;
+}
+
+.luxe-marquee-right {
+  animation: luxeMarqueeRight 52s linear infinite;
+  will-change: transform;
+}
+
+.luxe-marquee-paused {
+  animation-play-state: paused !important;
+}
+
+.luxe-marquee-group:hover .luxe-marquee-track,
+.luxe-marquee-group:focus-within .luxe-marquee-track {
+  animation-play-state: paused;
+}
+
+/* =====================================================================
  * Reduced motion — disable all luxe + audio animations.
  * Framer Motion respects useReducedMotion() separately; this is a
  * second line of defence for CSS-driven motion.
@@ -421,7 +575,12 @@ body {
   .luxe-pulse-ring::after,
   .luxe-scroll-chevron,
   .text-luxe-shine,
-  .luxe-countup-pop {
+  .luxe-countup-pop,
+  .luxe-cta-auto-shimmer::before,
+  .border-beam-mask::before,
+  .luxe-aurora-breathe,
+  .luxe-marquee-left,
+  .luxe-marquee-right {
     animation: none !important;
   }
   .luxe-cta-shimmer::before {

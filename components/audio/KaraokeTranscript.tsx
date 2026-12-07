@@ -37,7 +37,7 @@ export function KaraokeTranscript() {
 
   if (!transcript) {
     return (
-      <div className="text-center text-[#faf8f1]/50 text-sm py-10 font-noto-bengali">
+      <div className="text-center text-[#faf8f1]/80 text-sm py-10 font-noto-bengali">
         {A11Y_TEXT.transcriptLoading}
       </div>
     );
@@ -86,11 +86,11 @@ function TranscriptLineRow({
   past: boolean;
   seek: (t: number) => void;
 }) {
-  const opacityClass = active ? "opacity-100" : past ? "opacity-40" : "opacity-60";
-  const colorClass = active ? "text-[#10b981]" : "text-[#faf8f1]";
+  const opacityClass = active ? "opacity-100" : past ? "opacity-75" : "opacity-85";
+  const colorClass = active ? "text-[#34D399] font-semibold" : "text-[#faf8f1]";
   const fontClass = line.arabic
-    ? "font-amiri text-2xl md:text-3xl text-right leading-loose"
-    : "font-hind-siliguri text-base md:text-lg leading-relaxed";
+    ? "font-amiri text-2xl md:text-3xl text-right leading-[2.0]"
+    : "font-noto-bengali text-base md:text-lg leading-[1.75]";
 
   // ⚡ Stable callback reference prevents child re-renders
   const handleClick = useCallback(() => {

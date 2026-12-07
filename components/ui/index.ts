@@ -25,3 +25,11 @@ export { ShareBar } from "./ShareBar";
 export { LuxeDivider } from "./LuxeDivider";
 export { GlassCard } from "./GlassCard";
 export { LuxeBackground } from "./LuxeBackground";
+export {
+  BorderBeam,
+  Tilt3DCard,
+  SpotlightCard,
+  BlurTextReveal,
+  NumberTicker,
+} from "./MotionPrimitives";
+export { CopyNumberButton } from "./CopyNumberButton";

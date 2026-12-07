@@ -26,19 +26,19 @@ export function FAQ() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white-pure/80 backdrop-blur-sm border border-gold-royal/30 shadow-luxe-sm">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white-pure/90 backdrop-blur-sm border border-gold-bronze/30 shadow-luxe-sm">
             <span
               aria-hidden="true"
-              className="w-1.5 h-1.5 rounded-full bg-gold-royal"
+              className="w-1.5 h-1.5 rounded-full bg-gold-bronze"
             />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-royal font-inter">
+            <span className="text-xs font-bold text-gold-bronze font-hind-siliguri tracking-normal">
               প্রশ্নোত্তর
             </span>
           </span>
         </motion.div>
 
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-emerald-deep text-center mb-4 font-hind-siliguri tracking-tight leading-tight"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-emerald-deep text-center mb-4 font-hind-siliguri leading-[1.25]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

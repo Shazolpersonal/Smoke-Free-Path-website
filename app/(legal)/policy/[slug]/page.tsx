@@ -13,7 +13,7 @@ export function generateStaticParams() {
   ];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const titles: Record<string, string> = {
     refund: "রিফান্ড পলিসি | ৪১-দিন প্রতিশ্রুতি",
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function PolicyPage({ params }: { params: Promise<{ slug: string }> | { slug: string } }) {
+export default async function PolicyPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const { slug } = resolvedParams;
   
@@ -42,28 +42,30 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
   }
 
   return (
-    <div className="bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,#F0E8D0_100%)] min-h-screen py-24 px-4 md:px-8 relative">
+    <div className="bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,#F0E8D0_100%)] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8 relative">
       <div aria-hidden="true" className="absolute inset-0 luxe-noise-light pointer-events-none" />
       <div className="max-w-3xl mx-auto relative z-10">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-emerald-deep hover:text-gold-royal transition-colors font-noto-bengali font-semibold mb-8"
+          className="inline-flex items-center gap-2 min-h-[44px] text-emerald-deep hover:text-gold-bronze transition-colors font-hind-siliguri font-semibold mb-6"
         >
           <span aria-hidden="true">←</span> মূল পেজে ফিরে যান
         </Link>
-        <div className="bg-white-pure/95 backdrop-blur-sm p-8 md:p-12 rounded-3xl shadow-luxe-lg border border-gold-royal/25 prose prose-lg prose-emerald font-noto-bengali mb-12">
-          <ReactMarkdown>{content}</ReactMarkdown>
+        <div className="bg-white-pure/95 backdrop-blur-sm p-6 sm:p-8 md:p-12 rounded-3xl shadow-luxe-lg border border-gold-royal/25 mb-12">
+          <div className="prose prose-lg prose-emerald max-w-[66ch] mx-auto font-noto-bengali prose-headings:font-hind-siliguri prose-headings:text-emerald-deep prose-p:leading-[1.8] prose-li:leading-[1.8] prose-p:text-charcoal/90 prose-li:text-charcoal/90 prose-strong:text-charcoal prose-a:text-emerald-deep">
+            <ReactMarkdown>{content}</ReactMarkdown>
+          </div>
         </div>
 
         {/* Call to action card for checkout */}
-        <div className="bg-white-pure/95 backdrop-blur-sm p-8 rounded-3xl shadow-luxe border border-gold-royal/40 text-center flex flex-col items-center">
-          <h3 className="text-2xl font-bold text-charcoal font-hind-siliguri mb-4">
+        <div className="bg-white-pure/95 backdrop-blur-sm p-8 md:p-10 rounded-3xl shadow-luxe-md border border-gold-royal/35 text-center flex flex-col items-center">
+          <h3 className="text-2xl font-bold text-emerald-deep font-hind-siliguri mb-4">
             আমাদের ওপর বিশ্বাস রাখার জন্য ধন্যবাদ
           </h3>
-          <p className="text-charcoal/80 font-noto-bengali mb-8 max-w-lg">
-            আপনার যাত্রা শুরু করতে প্রস্তুত? কোনো চিন্তা ছাড়া শুরু করুন, কারণ আমরা আছি আপনার সাথে।
+          <p className="text-base text-charcoal/90 font-noto-bengali leading-relaxed mb-8 max-w-lg">
+            আপনার যাত্রা শুরু করতে প্রস্তুত? কোনো দ্বিধা ছাড়া শুরু করুন, প্রতিটি ধাপে আমরা আছি আপনার পাশে।
           </p>
-          <CTAButton variant="luxe" href="/checkout" size="lg" className="w-full sm:w-auto">
+          <CTAButton variant="luxe" href="/checkout" size="lg" className="w-full sm:w-auto font-hind-siliguri">
             চেকআউট পেজে যান
           </CTAButton>
         </div>

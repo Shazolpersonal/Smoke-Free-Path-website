@@ -76,59 +76,58 @@ export default function FAQPage() {
         }}
       />
 
-      <div className="bg-[#f4f1ea] min-h-screen pt-24 md:pt-28 pb-20 px-4 md:px-8">
+      <div className="bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,var(--color-white-pure)_100%)] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8">
         {/* Page hero */}
         <div className="max-w-4xl mx-auto text-center mb-12">
-          <p className="text-emerald-deep font-semibold mb-3 font-noto-bengali">
+          <p className="text-emerald-deep font-semibold mb-3 font-hind-siliguri text-base">
             সাহায্য কেন্দ্র
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold text-charcoal mb-6 font-hind-siliguri">
+          <h1 className="text-4xl md:text-5xl font-bold text-charcoal mb-5 font-hind-siliguri leading-snug">
             সাধারণ জিজ্ঞাসা
           </h1>
-          <p className="text-lg md:text-xl text-charcoal/70 font-noto-bengali leading-relaxed max-w-2xl mx-auto">
-            অ্যাপ, পেমেন্ট, প্রাইভেসি — সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর স্পষ্ট, সরল উত্তর।
-            আপনার প্রশ্ন না পেলে নিশ্চিন্তে আমাদের সাথে যোগাযোগ করুন।
+          <p className="text-lg md:text-xl text-ink-muted font-noto-bengali leading-[1.75] max-w-2xl mx-auto">
+            অ্যাপ, পেমেন্ট ও প্রাইভেসি নিয়ে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর স্পষ্ট, সরল উত্তর।
+            আপনার প্রশ্ন এখানে না পেলে নিশ্চিন্তে আমাদের সাথে যোগাযোগ করুন।
           </p>
         </div>
 
         {/* Category quick-jump */}
         <nav
-          aria-label="বিভাগ
-          নির্বাচন"
-          className="max-w-4xl mx-auto mb-12 flex flex-wrap justify-center gap-2"
+          aria-label="বিভাগ নির্বাচন"
+          className="max-w-4xl mx-auto mb-12 flex flex-wrap justify-center gap-2.5"
         >
           {grouped.map((g) => (
             <a
               key={g.category}
               href={`#${g.category}`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white-pure border border-charcoal/10 text-sm font-medium text-charcoal/80 hover:border-emerald-deep hover:text-emerald-deep transition-colors font-noto-bengali"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white-pure border border-emerald-deep/15 text-sm md:text-base font-medium text-charcoal hover:border-emerald-deep hover:text-emerald-deep shadow-luxe-sm transition-colors font-hind-siliguri"
             >
-              <span aria-hidden>{g.meta.emoji}</span>
+              <span aria-hidden="true">{g.meta.emoji}</span>
               {g.meta.label}
-              <span className="text-charcoal/40">({g.items.length})</span>
+              <span className="text-ink-muted">({g.items.length})</span>
             </a>
           ))}
         </nav>
 
         {/* Grouped sections */}
-        <div className="max-w-3xl mx-auto space-y-16">
+        <div className="max-w-3xl mx-auto space-y-14">
           {grouped.map((g) => (
             <section
               key={g.category}
               id={g.category}
               aria-labelledby={`${g.category}-heading`}
-              className="scroll-mt-24"
+              className="scroll-mt-28"
             >
               <div className="flex items-center gap-3 mb-6">
                 <span
-                  aria-hidden
+                  aria-hidden="true"
                   className="text-3xl"
                 >
                   {g.meta.emoji}
                 </span>
                 <h2
                   id={`${g.category}-heading`}
-                  className="text-2xl md:text-3xl font-bold text-charcoal font-hind-siliguri"
+                  className="text-2xl md:text-3xl font-bold text-emerald-deep font-hind-siliguri"
                 >
                   {g.meta.label}
                 </h2>
@@ -139,21 +138,20 @@ export default function FAQPage() {
         </div>
 
         {/* Contact CTA */}
-        <div className="max-w-3xl mx-auto mt-20">
-          <div className="bg-emerald-deep text-white-pure rounded-2xl p-8 md:p-12 text-center shadow-xl">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 font-hind-siliguri">
+        <div className="max-w-3xl mx-auto mt-16">
+          <div className="bg-[linear-gradient(135deg,var(--color-emerald-abyss)_0%,var(--color-emerald-deep)_100%)] text-ink-on-dark rounded-3xl p-8 md:p-12 text-center shadow-luxe-lg border border-gold-royal/25">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 font-hind-siliguri text-ink-on-dark">
               আপনার প্রশ্নের উত্তর খুঁজে পাননি?
             </h2>
-            <p className="text-white-pure/80 mb-6 font-noto-bengali text-lg">
-              নিশ্চিন্তে আমাদের
-              সাথে WhatsApp বা ইমেইলে যোগাযোগ করুন। আমরা সাধারণত ২৪ ঘণ্টার মধ্যে উত্তর দিই।
+            <p className="text-ink-on-dark-muted mb-7 font-noto-bengali text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+              নিশ্চিন্তে আমাদের সাথে WhatsApp বা ইমেইলে যোগাযোগ করুন। আমরা সাধারণত ২৪ ঘণ্টার মধ্যেই উত্তর দিই।
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-gold-royal text-charcoal font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-gold-royal/40 hover:-translate-y-1 transition-all duration-300 font-noto-bengali"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-gold-royal text-charcoal font-bold px-8 py-4 rounded-xl shadow-gold-glow-soft hover:bg-gold-soft hover:-translate-y-0.5 transition-all duration-300 font-hind-siliguri text-base md:text-lg"
             >
               যোগাযোগ করুন
-              <span aria-hidden>→</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

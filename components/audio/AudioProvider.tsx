@@ -45,6 +45,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import { AUDIO_CONFIG, LS_KEYS } from "./audio-config";
 import type {
   AudioContextValue,
@@ -547,24 +548,26 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <AudioContext.Provider value={value}>
-      {/*
-        Single persistent <audio> element. Kept out of flow with `sr-only`
-        and marked `aria-hidden`; all interaction happens via the custom UI.
-        We intentionally DO NOT pass `autoPlay` — per Islamic adab &
-        browser autoplay policies, playback requires an explicit tap.
-      */}
-      <audio
-        ref={audioRef}
-        src={AUDIO_CONFIG.src}
-        preload="metadata"
-        playsInline
-        className="sr-only"
-        aria-hidden="true"
-        tabIndex={-1}
-      />
-      {children}
-    </AudioContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <AudioContext.Provider value={value}>
+        {/*
+          Single persistent <audio> element. Kept out of flow with `sr-only`
+          and marked `aria-hidden`; all interaction happens via the custom UI.
+          We intentionally DO NOT pass `autoPlay` — per Islamic adab &
+          browser autoplay policies, playback requires an explicit tap.
+        */}
+        <audio
+          ref={audioRef}
+          src={AUDIO_CONFIG.src}
+          preload="metadata"
+          playsInline
+          className="sr-only"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+        {children}
+      </AudioContext.Provider>
+    </MotionConfig>
   );
 }
 

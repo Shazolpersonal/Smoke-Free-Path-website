@@ -1,11 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ShieldCheck } from "lucide-react";
 import {
   SectionWrapper,
   CTAButton,
   PriceBadge,
   LuxeBackground,
+  BlurTextReveal,
 } from "@/components/ui";
 import { copyBn, pricing } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
@@ -14,30 +16,28 @@ export function Hero() {
   return (
     <SectionWrapper
       id="hero"
-      bgVariant="transparent"
-      className="relative min-h-[100svh] flex items-center overflow-hidden"
+      bgVariant="luxe-dark"
+      background={<LuxeBackground variant="hero" />}
+      className="relative min-h-[100svh] flex items-center overflow-hidden !py-0"
     >
-      {/* Luxe animated background — drifting orbs + gradient mesh + noise */}
-      <LuxeBackground variant="hero" />
-
-      {/* Price Badge - Top Right */}
-      <motion.div
-        className="absolute top-4 right-4 md:top-8 md:right-8 z-20"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.5, ease: EASE_LUXE }}
-      >
-        <PriceBadge
-          original={pricing.original}
-          discount={pricing.launch}
-          label={copyBn.hero.priceLabel}
-          tone="dark"
-        />
-      </motion.div>
-
       {/* Main Content */}
-      <div className="relative z-10 w-full pt-20 md:pt-24 pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div className="relative z-10 w-full pt-24 md:pt-28 pb-16 md:pb-20">
+        {/* Price Badge — cleanly positioned below fixed Header in hero flow */}
+        <motion.div
+          className="flex justify-center lg:justify-end mb-6 lg:mb-4"
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4, ease: EASE_LUXE }}
+        >
+          <PriceBadge
+            original={pricing.original}
+            discount={pricing.launch}
+            label={copyBn.hero.priceLabel}
+            tone="dark"
+          />
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Left Column - Text Content */}
           <motion.div
             className="text-center lg:text-left order-2 lg:order-1"
@@ -56,23 +56,25 @@ export function Hero() {
                 aria-hidden="true"
                 className="w-1.5 h-1.5 rounded-full bg-gold-royal"
               />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-glow font-inter">
+              <span className="text-xs font-bold text-gold-glow font-hind-siliguri tracking-normal">
                 ৪১ দিনের যাত্রা
               </span>
             </motion.div>
 
-            {/* Headline — with gradient shine on the first line */}
-            <h1 className="text-4xl md:text-5xl lg:text-[3.6rem] font-bold text-white-pure mb-6 leading-[1.15] font-hind-siliguri whitespace-pre-line tracking-tight">
-              {copyBn.hero.headline}
-            </h1>
+            {/* Headline — Staggered Blur-to-Sharp Kinetic Reveal */}
+            <BlurTextReveal
+              text={copyBn.hero.headline}
+              as="h1"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-white-pure mb-5 leading-[1.24] font-hind-siliguri"
+            />
 
             {/* Subheadline */}
-            <p className="text-xl md:text-2xl text-white-pure/90 mb-3 font-noto-bengali leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-ink-on-dark mb-3 font-noto-bengali leading-[1.7]">
               {copyBn.hero.subheadline}
             </p>
 
             {/* Supporting Text */}
-            <p className="text-base md:text-lg text-white-pure/70 mb-10 font-noto-bengali leading-relaxed max-w-xl mx-auto lg:mx-0">
+            <p className="text-base md:text-lg text-ink-on-dark-muted mb-8 font-noto-bengali leading-[1.75] max-w-[60ch] mx-auto lg:mx-0">
               {copyBn.hero.supporting}
             </p>
 
@@ -88,9 +90,9 @@ export function Hero() {
               </CTAButton>
               <CTAButton
                 variant="luxe-outline"
+                tone="dark"
                 href="/gift"
                 size="lg"
-                className="text-gold-glow border-gold-royal/50 hover:bg-gold-royal/15"
               >
                 {copyBn.hero.secondaryCta}
               </CTAButton>
@@ -98,20 +100,16 @@ export function Hero() {
 
             {/* Below CTA Text */}
             <motion.p
-              className="text-sm md:text-base text-white-pure/60 font-noto-bengali flex items-center justify-center lg:justify-start gap-2"
+              className="text-sm md:text-base text-ink-on-dark-muted font-noto-bengali flex items-center justify-center lg:justify-start gap-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.75 }}
             >
-              <span
+              <ShieldCheck
+                className="w-4 h-4 text-gold-glow shrink-0"
                 aria-hidden="true"
-                className="w-4 h-px bg-gold-royal/50"
               />
-              {copyBn.hero.belowCta}
-              <span
-                aria-hidden="true"
-                className="w-4 h-px bg-gold-royal/50"
-              />
+              <span>{copyBn.hero.belowCta}</span>
             </motion.p>
           </motion.div>
 
@@ -123,7 +121,7 @@ export function Hero() {
             keyframes that drive the animation.
           */}
           <motion.div
-            className="order-1 lg:order-2 w-full mx-auto max-w-md lg:max-w-none"
+            className="order-1 lg:order-2 w-full mx-auto max-w-md lg:max-w-[460px] xl:max-w-[500px]"
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.35, ease: EASE_LUXE }}
@@ -162,7 +160,7 @@ export function Hero() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/hero-sunrise.svg"
-                  alt="ধোঁয়া-মুক্ত পথ — ১৪ সেকেন্ডের অ্যানিমেশন: রাত থেকে সূর্যোদয়ের পটভূমিতে ব্র্যান্ড পরিচিতি, ‘শেষ ধূমপান আজই হোক’ প্রতিশ্রুতি, তিনটি অ্যাপ (মুহূর্ত ব্রেথ, পদক্ষেপ, ৩৬৯), ৪১ দিনের যাত্রা, এবং ৳৩৬৯ লঞ্চ মূল্য"
+                  alt="ধোঁয়া-মুক্ত পথ — ১৪ সেকেন্ডের অ্যানিমেশন: রাত থেকে সূর্যোদয়ের পটভূমিতে ব্র্যান্ড পরিচিতি, সিগারেট ও সব নেশা থেকে মুক্তির প্রতিশ্রুতি, ৩টি অ্যাপ (মুহূর্ত ব্রেথ, পদক্ষেপ, ৩৬৯) ও ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, এবং ৳৩৬৯ লঞ্চ মূল্য"
                   width={1000}
                   height={1000}
                   loading="eager"
@@ -194,7 +192,7 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.4 }}
       >
-        <span className="text-[10px] uppercase tracking-[0.32em] font-inter font-semibold">
+        <span className="text-xs uppercase tracking-[0.28em] font-inter font-semibold">
           Begin
         </span>
         <svg

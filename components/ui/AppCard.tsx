@@ -76,13 +76,13 @@ const themeStyles: Record<
   gold: {
     bg: "bg-white-pure",
     bgSoft: "bg-gold-royal/5",
-    border: "border-gold-royal/40",
-    borderHover: "group-hover:border-gold-royal",
-    text: "text-gold-royal",
-    chip: "bg-gold-royal/10 text-gold-royal",
+    border: "border-gold-bronze/40",
+    borderHover: "group-hover:border-gold-bronze",
+    text: "text-gold-bronze",
+    chip: "bg-gold-royal/15 text-gold-bronze",
     accentBar: "bg-gold-royal",
-    dot: "bg-gold-royal",
-    ring: "focus-visible:ring-gold-royal",
+    dot: "bg-gold-bronze",
+    ring: "focus-visible:ring-gold-bronze",
     gradient: "from-gold-royal/15 via-transparent to-transparent",
   },
 };
@@ -169,7 +169,8 @@ export function AppCard({
         {pillarNumber && totalNumber && (
           <span
             className={cn(
-              "inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase",
+              "inline-flex items-center gap-2 text-xs font-semibold",
+              !isBengali && "tracking-wider uppercase",
               styles.text,
             )}
             aria-label={`${pillarLabel ?? "Pillar"} ${pillarNumber} / ${totalNumber}`}
@@ -186,7 +187,7 @@ export function AppCard({
         {bundleLabel && (
           <span
             className={cn(
-              "inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full whitespace-nowrap",
+              "inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap",
               isBengali ? "font-hind-siliguri" : "font-inter",
               styles.chip,
             )}
@@ -258,7 +259,7 @@ export function AppCard({
             <span aria-hidden="true">💡</span>
             {useCaseLabel ? (
               <>
-                <span className="opacity-80">{useCaseLabel}:</span>{" "}
+                <span>{useCaseLabel}:</span>{" "}
                 <span>{useCase}</span>
               </>
             ) : (
@@ -274,11 +275,14 @@ export function AppCard({
           {features!.map((feature, i) => (
             <li
               key={i}
-              className="flex gap-2.5 text-sm leading-relaxed text-charcoal/85 font-hind-siliguri"
+              className={cn(
+                "flex gap-2.5 text-base leading-[1.7] text-charcoal/90",
+                isBengali ? "font-noto-bengali" : "font-inter",
+              )}
             >
               <span
                 className={cn(
-                  "mt-[0.55rem] flex-shrink-0 w-1.5 h-1.5 rounded-full",
+                  "mt-[0.65rem] flex-shrink-0 w-1.5 h-1.5 rounded-full",
                   styles.dot,
                 )}
                 aria-hidden="true"
@@ -288,7 +292,12 @@ export function AppCard({
           ))}
         </ul>
       ) : (
-        <p className="px-6 mb-6 text-charcoal/80 whitespace-pre-line leading-relaxed font-hind-siliguri">
+        <p
+          className={cn(
+            "px-6 mb-6 text-base text-charcoal/90 whitespace-pre-line leading-[1.7]",
+            isBengali ? "font-noto-bengali" : "font-inter",
+          )}
+        >
           {description}
         </p>
       )}
@@ -299,8 +308,8 @@ export function AppCard({
           <a
             href={demoLink}
             className={cn(
-              "group/btn inline-flex items-center justify-center gap-2 w-full",
-              "px-5 py-3 rounded-xl font-semibold text-sm",
+              "group/btn inline-flex items-center justify-center gap-2 w-full min-h-[44px]",
+              "px-5 py-3 rounded-xl font-semibold text-base",
               "border-2 transition-all duration-300",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
               "hover:bg-charcoal/5",

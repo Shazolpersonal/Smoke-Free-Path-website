@@ -35,13 +35,13 @@ export function IslamicInspiration() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE_LUXE }}
         >
-          <span className="text-2xl text-gold-royal/60 font-amiri select-none">
+          <span className="text-2xl text-gold-bronze font-amiri select-none" lang="ar" dir="rtl">
             ﷽
           </span>
         </motion.div>
 
         <motion.h2
-          className="text-3xl md:text-4xl lg:text-5xl font-bold text-emerald-deep mb-12 font-hind-siliguri tracking-tight leading-tight"
+          className="text-3xl md:text-4xl lg:text-5xl font-bold text-emerald-deep mb-12 font-hind-siliguri leading-[1.25]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -65,7 +65,7 @@ export function IslamicInspiration() {
         </motion.div>
 
         <motion.div
-          className="text-lg md:text-xl text-charcoal/80 mb-12 font-noto-bengali leading-relaxed whitespace-pre-line text-left md:text-center max-w-2xl mx-auto"
+          className="text-lg md:text-xl text-charcoal/90 mb-12 font-noto-bengali leading-[1.85] whitespace-pre-line text-left md:text-center max-w-[60ch] mx-auto"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -80,7 +80,7 @@ export function IslamicInspiration() {
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.55, ease: EASE_LUXE }}
         >
-          <CTAButton variant="luxe" href="/checkout?gift=true" size="lg">
+          <CTAButton variant="luxe" href="/gift" size="lg">
             {copyBn.islamic.cta}
           </CTAButton>
         </motion.div>

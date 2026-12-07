@@ -150,7 +150,7 @@ export function ExpandedPlayer() {
               ref={closeBtnRef}
               type="button"
               onClick={collapse}
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition"
+              className="absolute top-3 right-3 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition"
               aria-label={A11Y_TEXT.collapse}
               title={`${A11Y_TEXT.collapse} (Esc)`}
               data-testid="sfp-audio-expanded-close"
@@ -183,17 +183,17 @@ export function ExpandedPlayer() {
                   />
                 </div>
               </div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-[#D4A017]/80 mb-1">
+              <p className="text-xs uppercase tracking-[0.26em] text-gold-glow mb-1 font-inter">
                 SPOKEN MEMOIR
               </p>
               <h2 className="text-2xl md:text-3xl font-bold text-[#faf8f1] font-hind-siliguri mb-0.5">
                 {AUDIO_CONFIG.title}
               </h2>
-              <p className="text-sm text-[#faf8f1]/60 font-noto-bengali">
+              <p className="text-sm text-[#faf8f1]/85 font-noto-bengali">
                 {AUDIO_CONFIG.subtitle}
               </p>
               {currentChapter && (
-                <p className="mt-3 inline-block text-xs px-3 py-1 rounded-full bg-[#10b981]/15 text-[#10b981] font-hind-siliguri">
+                <p className="mt-3 inline-block text-xs px-3 py-1 rounded-full bg-[#10b981]/18 text-[#34D399] font-hind-siliguri font-medium">
                   অধ্যায়: {currentChapter.title}
                 </p>
               )}
@@ -235,7 +235,7 @@ export function ExpandedPlayer() {
                   aria-hidden="true"
                 />
               </div>
-              <div className="flex justify-between text-[11px] text-[#faf8f1]/50 mt-1 font-inter">
+              <div className="flex justify-between text-xs text-[#faf8f1]/80 mt-1.5 font-inter tabular-nums">
                 <span>{formatTime(state.currentTime)}</span>
                 <span>{formatTime(state.duration)}</span>
               </div>
@@ -293,7 +293,7 @@ export function ExpandedPlayer() {
                 <button
                   type="button"
                   onClick={toggleMute}
-                  className="w-9 h-9 rounded-lg text-[#faf8f1]/70 hover:text-[#D4A017] hover:bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition"
+                  className="w-11 h-11 rounded-lg text-[#faf8f1]/80 hover:text-[#D4A017] hover:bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition"
                   aria-label={state.isMuted ? A11Y_TEXT.unmute : A11Y_TEXT.mute}
                   title={`${state.isMuted ? A11Y_TEXT.unmute : A11Y_TEXT.mute} (M)`}
                 >
@@ -317,13 +317,13 @@ export function ExpandedPlayer() {
                   className="flex-1 accent-[#10b981]"
                   aria-label={A11Y_TEXT.volume}
                 />
-                <span className="text-[11px] text-[#faf8f1]/50 font-inter w-8 text-right">
+                <span className="text-xs text-[#faf8f1]/80 font-inter tabular-nums w-9 text-right">
                   {Math.round((state.isMuted ? 0 : state.volume) * 100)}%
                 </span>
               </div>
 
               {/* Shortcut hints */}
-              <p className="text-[10px] text-[#faf8f1]/40 text-center mt-3 font-inter hidden md:block">
+              <p className="text-xs text-[#faf8f1]/75 text-center mt-3 font-inter hidden md:block">
                 Space · ←/→ 15s · ↑/↓ volume · M mute · Esc close
               </p>
             </div>

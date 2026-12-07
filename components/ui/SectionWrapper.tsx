@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 
 interface SectionWrapperProps {
   children: React.ReactNode;
+  background?: React.ReactNode;
   className?: string;
   id?: string;
   /**
@@ -45,6 +46,7 @@ const bgVariants: Record<NonNullable<SectionWrapperProps["bgVariant"]>, string> 
 
 export function SectionWrapper({
   children,
+  background,
   className,
   id,
   bgVariant = "white",
@@ -53,11 +55,12 @@ export function SectionWrapper({
     <section
       id={id}
       className={cn(
-        "relative py-16 md:py-24 px-4 md:px-8",
+        "relative overflow-x-clip py-16 md:py-24 px-4 sm:px-6 md:px-8",
         bgVariants[bgVariant],
         className,
       )}
     >
+      {background}
       <div className="max-w-6xl mx-auto relative z-10">{children}</div>
     </section>
   );

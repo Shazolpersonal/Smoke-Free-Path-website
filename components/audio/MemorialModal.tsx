@@ -106,16 +106,16 @@ export function MemorialModal() {
           >
             {/* Memorial header */}
             <div className="text-center mb-6">
-              <p className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] text-[#D4A017]/80 mb-2">
+              <p className="text-xs uppercase tracking-[0.26em] text-gold-glow mb-2 font-inter">
                 {A11Y_TEXT.memorialRibbon}
               </p>
               <p
                 id="sfp-memorial-desc"
-                className="font-hind-siliguri text-[15px] text-[#faf8f1]/90"
+                className="font-hind-siliguri text-base text-[#faf8f1]/95"
               >
                 {A11Y_TEXT.memorialLine}
               </p>
-              <p className="text-xs text-[#faf8f1]/50 mt-1 font-noto-bengali">
+              <p className="text-xs text-[#faf8f1]/80 mt-1 font-noto-bengali">
                 {A11Y_TEXT.memorialDates}
               </p>
             </div>
@@ -134,7 +134,7 @@ export function MemorialModal() {
             >
               {A11Y_TEXT.modalTitle}
             </h2>
-            <p className="text-center text-[#faf8f1]/70 mb-8 font-noto-bengali text-base">
+            <p className="text-center text-[#faf8f1]/85 mb-8 font-noto-bengali text-base leading-relaxed">
               {A11Y_TEXT.modalSubtitle}
             </p>
 
@@ -180,14 +180,14 @@ export function MemorialModal() {
                 </motion.button>
               </div>
 
-              <p className="text-xs text-[#faf8f1]/55 text-center font-noto-bengali">
+              <p className="text-xs text-[#faf8f1]/80 text-center font-noto-bengali">
                 {A11Y_TEXT.trustMicro}
               </p>
 
               <button
                 type="button"
                 onClick={skipFromModal}
-                className="text-sm text-[#faf8f1]/60 hover:text-[#D4A017] underline underline-offset-4 decoration-dotted focus-visible:outline-none focus-visible:text-[#D4A017] font-noto-bengali transition-colors"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 text-sm text-[#faf8f1]/85 hover:text-gold-glow underline underline-offset-4 decoration-dotted focus-visible:outline-none focus-visible:text-gold-glow font-noto-bengali transition-colors"
                 aria-label={A11Y_TEXT.skipModal}
                 data-testid="sfp-audio-modal-skip"
               >

@@ -13,3 +13,5 @@ export * from "./copy.en";
 export * from "./faq";
 export * from "./stats";
 export * from "./pricing";
+export * from "./book-preview";
+export * from "./reviews";

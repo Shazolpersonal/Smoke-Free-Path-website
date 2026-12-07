@@ -8,6 +8,8 @@ interface ShareBarProps {
   url: string;
   message: string;
   platforms?: ("whatsapp" | "facebook" | "copy")[];
+  /** Surface tone where the bar is rendered (default "light"). */
+  tone?: "light" | "dark";
   className?: string;
 }
 
@@ -15,6 +17,7 @@ export function ShareBar({
   url,
   message,
   platforms = ["whatsapp", "facebook", "copy"],
+  tone = "light",
   className,
 }: ShareBarProps) {
   const [copied, setCopied] = useState(false);
@@ -49,21 +52,27 @@ export function ShareBar({
       role="group"
       aria-label="শেয়ার করুন"
     >
-      <span className="text-sm font-semibold text-charcoal/70">
+      <span
+        className={cn(
+          "text-sm font-semibold font-hind-siliguri",
+          tone === "dark" ? "text-ink-on-dark-muted" : "text-ink-muted",
+        )}
+      >
         শেয়ার করুন:
       </span>
 
       {platforms.includes("whatsapp") && (
         <motion.button
+          type="button"
           onClick={handleWhatsApp}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 rounded-lg",
-            "bg-[#25D366] text-white-pure font-semibold text-sm",
-            "hover:bg-[#20BA5A] transition-colors",
-            "focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
+            "flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg font-hind-siliguri",
+            "bg-[#0F7A6E] text-white-pure font-semibold text-sm",
+            "hover:bg-[#0B5F56] transition-colors",
+            "focus:outline-none focus:ring-2 focus:ring-[#34D399] focus:ring-offset-2",
           )}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
           aria-label="WhatsApp এ শেয়ার করুন"
         >
           <svg
@@ -80,15 +89,16 @@ export function ShareBar({
 
       {platforms.includes("facebook") && (
         <motion.button
+          type="button"
           onClick={handleFacebook}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 rounded-lg",
-            "bg-[#1877F2] text-white-pure font-semibold text-sm",
-            "hover:bg-[#166FE5] transition-colors",
-            "focus:outline-none focus:ring-2 focus:ring-[#1877F2] focus:ring-offset-2"
+            "flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg font-hind-siliguri",
+            "bg-[#1558B0] text-white-pure font-semibold text-sm",
+            "hover:bg-[#11468E] transition-colors",
+            "focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2",
           )}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
           aria-label="Facebook এ শেয়ার করুন"
         >
           <svg
@@ -105,15 +115,16 @@ export function ShareBar({
 
       {platforms.includes("copy") && (
         <motion.button
+          type="button"
           onClick={handleCopy}
           className={cn(
-            "flex items-center gap-2 px-4 py-2 rounded-lg",
-            "bg-charcoal/10 text-charcoal font-semibold text-sm",
-            "hover:bg-charcoal/20 transition-colors",
-            "focus:outline-none focus:ring-2 focus:ring-charcoal focus:ring-offset-2"
+            "flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg font-hind-siliguri font-semibold text-sm transition-colors",
+            tone === "dark"
+              ? "bg-white-pure/12 text-white-pure border border-white-pure/20 hover:bg-white-pure/20 focus:outline-none focus:ring-2 focus:ring-gold-glow focus:ring-offset-2 focus:ring-offset-emerald-abyss"
+              : "bg-charcoal/10 text-charcoal border border-charcoal/15 hover:bg-charcoal/15 focus:outline-none focus:ring-2 focus:ring-charcoal focus:ring-offset-2",
           )}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
           aria-live="polite"
         >
           {copied ? (

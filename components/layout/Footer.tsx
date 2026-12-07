@@ -8,12 +8,14 @@ import {
 
 export function Footer() {
   const productLinks = [
-    { href: "/checkout", label: "অ্যাপসমূহ কিনুন" },
+    { href: "/book", label: "বই ও অডিও (ফ্রি প্রিভিউ)" },
+    { href: "/checkout", label: "সম্পূর্ণ সিস্টেম কিনুন" },
     { href: "/gift", label: "উপহার দিন" },
   ];
 
   const resourcesLinks = [
     { href: "/#faq", label: "FAQ" },
+    { href: "/install-guide", label: "ইনস্টল ও ব্যবহার গাইড" },
     { href: "/#story", label: "আমাদের গল্প" },
     { href: "/contact", label: "যোগাযোগ" },
   ];
@@ -42,35 +44,36 @@ export function Footer() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12">
           {/* Brand */}
-          <div className="lg:col-span-1">
+          <div className="md:col-span-2 lg:col-span-4">
             <Link
               href="/"
-              className="text-2xl font-bold inline-block mb-4 font-hind-siliguri text-luxe-gradient"
+              className="text-2xl font-bold inline-flex items-center min-h-[44px] mb-2 font-hind-siliguri text-gold-glow hover:text-white-pure transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
             >
               ধোঁয়া-মুক্ত পথ
             </Link>
-            <p className="text-white-pure/75 font-noto-bengali leading-relaxed text-sm md:text-base">
-              ধূমপান ছাড়ার একটি ইসলামিক এবং বিজ্ঞানভিত্তিক গাইড।
+            <p className="text-ink-on-dark/90 font-noto-bengali leading-relaxed text-base max-w-sm">
+              সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ইসলামিক ও বিজ্ঞানভিত্তিক
+              পূর্ণাঙ্গ সিস্টেম — ৩টি অ্যাপ + ইন্টারঅ্যাক্টিভ বই ও অডিওবুক।
             </p>
           </div>
 
           {/* Product */}
-          <div>
-            <h3 className="font-bold text-base mb-6 font-hind-siliguri text-gold-royal uppercase tracking-[0.18em]">
+          <div className="lg:col-span-2">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
               প্রোডাক্ট
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {productLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group text-white-pure/75 hover:text-gold-glow transition-colors font-noto-bengali inline-flex items-center gap-1.5"
+                    className="group text-ink-on-dark/90 hover:text-gold-glow transition-colors font-noto-bengali inline-flex items-center gap-1.5 py-1.5 min-h-[44px] text-base rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
                   >
                     <span
                       aria-hidden="true"
-                      className="w-0 h-px bg-gold-royal transition-[width] duration-300 group-hover:w-3"
+                      className="w-0 h-px bg-gold-glow transition-[width] duration-300 group-hover:w-3"
                     />
                     {link.label}
                   </Link>
@@ -80,20 +83,20 @@ export function Footer() {
           </div>
 
           {/* Resources */}
-          <div>
-            <h3 className="font-bold text-base mb-6 font-hind-siliguri text-gold-royal uppercase tracking-[0.18em]">
+          <div className="lg:col-span-2">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
               রিসোর্স
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {resourcesLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group text-white-pure/75 hover:text-gold-glow transition-colors font-noto-bengali inline-flex items-center gap-1.5"
+                    className="group text-ink-on-dark/90 hover:text-gold-glow transition-colors font-noto-bengali inline-flex items-center gap-1.5 py-1.5 min-h-[44px] text-base rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
                   >
                     <span
                       aria-hidden="true"
-                      className="w-0 h-px bg-gold-royal transition-[width] duration-300 group-hover:w-3"
+                      className="w-0 h-px bg-gold-glow transition-[width] duration-300 group-hover:w-3"
                     />
                     {link.label}
                   </Link>
@@ -103,20 +106,20 @@ export function Footer() {
           </div>
 
           {/* Legal */}
-          <div>
-            <h3 className="font-bold text-base mb-6 font-hind-siliguri text-gold-royal uppercase tracking-[0.18em]">
+          <div className="lg:col-span-2">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
               পলিসি
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {legalLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group text-white-pure/75 hover:text-gold-glow transition-colors font-noto-bengali inline-flex items-center gap-1.5"
+                    className="group text-ink-on-dark/90 hover:text-gold-glow transition-colors font-noto-bengali inline-flex items-center gap-1.5 py-1.5 min-h-[44px] text-base rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
                   >
                     <span
                       aria-hidden="true"
-                      className="w-0 h-px bg-gold-royal transition-[width] duration-300 group-hover:w-3"
+                      className="w-0 h-px bg-gold-glow transition-[width] duration-300 group-hover:w-3"
                     />
                     {link.label}
                   </Link>
@@ -126,21 +129,21 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-2 lg:col-span-1">
-            <h3 className="font-bold text-base mb-6 font-hind-siliguri text-gold-royal uppercase tracking-[0.18em]">
+          <div className="lg:col-span-2">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
               যোগাযোগ
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               <li>
                 <a
                   href={`https://wa.me/${whatsappIntl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-2 text-white-pure/75 hover:text-gold-glow transition-colors"
+                  className="group inline-flex items-center gap-2 text-ink-on-dark/90 hover:text-gold-glow transition-colors py-1.5 min-h-[44px] text-base rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
                   aria-label={`WhatsApp ${whatsappDisplay}`}
                 >
                   <svg
-                    className="w-5 h-5 text-gold-royal/80 group-hover:text-gold-glow transition-colors"
+                    className="w-5 h-5 text-gold-glow/90 group-hover:text-gold-glow transition-colors shrink-0"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -153,11 +156,11 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
-                  className="group flex items-center gap-2 text-white-pure/75 hover:text-gold-glow transition-colors"
+                  className="group inline-flex items-center gap-2 text-ink-on-dark/90 hover:text-gold-glow transition-colors py-1.5 min-h-[44px] text-base rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
                   aria-label={`ইমেইল ${SUPPORT_EMAIL}`}
                 >
                   <svg
-                    className="w-5 h-5 text-gold-royal/80 group-hover:text-gold-glow transition-colors"
+                    className="w-5 h-5 text-gold-glow/90 group-hover:text-gold-glow transition-colors shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -179,7 +182,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gold-royal/20">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white-pure/55">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-base text-ink-on-dark-muted">
             <p className="text-center md:text-left">
               © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | আবদুল করিমের স্মৃতিতে নিবেদিত
             </p>

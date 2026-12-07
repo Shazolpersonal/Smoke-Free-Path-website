@@ -104,7 +104,7 @@ export function MiniPlayer() {
               />
             </div>
 
-            <div className="flex items-center gap-3 p-3">
+            <div className="flex items-center gap-2 sm:gap-2.5 p-2.5 sm:p-3">
               {/* Drag handle / cover */}
               <button
                 type="button"
@@ -134,7 +134,7 @@ export function MiniPlayer() {
                 <p className="text-sm font-medium text-[#faf8f1] truncate font-hind-siliguri leading-tight">
                   {AUDIO_CONFIG.title}
                 </p>
-                <p className="text-[11px] text-[#faf8f1]/60 truncate font-noto-bengali mt-0.5">
+                <p className="text-xs text-[#faf8f1]/80 truncate font-noto-bengali mt-0.5 tabular-nums">
                   {subtitle} · {formatTime(state.currentTime)} / {formatTime(state.duration)}
                 </p>
               </div>
@@ -143,7 +143,7 @@ export function MiniPlayer() {
               <button
                 type="button"
                 onClick={toggle}
-                className="shrink-0 w-9 h-9 rounded-full bg-[#10b981] hover:bg-[#059669] text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition-colors"
+                className="shrink-0 w-11 h-11 rounded-full bg-[#10b981] hover:bg-[#059669] text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition-colors"
                 aria-label={state.isPlaying ? A11Y_TEXT.pause : A11Y_TEXT.play}
                 title={state.isPlaying ? A11Y_TEXT.pause : A11Y_TEXT.play}
                 data-testid="sfp-audio-mini-toggle"
@@ -163,7 +163,7 @@ export function MiniPlayer() {
               <button
                 type="button"
                 onClick={expand}
-                className="shrink-0 w-8 h-8 rounded-lg text-[#faf8f1]/70 hover:text-[#D4A017] hover:bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition-colors"
+                className="shrink-0 w-11 h-11 rounded-lg text-[#faf8f1]/85 hover:text-[#D4A017] hover:bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition-colors"
                 aria-label={A11Y_TEXT.expand}
                 title={A11Y_TEXT.expand}
                 data-testid="sfp-audio-mini-expand"
@@ -180,7 +180,7 @@ export function MiniPlayer() {
               <button
                 type="button"
                 onClick={dismissMiniPlayer}
-                className="shrink-0 w-7 h-7 rounded-lg text-[#faf8f1]/50 hover:text-[#B8342D] hover:bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition-colors"
+                className="shrink-0 w-11 h-11 rounded-lg text-[#faf8f1]/80 hover:text-[#F87171] hover:bg-white/5 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition-colors"
                 aria-label={A11Y_TEXT.close}
                 title={A11Y_TEXT.close}
                 data-testid="sfp-audio-mini-close"

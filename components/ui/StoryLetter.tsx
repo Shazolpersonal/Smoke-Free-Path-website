@@ -1,4 +1,8 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { EASE_LUXE } from "@/lib/motion";
 import { LuxeDivider } from "./LuxeDivider";
 
 interface StoryLetterProps {
@@ -14,10 +18,10 @@ interface StoryLetterProps {
  * Editorial-styled letter presentation for FounderStory — the sacred
  * section in memory of Abdul Karim rahimahullah.
  *
- * Principles honoured (README steering):
+ * Principles honoured (steering):
  *   5. The Founder's Story is Sacred — no CTAs live inside.
- *   4. Silence is Sacred — generous whitespace.
- *   6. Islamic Content is Holy — ornaments, not flourishes.
+ *   4. Silence is Sacred — generous whitespace, slow reverent scroll reveals.
+ *   6. Islamic Content is Holy — dignified ornaments only.
  */
 export function StoryLetter({
   heading,
@@ -27,18 +31,19 @@ export function StoryLetter({
   note,
   className,
 }: StoryLetterProps) {
+  const isRoleBengali = /[\u0980-\u09FF]/.test(role);
+
   return (
     <article
       className={cn(
-        "max-w-3xl mx-auto text-left",
-        "prose prose-lg",
+        "max-w-[66ch] mx-auto text-left",
         className,
       )}
     >
       {/* Tiny Islamic ornament above heading */}
       <div
         aria-hidden="true"
-        className="flex justify-center mb-4 text-gold-royal/70 text-2xl font-amiri leading-none select-none"
+        className="flex justify-center mb-4 text-gold-bronze text-2xl font-amiri leading-none select-none"
       >
         ۞
       </div>
@@ -48,9 +53,8 @@ export function StoryLetter({
         className={cn(
           "text-center",
           "text-2xl md:text-[2rem] leading-snug",
-          "font-playfair font-bold text-emerald-deep",
+          "font-hind-siliguri font-bold text-emerald-deep",
           "mb-2",
-          "tracking-tight",
         )}
       >
         {heading}
@@ -64,25 +68,31 @@ export function StoryLetter({
       {/* Opening filigree divider */}
       <LuxeDivider tone="gold" size="sm" className="mt-2 mb-10" />
 
-      {/* Story paragraphs */}
-      <div className="space-y-6 text-[1.02rem] md:text-lg text-charcoal/90 leading-loose">
+      {/* Story paragraphs — slow, reverent editorial scroll reveals */}
+      <div className="space-y-6 text-base md:text-[1.0625rem] text-charcoal/90 leading-[1.85] font-noto-bengali">
         {paragraphs.map((paragraph, index) => {
           const isDiaryQuote = paragraph.includes("'");
           const isFirst = index === 0;
           return (
-            <p
+            <motion.p
               key={index}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.85,
+                delay: 0.04,
+                ease: EASE_LUXE,
+              }}
               className={cn(
                 "whitespace-pre-line",
-                // Highlight diary quote — preserved behaviour, elevated styling
                 isDiaryQuote &&
-                  "italic text-charcoal/75 pl-5 py-3 pr-4 rounded-r-lg border-l-4 border-gold-royal bg-gold-royal/[0.06]",
-                // First paragraph gets a drop cap for editorial elegance
+                  "italic text-charcoal pl-5 py-3.5 pr-4 rounded-r-lg border-l-4 border-gold-royal bg-gold-royal/[0.08]",
                 isFirst && !isDiaryQuote && "luxe-dropcap",
               )}
             >
               {paragraph}
-            </p>
+            </motion.p>
           );
         })}
       </div>
@@ -91,28 +101,41 @@ export function StoryLetter({
       <LuxeDivider tone="gold" size="sm" className="mt-12 mb-8" />
 
       {/* Signature block */}
-      <div className="text-right">
-        <p className="text-xl md:text-2xl font-playfair italic font-semibold text-emerald-deep leading-tight">
+      <motion.div
+        className="text-right"
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.9, ease: EASE_LUXE }}
+      >
+        <p className="text-xl md:text-2xl font-hind-siliguri font-bold text-emerald-deep leading-snug">
           {signature}
         </p>
-        <p className="text-[11px] md:text-xs text-charcoal/60 tracking-[0.2em] uppercase mt-1 font-inter">
+        <span
+          className={cn(
+            "block text-xs md:text-sm text-ink-muted mt-1.5 leading-[1.6]",
+            isRoleBengali
+              ? "font-noto-bengali tracking-normal"
+              : "font-inter tracking-[0.16em] uppercase",
+          )}
+        >
           {role}
-        </p>
-      </div>
+        </span>
+      </motion.div>
 
       {/* Note with flanking dots */}
       {note && (
         <div className="mt-10 flex items-center justify-center gap-3 text-center">
           <span
             aria-hidden="true"
-            className="w-1 h-1 rounded-full bg-gold-royal/50"
+            className="w-1 h-1 rounded-full bg-gold-bronze/60 shrink-0"
           />
-          <p className="text-sm italic text-charcoal/55 leading-relaxed max-w-lg">
+          <p className="text-base text-ink-muted leading-[1.75] max-w-lg font-noto-bengali">
             {note}
           </p>
           <span
             aria-hidden="true"
-            className="w-1 h-1 rounded-full bg-gold-royal/50"
+            className="w-1 h-1 rounded-full bg-gold-bronze/60 shrink-0"
           />
         </div>
       )}

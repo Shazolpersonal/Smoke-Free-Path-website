@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { SectionWrapper, LuxeBackground } from "@/components/ui";
+import { SectionWrapper, LuxeBackground, BorderBeam } from "@/components/ui";
+import { toBnNumberString } from "@/components/ui/MotionPrimitives";
 import { copyBn } from "@/content";
 import { BUNDLE_PRICE, ORIGINAL_PRICE } from "@/lib/config";
 import { EASE_LUXE } from "@/lib/motion";
@@ -20,10 +21,9 @@ export function PriceComparison() {
     <SectionWrapper
       id="price-comparison"
       bgVariant="transparent"
+      background={<LuxeBackground variant="price-dark" />}
       className="relative overflow-hidden"
     >
-      <LuxeBackground variant="price-dark" />
-
       <motion.div
         className="max-w-4xl mx-auto relative z-10"
         initial={{ opacity: 0, y: 30 }}
@@ -44,13 +44,13 @@ export function PriceComparison() {
               aria-hidden="true"
               className="w-1.5 h-1.5 rounded-full bg-gold-royal"
             />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-glow font-inter">
+            <span className="text-xs font-bold text-gold-glow font-hind-siliguri tracking-normal">
               সত্যিকারের মূল্য
             </span>
           </span>
         </motion.div>
 
-        <h2 className="text-3xl md:text-5xl font-bold text-center mb-14 font-hind-siliguri text-gold-gradient leading-tight tracking-tight">
+        <h2 className="text-3xl md:text-5xl font-bold text-center mb-14 font-hind-siliguri text-gold-gradient leading-[1.25]">
           {copyBn.priceComparison.heading}
         </h2>
 
@@ -83,15 +83,15 @@ export function PriceComparison() {
                   <div className={[
                     "md:hidden p-5 rounded-2xl flex items-center justify-between border",
                     isLast
-                      ? "bg-red-alert/10 border-red-alert/30 shadow-[0_0_20px_rgba(239,68,68,0.15)]"
-                      : "luxe-glass border-white-pure/10"
+                      ? "bg-red-coral/12 border-red-coral/40 shadow-[0_0_20px_rgba(248,113,113,0.16)]"
+                      : "luxe-glass border-white-pure/15"
                   ].join(" ")}>
-                    <span className="text-white-pure/80 font-noto-bengali text-base">
+                    <span className="text-ink-on-dark font-noto-bengali text-base">
                       {item.label}
                     </span>
                     <span className={[
-                      "font-bold font-hind-siliguri text-xl",
-                      isLast ? "text-red-500 text-2xl" : "text-white-pure"
+                      "font-bold font-hind-siliguri text-xl tabular-nums",
+                      isLast ? "text-red-coral text-2xl" : "text-white-pure"
                     ].join(" ")}>
                       {item.value}
                     </span>
@@ -100,14 +100,14 @@ export function PriceComparison() {
                   {/* Desktop Layout (Ascending Bars) */}
                   <div className="hidden md:flex flex-col items-center w-full h-full justify-end group-hover:-translate-y-2 transition-transform duration-500">
                     <div className="text-center mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute -top-12 w-[150%] left-1/2 -translate-x-1/2">
-                      <span className="block text-white-pure/60 text-sm font-noto-bengali">
+                      <span className="block text-ink-on-dark-muted text-sm font-noto-bengali">
                         {item.label}
                       </span>
                     </div>
 
                     <span className={[
-                      "block text-2xl lg:text-3xl font-bold font-hind-siliguri mb-4 z-10 transition-colors duration-300",
-                      isLast ? "text-red-alert scale-110" : "text-white-pure/90 group-hover:text-gold-royal"
+                      "block text-2xl lg:text-3xl font-bold font-hind-siliguri mb-4 z-10 transition-colors duration-300 tabular-nums",
+                      isLast ? "text-red-coral scale-110" : "text-ink-on-dark group-hover:text-gold-glow"
                     ].join(" ")}>
                       {item.value}
                     </span>
@@ -116,8 +116,8 @@ export function PriceComparison() {
                       className={[
                         "w-full rounded-t-2xl relative overflow-hidden",
                         isLast
-                          ? "bg-gradient-to-t from-red-alert/5 to-red-alert/20 border-t border-x border-red-alert/40 shadow-[0_-10px_30px_rgba(239,68,68,0.15)]"
-                          : "bg-gradient-to-t from-white-pure/5 to-white-pure/10 border-t border-x border-white-pure/10 group-hover:border-gold-royal/30"
+                          ? "bg-gradient-to-t from-red-coral/10 to-red-coral/25 border-t border-x border-red-coral/45 shadow-[0_-10px_30px_rgba(248,113,113,0.16)]"
+                          : "bg-gradient-to-t from-white-pure/5 to-white-pure/10 border-t border-x border-white-pure/15 group-hover:border-gold-royal/35"
                       ].join(" ")}
                       style={{ height: `${heightPercent}%` }}
                       initial={{ height: 0 }}
@@ -146,10 +146,10 @@ export function PriceComparison() {
           {/* Desktop Labels under the bars */}
           <div className="hidden md:flex justify-between mt-4 px-2">
              {copyBn.priceComparison.items.map((item, index) => (
-                <div key={`label-${index}`} className="w-1/5 text-center">
+                <div key={`label-${index}`} className="w-1/5 text-center px-1">
                   <span className={[
-                    "font-noto-bengali text-sm",
-                    index === copyBn.priceComparison.items.length - 1 ? "text-red-400 font-medium" : "text-white-pure/60"
+                    "font-noto-bengali text-sm leading-snug block",
+                    index === copyBn.priceComparison.items.length - 1 ? "text-red-coral font-semibold" : "text-ink-on-dark-muted"
                   ].join(" ")}>
                     {item.label}
                   </span>
@@ -158,7 +158,7 @@ export function PriceComparison() {
           </div>
         </div>
 
-        {/* Bundle highlight card */}
+        {/* Bundle highlight card with Animated Gold Border Beam */}
         <motion.div
           className={[
             "relative overflow-hidden",
@@ -172,6 +172,7 @@ export function PriceComparison() {
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: EASE_LUXE }}
         >
+          <BorderBeam tone="gold" />
           {/* Giant ৳ watermark */}
           <div
             aria-hidden="true"
@@ -187,7 +188,7 @@ export function PriceComparison() {
           <GoldCornerMark className="absolute bottom-4 right-4" rotate={180} />
 
           <div className="relative z-10">
-            <h3 className="text-xl md:text-2xl font-semibold mb-8 text-white-pure/80 font-hind-siliguri tracking-wide">
+            <h3 className="text-xl md:text-2xl font-semibold mb-8 text-ink-on-dark font-hind-siliguri leading-snug">
               {copyBn.priceComparison.appPriceHeading}
             </h3>
 
@@ -222,15 +223,16 @@ export function PriceComparison() {
               ))}
             </ul>
 
-            <div className="pt-8 border-t border-gold-royal/15 relative">
-              {/* Decorative gold quotation */}
-              <span
-                aria-hidden="true"
-                className="absolute -top-5 left-1/2 -translate-x-1/2 text-4xl text-gold-royal/40 font-playfair leading-none select-none bg-[color:var(--color-emerald-night)] px-4"
-              >
-                ❝
-              </span>
-              <p className="text-xl md:text-2xl italic text-white-pure/90 font-noto-bengali leading-relaxed">
+            <div className="pt-2 relative">
+              {/* Split horizontal divider around decorative gold quotation — blends seamlessly */}
+              <div className="flex items-center justify-center gap-4 mb-5" aria-hidden="true">
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-royal/30" />
+                <span className="text-3xl text-gold-glow/65 font-playfair leading-none select-none">
+                  ❝
+                </span>
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-royal/30" />
+              </div>
+              <p className="text-xl md:text-2xl italic text-ink-on-dark font-noto-bengali leading-[1.75] max-w-[54ch] mx-auto">
                 {copyBn.priceComparison.quote}
               </p>
             </div>
@@ -258,17 +260,17 @@ function PriceReveal({
 
   return (
     <div ref={ref} className="flex items-end justify-center gap-4 flex-wrap">
-      <span className="text-xl md:text-2xl text-white-pure/40 line-through font-hind-siliguri">
-        ৳{original}
+      <span className="text-xl md:text-2xl text-ink-on-dark-muted line-through font-hind-siliguri tabular-nums">
+        ৳{toBnNumberString(original, false)}
       </span>
       <span
         className={[
-          "text-6xl md:text-7xl lg:text-[5.5rem] font-bold leading-none font-hind-siliguri",
+          "text-6xl md:text-7xl lg:text-[5.5rem] font-bold leading-none font-hind-siliguri tabular-nums",
           "text-gold-gradient",
           inView ? "luxe-countup-pop" : "",
         ].join(" ")}
       >
-        ৳{inView ? value : 0}
+        ৳{toBnNumberString(inView ? value : 0, false)}
       </span>
     </div>
   );

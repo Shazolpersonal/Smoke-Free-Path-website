@@ -1,221 +1,258 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { SectionWrapper } from "@/components/ui";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Banknote,
+  Clock,
+  HeartPulse,
+  Hourglass,
+  Quote,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  BorderBeam,
+  LuxeDivider,
+  NumberTicker,
+  SectionWrapper,
+  SpotlightCard,
+} from "@/components/ui";
 import { copyBn } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
 
-/* Counter animation hook — preserved behaviour, identical math. */
-function useCountUp(
-  end: number,
-  duration: number = 2500,
-  shouldStart: boolean = false,
-) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!shouldStart) return;
-
-    let startTime: number | null = null;
-    let animationFrame: number;
-
-    const animate = (currentTime: number) => {
-      if (!startTime) startTime = currentTime;
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      // Extra smooth cinematic easing (easeOutQuart)
-      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      setCount(Math.floor(easeOutQuart * end));
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
-      }
-    };
-
-    animationFrame = requestAnimationFrame(animate);
-
-    return () => {
-      if (animationFrame) cancelAnimationFrame(animationFrame);
-    };
-  }, [end, duration, shouldStart]);
-
-  return count;
+interface StatMeta {
+  category: string;
+  icon: LucideIcon;
 }
 
-function EditorialStat({
-  number,
-  label,
-  index,
-  total,
-}: {
-  number: string;
-  label: string;
-  index: number;
-  total: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
-
-  const numericValue = parseInt(number.replace(/[^0-9]/g, ""));
-  const hasNumber = !isNaN(numericValue);
-  const animatedCount = useCountUp(numericValue, 2500, isInView && hasNumber);
-
-  const formatNumber = (num: number) => {
-    const original = number;
-    if (original.includes("৳")) return `৳${num.toLocaleString("bn-BD")}`;
-    if (original.includes("%")) return `${num}%`;
-    if (original.includes(",")) return num.toLocaleString("bn-BD");
-    return num.toString();
-  };
-
-  // Create an alternating layout logic to make it look like an editorial spread
-  const isEven = index % 2 === 0;
-  // First item gets special treatment
-  const isFirst = index === 0;
-
-  return (
-    <motion.div
-      ref={ref}
-      className={`relative w-full flex flex-col md:flex-row items-center justify-between py-16 md:py-24 border-b border-white-pure/5 last:border-0 group ${
-        isEven ? "md:flex-row-reverse" : ""
-      }`}
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 1.2, delay: index * 0.15, ease: EASE_LUXE }}
-    >
-      {/* Background Hover Effect - Cinematic wide gradient sweep */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-alert/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 blur-2xl" />
-
-      {/* Number Side */}
-      <div className={`w-full md:w-1/2 flex ${isEven ? "justify-start md:justify-end" : "justify-start"} mb-8 md:mb-0`}>
-        <div className="relative">
-          {/* Subtle glow behind the number */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-red-alert/10 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10 pointer-events-none" />
-
-          <motion.div
-            className={`${isFirst ? "text-7xl md:text-8xl lg:text-[140px]" : "text-6xl md:text-7xl lg:text-[110px]"} font-black text-red-alert/90 font-hind-siliguri tracking-tighter leading-none group-hover:text-red-500 transition-colors duration-700`}
-            style={{
-              textShadow: "0 10px 40px rgba(184, 52, 45, 0.2)",
-              WebkitTextStroke: "1px rgba(184, 52, 45, 0.4)"
-            }}
-          >
-            {hasNumber && isInView ? formatNumber(animatedCount) : number}
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Text Side */}
-      <div className={`w-full md:w-5/12 flex flex-col ${isEven ? "items-start text-left" : "items-start md:items-end md:text-right"}`}>
-        <div className="flex items-center gap-4 mb-4 opacity-40 font-mono text-sm tracking-widest text-gold-royal/80">
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <span className="w-8 h-[1px] bg-gold-royal/40"></span>
-          <span>{String(total).padStart(2, '0')}</span>
-        </div>
-        <div className="text-2xl md:text-3xl lg:text-4xl text-white-pure/90 font-noto-bengali leading-snug font-medium max-w-sm">
-          {label}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+const STAT_META: ReadonlyArray<StatMeta> = [
+  { category: "আর্থিক ক্ষয়", icon: Banknote },
+  { category: "সময়ের ক্ষয়", icon: Clock },
+  { category: "জাতীয় চিত্র", icon: Users },
+  { category: "অকাল প্রয়াণ", icon: HeartPulse },
+  { category: "হৃত আয়ু", icon: Hourglass },
+];
 
 export function Reality() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const words = copyBn.reality.heading.trim().split(/\s+/);
+  const splitIndex = Math.max(1, words.length - 2);
+  const leadHeading = words.slice(0, splitIndex).join(" ");
+  const accentHeading = words.slice(splitIndex).join(" ");
+
+  const rawQuote = copyBn.reality.quote.trim();
+  const dashIdx = rawQuote.indexOf("—");
+  const leadQuote =
+    dashIdx !== -1 ? `${rawQuote.slice(0, dashIdx).trim()} —` : rawQuote;
+  const accentQuote =
+    dashIdx !== -1 ? rawQuote.slice(dashIdx + 1).trim() : "";
+
+  const featuredStat = copyBn.reality.stats[0];
+  const featuredMeta = STAT_META[0];
+  const FeaturedIcon = featuredMeta.icon;
+  const secondaryStats = copyBn.reality.stats.slice(1);
+
   return (
     <SectionWrapper
       id="reality"
       bgVariant="transparent"
-      className="relative bg-ink-velvet min-h-screen flex flex-col"
+      className="relative bg-ink-velvet overflow-hidden flex flex-col pt-10 pb-12 md:pt-14 md:pb-16"
     >
-      {/* Cinematic Environmental Effects */}
-      <div className="absolute inset-0 luxe-noise opacity-30 pointer-events-none mix-blend-overlay" />
-      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-black/60 to-transparent pointer-events-none z-0" />
-      <div className="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-black/80 to-transparent pointer-events-none z-0" />
+      {/* Subtle atmospheric backdrop (clipped to prevent horizontal overflow) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 overflow-hidden pointer-events-none z-0"
+      >
+        <div className="absolute inset-0 luxe-noise opacity-30 mix-blend-overlay" />
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-black/50 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
+        <div className="absolute top-[14%] right-[-10%] w-[70vw] h-[70vw] max-w-[880px] max-h-[880px] bg-red-alert/10 rounded-full blur-[140px]" />
+        <div className="absolute bottom-[8%] left-[-10%] w-[55vw] h-[55vw] max-w-[720px] max-h-[720px] bg-gold-royal/5 rounded-full blur-[120px]" />
+      </div>
 
-      {/* Deep red ambient light source */}
-      <div className="absolute top-[20%] right-[-10%] w-[80vw] h-[80vw] max-w-[1000px] max-h-[1000px] bg-red-alert/5 rounded-full blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-[10%] left-[-10%] w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-gold-royal/5 rounded-full blur-[120px] pointer-events-none z-0" />
-
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-16 md:pt-32 pb-32">
-
-        {/* Intro Header */}
+      <div className="relative z-10 w-full">
+        {/* Compact Section Header */}
         <motion.div
-          className="max-w-3xl mb-32"
-          initial={{ opacity: 0, filter: "blur(10px)", y: 40 }}
-          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.5, ease: EASE_LUXE }}
+          className="text-center max-w-3xl mx-auto mb-7 md:mb-9"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 0.7, ease: EASE_LUXE }
+          }
         >
-          <div className="flex items-center gap-4 mb-8">
-            <span className="w-12 h-[1px] bg-red-alert/40"></span>
-            <span className="text-red-alert/80 font-mono text-sm tracking-[0.2em] uppercase">বাস্তবতা</span>
-          </div>
-          <h2 className="text-5xl md:text-6xl lg:text-8xl font-black text-white-pure font-hind-siliguri tracking-tighter leading-[1.1] mb-6">
-            {copyBn.reality.heading.split(' ').map((word, i, arr) => (
-              <span key={i} className={i === arr.length - 1 ? "text-red-alert block mt-2" : ""}>
-                {word}{" "}
+          <div className="flex justify-center mb-3.5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-alert/10 border border-red-coral/30 backdrop-blur-md">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rounded-full bg-red-coral"
+              />
+              <span className="text-xs font-bold text-red-coral font-hind-siliguri tracking-normal">
+                নীরব বাস্তবতা
               </span>
-            ))}
+            </span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white-pure font-hind-siliguri leading-[1.28]">
+            <span>{leadHeading}</span>{" "}
+            {accentHeading && (
+              <span className="text-red-coral">{accentHeading}</span>
+            )}
           </h2>
         </motion.div>
 
-        {/* Editorial Stats Spread */}
-        <div className="relative w-full mb-40">
-          {/* Vertical timeline spine line */}
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-white-pure/10 to-transparent -translate-x-1/2 hidden md:block" />
-
-          {copyBn.reality.stats.map((stat, index) => (
-            <EditorialStat
-              key={index}
-              number={stat.number}
-              label={stat.label}
-              index={index}
-              total={copyBn.reality.stats.length}
-            />
-          ))}
-        </div>
-
-        {/* Cinematic Quote Finale */}
+        {/* Unified Editorial Reality Glass Frame */}
         <motion.div
-          className="relative w-full min-h-[60vh] flex flex-col items-center justify-center py-24 md:py-32"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, margin: "-20% 0px" }}
-          transition={{ duration: 2, ease: EASE_LUXE }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+          animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 0.75, ease: EASE_LUXE }
+          }
         >
-          {/* Intense center spotlight for quote */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,160,23,0.1)_0%,transparent_70%)] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[800px] h-[1px] bg-gradient-to-r from-transparent via-gold-royal/30 to-transparent blur-[2px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[400px] h-[1px] bg-gradient-to-r from-transparent via-white-pure/40 to-transparent" />
+          <SpotlightCard
+            spotlightColor="rgba(212, 160, 23, 0.14)"
+            className="rounded-2xl md:rounded-3xl luxe-glass !border-gold-royal/25 overflow-hidden shadow-[0_20px_50px_rgba(6,24,18,0.5)]"
+          >
+            <BorderBeam tone="gold" />
 
-          <div className="relative z-10 w-full max-w-5xl mx-auto text-center px-4">
-            <motion.div
-              className="text-gold-royal/30 font-playfair text-[8rem] md:text-[12rem] leading-none absolute -top-16 md:-top-24 left-1/2 -translate-x-1/2 -z-10 select-none opacity-40 blur-[1px]"
-              initial={{ y: 50, scale: 0.9 }}
-              whileInView={{ y: 0, scale: 1 }}
-              transition={{ duration: 2, ease: EASE_LUXE }}
-            >
-              &quot;
-            </motion.div>
+            <div className="relative z-10">
+              {/* Top Featured Strip (৳৭২,০০০) */}
+              {featuredStat && (
+                <div className="p-5 sm:p-6 border-b border-white-pure/10">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+                    <div className="lg:col-span-5 min-w-0 flex flex-col items-start">
+                      <div className="inline-flex items-center gap-2 mb-2.5 px-2.5 py-1 rounded-full bg-[#15261F] border border-gold-royal/25">
+                        <span
+                          aria-hidden="true"
+                          className="w-5 h-5 rounded-full bg-red-alert/15 border border-red-coral/35 flex items-center justify-center text-red-coral shrink-0"
+                        >
+                          <FeaturedIcon
+                            className="w-3 h-3"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <span className="text-xs font-semibold text-ink-on-dark-muted font-hind-siliguri tracking-normal">
+                          {featuredMeta.category}
+                        </span>
+                      </div>
 
-            <motion.h3
-              className="text-4xl md:text-5xl lg:text-7xl font-black text-white-pure leading-[1.1] font-hind-siliguri tracking-tight"
-              style={{
-                textShadow: "0 20px 40px rgba(0,0,0,0.5)"
-              }}
-              initial={{ y: 40, opacity: 0, filter: "blur(10px)" }}
-              whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-              transition={{ duration: 1.5, delay: 0.3, ease: EASE_LUXE }}
-            >
-              {copyBn.reality.quote.split('—').map((part, i) => (
-                <span key={i} className={i === 1 ? "block text-gold-gradient mt-4 md:mt-8 text-5xl md:text-6xl lg:text-8xl" : "block"}>
-                  {part}{i === 0 ? " —" : ""}
-                </span>
-              ))}
-            </motion.h3>
-          </div>
+                      <div className="w-full min-w-0 text-3xl sm:text-4xl md:text-5xl font-black font-hind-siliguri text-red-coral leading-[1.15] tabular-nums">
+                        <NumberTicker
+                          displayText={featuredStat.number}
+                          duration={1800}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7 min-w-0 lg:border-l lg:border-white-pure/10 lg:pl-6">
+                      <p className="text-base sm:text-lg text-ink-on-dark font-noto-bengali leading-[1.7]">
+                        {featuredStat.label}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Middle 4-Column Stat Strip */}
+              <ul className="grid grid-cols-2 lg:grid-cols-4 m-0 p-0 list-none">
+                {secondaryStats.map((stat, offset) => {
+                  const index = offset + 1;
+                  const meta = STAT_META[index] ?? STAT_META[0];
+                  const StatIcon = meta.icon;
+                  const isTopMobileRow = offset < 2;
+
+                  return (
+                    <li
+                      key={`${meta.category}-${index}`}
+                      className={[
+                        "p-4 sm:p-5 min-w-0 flex flex-col justify-between",
+                        "odd:border-r lg:border-r lg:last:border-r-0 border-white-pure/10",
+                        isTopMobileRow
+                          ? "border-b lg:border-b-0 border-white-pure/10"
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="text-xs font-semibold text-ink-on-dark-muted font-hind-siliguri tracking-normal">
+                            {meta.category}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="w-7 h-7 rounded-lg bg-red-alert/15 border border-red-coral/30 flex items-center justify-center text-red-coral shrink-0"
+                          >
+                            <StatIcon
+                              className="w-3.5 h-3.5"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+
+                        <div className="w-full min-w-0 text-2xl sm:text-3xl md:text-[2rem] font-black font-hind-siliguri text-red-coral leading-[1.15] tabular-nums mb-2.5">
+                          <NumberTicker
+                            displayText={stat.number}
+                            duration={1800}
+                          />
+                        </div>
+                      </div>
+
+                      <p className="text-sm sm:text-[15px] text-ink-on-dark font-noto-bengali leading-[1.65]">
+                        {stat.label}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Bottom Inline Manifesto Footer */}
+              <div className="border-t border-gold-royal/20 bg-[radial-gradient(ellipse_at_center,rgba(212,160,23,0.08)_0%,transparent_75%)] px-5 py-5 sm:px-8 sm:py-6 text-center">
+                <div className="flex justify-center mb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15261F] border border-gold-royal/30">
+                    <Quote
+                      className="w-3 h-3 text-gold-glow shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="text-[11px] font-bold text-gold-glow font-hind-siliguri tracking-normal">
+                      সত্যের উপলব্ধি
+                    </span>
+                  </span>
+                </div>
+
+                <figure className="m-0 max-w-3xl mx-auto">
+                  <blockquote className="m-0">
+                    <h3 className="m-0 font-hind-siliguri">
+                      <span className="block text-base sm:text-lg md:text-xl font-semibold text-ink-on-dark font-hind-siliguri leading-[1.55]">
+                        {leadQuote}
+                      </span>
+                      {accentQuote && (
+                        <span className="block text-lg sm:text-2xl md:text-[1.65rem] font-bold text-gold-gradient font-hind-siliguri leading-[1.45] mt-1.5">
+                          {accentQuote}
+                        </span>
+                      )}
+                    </h3>
+                  </blockquote>
+                </figure>
+              </div>
+            </div>
+          </SpotlightCard>
         </motion.div>
 
+        {/* Smooth editorial transition into AnimatedReviews (#reviews) */}
+        <LuxeDivider
+          tone="gold"
+          size="sm"
+          className="mt-8 md:mt-10 mb-0 opacity-75"
+        />
       </div>
     </SectionWrapper>
   );

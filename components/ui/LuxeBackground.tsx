@@ -36,6 +36,11 @@ export function LuxeBackground({
         className,
       )}
     >
+      {/* Opaque abyss base for hero so light body background never bleeds through */}
+      {variant === "hero" && (
+        <div className="absolute inset-0 bg-emerald-abyss" />
+      )}
+
       {/* Base gradient */}
       <div className={cn("absolute inset-0", layers.base)} />
 
@@ -97,27 +102,26 @@ function getVariantLayers(variant: NonNullable<LuxeBackgroundProps["variant"]>):
     case "hero":
       return {
         base:
-          "bg-[linear-gradient(140deg,var(--color-emerald-abyss)_0%,var(--color-emerald-night)_40%,var(--color-emerald-deep)_75%,rgba(212,160,23,0.18)_100%)]",
+          "bg-[linear-gradient(140deg,var(--color-emerald-abyss)_0%,var(--color-emerald-night)_38%,var(--color-emerald-deep)_68%,rgba(30,96,145,0.45)_85%,rgba(212,160,23,0.22)_100%)]",
         orbs: [
           {
-            drift: "luxe-orb-drift-a",
-            position: "top-[-10%] left-[-8%] w-[380px] h-[380px]",
-            tint: "bg-emerald-bright/25",
+            drift: "luxe-aurora-breathe",
+            position: "top-[-12%] left-[-10%] w-[440px] h-[440px]",
+            tint: "bg-emerald-deep/45",
           },
           {
             drift: "luxe-orb-drift-b",
-            position: "bottom-[-15%] right-[-10%] w-[420px] h-[420px]",
-            tint: "bg-gold-royal/18",
+            position: "top-[18%] left-[32%] w-[360px] h-[360px] opacity-40",
+            tint: "bg-blue-serenity/30",
           },
           {
-            drift: "luxe-orb-drift-a",
-            position:
-              "top-[40%] right-[25%] w-[220px] h-[220px] opacity-35",
-            tint: "bg-gold-glow/12",
+            drift: "luxe-aurora-breathe",
+            position: "bottom-[-16%] right-[-10%] w-[460px] h-[460px]",
+            tint: "bg-gold-royal/25",
           },
         ],
         radial:
-          "radial-gradient(60% 50% at 70% 30%, rgba(245, 201, 71, 0.08) 0%, transparent 70%)",
+          "radial-gradient(65% 55% at 72% 28%, rgba(245, 201, 71, 0.14) 0%, rgba(30, 96, 145, 0.10) 45%, transparent 75%)",
         pattern:
           "radial-gradient(circle at 2px 2px, rgba(245,201,71,0.10) 1px, transparent 0)",
         patternClass: "opacity-[0.35]",

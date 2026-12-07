@@ -22,15 +22,13 @@ export function FounderStory() {
     <SectionWrapper
       id="story"
       bgVariant="transparent"
+      background={<LuxeBackground variant="parchment" withNoise />}
       className="relative overflow-hidden"
     >
-      {/* Warm parchment background with gentle gold orbs and paper grain */}
-      <LuxeBackground variant="parchment" withNoise />
-
       {/* Decorative top ornament — tiny */}
       <motion.div
         aria-hidden="true"
-        className="relative z-10 flex justify-center mb-6 text-gold-royal/50 text-3xl font-amiri select-none"
+        className="relative z-10 flex justify-center mb-6 text-gold-bronze/75 text-3xl font-amiri select-none"
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
@@ -57,8 +55,8 @@ export function FounderStory() {
           <div
             className={[
               "relative rounded-3xl",
-              "bg-white-pure/60 backdrop-blur-sm",
-              "border border-gold-royal/20",
+              "bg-white-pure/85 backdrop-blur-sm",
+              "border border-gold-royal/25",
               "px-6 py-10 md:px-14 md:py-16",
               "shadow-luxe-lg",
             ].join(" ")}
@@ -78,7 +76,7 @@ export function FounderStory() {
       {/* Decorative bottom ornament — "Al-Fatiha" reminder dot */}
       <motion.div
         aria-hidden="true"
-        className="relative z-10 flex justify-center mt-10 text-gold-royal/40 text-xl font-amiri select-none"
+        className="relative z-10 flex justify-center mt-10 text-gold-bronze/65 text-xl font-amiri select-none"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}

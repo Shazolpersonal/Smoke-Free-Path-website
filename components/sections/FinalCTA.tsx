@@ -17,10 +17,9 @@ export function FinalCTA() {
     <SectionWrapper
       id="final-cta"
       bgVariant="transparent"
+      background={<LuxeBackground variant="final-cta" />}
       className="relative overflow-hidden"
     >
-      <LuxeBackground variant="final-cta" />
-
       <div className="relative z-10 max-w-4xl mx-auto text-center text-white-pure">
         {/* Kicker */}
         <motion.div
@@ -35,30 +34,30 @@ export function FinalCTA() {
               aria-hidden="true"
               className="w-1.5 h-1.5 rounded-full bg-gold-royal"
             />
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-glow font-inter">
+            <span className="text-xs font-bold text-gold-glow font-hind-siliguri tracking-normal">
               আজই শুরু
             </span>
           </span>
         </motion.div>
 
         <motion.h2
-          className="text-3xl md:text-5xl lg:text-[3.4rem] font-bold mb-6 font-hind-siliguri leading-[1.2] text-gold-gradient tracking-tight"
+          className="text-3xl md:text-5xl lg:text-[3.25rem] font-bold mb-6 font-hind-siliguri leading-[1.25] text-gold-gradient"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: EASE_LUXE }}
         >
-          আজই আপনার ধোঁয়া-মুক্ত যাত্রা শুরু করুন
+          {copyBn.finalCta.heading}
         </motion.h2>
 
         <motion.p
-          className="text-xl md:text-2xl text-white-pure/80 mb-12 font-noto-bengali leading-relaxed max-w-2xl mx-auto"
+          className="text-base sm:text-lg md:text-xl text-ink-on-dark-muted mb-10 font-noto-bengali leading-[1.8] whitespace-pre-line max-w-[60ch] mx-auto"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.15, ease: EASE_LUXE }}
         >
-          মাত্র ৳৩৬৯ বিনিযোগ করুন নিজের এবং আপনার পরিবারের সুস্থ ভবিষ্যতের জন্য
+          {copyBn.finalCta.body}
         </motion.p>
 
         <motion.div
@@ -66,7 +65,7 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.3, ease: EASE_LUXE }}
-          className="flex flex-col items-center gap-5 mb-14"
+          className="flex flex-col items-center gap-4 mb-14"
         >
           <div className="luxe-float">
             <CTAButton
@@ -74,19 +73,23 @@ export function FinalCTA() {
               href="/checkout"
               size="xl"
               pulse
-              ariaLabel="৳৩৬৯ দিয়ে সম্পূর্ণ যাত্রা কিনুন"
+              ariaLabel="৳৩৬৯ দিয়ে সম্পূর্ণ সিস্টেম কিনুন"
             >
-              <span>অ্যাপগুলো ডাউনলোড করুন</span>
+              <span>{copyBn.finalCta.primaryCta}</span>
               <span aria-hidden="true" className="ml-1">
                 →
               </span>
             </CTAButton>
           </div>
 
-          <div className="flex items-center gap-2 text-gold-glow/80 font-noto-bengali text-sm md:text-base">
-            <Shield className="w-4 h-4" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-gold-glow font-hind-siliguri font-semibold text-sm md:text-base mt-1">
+            <Shield className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>৪১ দিনের মানি-ব্যাক গ্যারান্টি</span>
           </div>
+
+          <p className="text-base leading-[1.65] text-ink-on-dark-muted font-noto-bengali">
+            {copyBn.finalCta.microtext}
+          </p>
         </motion.div>
 
         {/* Gift section */}
@@ -95,32 +98,33 @@ export function FinalCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.45, ease: EASE_LUXE }}
-          className="pt-12 border-t border-gold-royal/20"
+          className="pt-10 border-t border-gold-royal/20"
         >
-          <p className="text-lg text-white-pure/75 mb-6 font-noto-bengali">
+          <p className="text-lg text-ink-on-dark mb-5 font-noto-bengali">
             পরিচিত কাউকে উপহার দিতে চান?
           </p>
 
           <CTAButton
             variant="luxe-outline"
+            tone="dark"
             href="/gift"
             size="md"
             icon={<Gift className="w-4 h-4" aria-hidden="true" />}
-            className="text-gold-glow border-gold-royal/45"
           >
-            উপহার হিসেবে কিনুন
+            {copyBn.finalCta.secondaryCta}
           </CTAButton>
         </motion.div>
 
         {/* Share bar */}
         <motion.div
-          className="mt-16 pt-10 border-t border-gold-royal/20"
+          className="mt-14 pt-10 border-t border-gold-royal/20"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.6 }}
         >
           <ShareBar
+            tone="dark"
             url={SITE_URL}
             message={copyBn.hero.headline}
             className="justify-center"
@@ -129,7 +133,7 @@ export function FinalCTA() {
 
         {/* Bookended sincerity line */}
         <motion.div
-          className="mt-14 flex items-center justify-center gap-3 text-white-pure/45"
+          className="mt-12 flex items-center justify-center gap-3 text-ink-on-dark-muted"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

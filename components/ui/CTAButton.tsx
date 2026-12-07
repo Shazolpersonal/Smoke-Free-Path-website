@@ -8,6 +8,8 @@ type Variant = "primary" | "secondary" | "luxe" | "luxe-outline" | "ghost";
 
 interface CTAButtonProps {
   variant?: Variant;
+  /** Surface tone for outline/ghost contrast (default "dark" for hero/final-cta). */
+  tone?: "light" | "dark";
   href?: string;
   onClick?: () => void;
   children: React.ReactNode;
@@ -38,7 +40,7 @@ interface CTAButtonProps {
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gold-royal text-white-pure shadow-[0_4px_12px_rgba(212,160,23,0.3)] hover:shadow-[0_6px_16px_rgba(212,160,23,0.4)]",
+    "bg-gold-royal text-charcoal font-bold shadow-[0_4px_12px_rgba(212,160,23,0.3)] hover:shadow-[0_6px_16px_rgba(212,160,23,0.4)] hover:bg-gold-soft",
   secondary:
     "border-2 border-emerald-deep text-emerald-deep bg-transparent hover:bg-emerald-deep/5",
   luxe:
@@ -52,35 +54,35 @@ const variants: Record<Variant, string> = {
     ].join(" "),
   "luxe-outline":
     [
-      "relative border-2 border-gold-royal/60 text-gold-royal bg-transparent",
-      "hover:bg-gold-royal/10 hover:border-gold-royal",
+      "relative border-2 bg-transparent",
       "shadow-[0_2px_8px_rgba(212,160,23,0.15)]",
       "hover:shadow-[0_4px_16px_rgba(212,160,23,0.25)]",
     ].join(" "),
   ghost:
-    "text-emerald-deep hover:text-gold-royal underline underline-offset-4 decoration-gold-royal/40 hover:decoration-gold-royal transition-colors",
+    "text-emerald-deep hover:text-gold-bronze underline underline-offset-4 decoration-gold-bronze/40 hover:decoration-gold-bronze transition-colors",
 };
 
 const sizes = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-lg",
-  xl: "px-10 py-5 text-xl",
+  sm: "px-4 py-2 text-sm min-h-[44px]",
+  md: "px-6 py-3 text-base min-h-[44px]",
+  lg: "px-8 py-4 text-lg min-h-[48px]",
+  xl: "px-10 py-5 text-xl min-h-[54px]",
 };
 
 // Create the motion-wrapped Link ONCE at module scope so it keeps a stable
 // component identity across renders (React Compiler / framer-motion require
 // this to preserve animation state and avoid unnecessary unmount/remount).
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 const motionProps = {
-  whileHover: { scale: 1.02, y: -2 },
-  whileTap: { scale: 0.98 },
-  transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+  whileHover: { scale: 1.025, y: -2 },
+  whileTap: { scale: 0.975 },
+  transition: { type: "spring", stiffness: 360, damping: 24 },
 } as const;
 
 export function CTAButton({
   variant = "primary",
+  tone = "dark",
   href,
   onClick,
   children,
@@ -93,10 +95,19 @@ export function CTAButton({
   ariaLabel,
 }: CTAButtonProps) {
   // Remove the shimmer class if caller opted out (variant="luxe" includes it by default).
-  const variantClasses =
+  let variantClasses =
     noShimmer && variant === "luxe"
       ? variants.luxe.replace("luxe-cta-shimmer", "")
       : variants[variant];
+
+  if (variant === "luxe-outline") {
+    variantClasses = cn(
+      variantClasses,
+      tone === "light"
+        ? "border-gold-bronze/60 text-gold-bronze hover:bg-gold-bronze/10 hover:border-gold-bronze"
+        : "border-gold-royal/60 text-gold-glow hover:bg-gold-royal/15 hover:border-gold-glow",
+    );
+  }
 
   const baseClasses = cn(
     "inline-flex items-center justify-center gap-2",
@@ -106,7 +117,7 @@ export function CTAButton({
     variantClasses,
     sizes[size],
     fullWidth && "w-full",
-    pulse && "luxe-pulse-ring",
+    pulse && "luxe-pulse-ring luxe-cta-auto-shimmer",
     className,
   );
 

@@ -15,7 +15,7 @@ import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
 
 // Bengali Headlines
 const hindSiliguri = Hind_Siliguri({
-  weight: ["700"],
+  weight: ["500", "600", "700"],
   subsets: ["bengali", "latin"],
   display: "swap",
   variable: "--font-hind-siliguri",
@@ -23,15 +23,16 @@ const hindSiliguri = Hind_Siliguri({
 
 // Bengali Body
 const notoSansBengali = Noto_Sans_Bengali({
-  weight: ["400", "500"],
-  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  subsets: ["bengali", "latin"],
   display: "swap",
   variable: "--font-noto-bengali",
 });
 
 // English Headlines
 const playfairDisplay = Playfair_Display({
-  weight: ["700"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-playfair",
@@ -39,7 +40,7 @@ const playfairDisplay = Playfair_Display({
 
 // English Body
 const inter = Inter({
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
@@ -47,7 +48,7 @@ const inter = Inter({
 
 // Arabic (Hadith/Quran)
 const amiri = Amiri({
-  weight: ["400"],
+  weight: ["400", "700"],
   subsets: ["arabic"],
   display: "swap",
   variable: "--font-amiri",
@@ -55,12 +56,15 @@ const amiri = Amiri({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ যাত্রা",
+  title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
   description:
-    "তিনটি অ্যাপ। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা। টেসলার ৩৬৯ মেথড, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে। বাংলায়। শুধু আপনার জন্য।",
+    "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও ১৬৩ MB বাংলা অডিওবুক। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির সম্পূর্ণ যাত্রা।",
   keywords: [
     "ধূমপান ছাড়া",
     "সিগারেট ছাড়া",
+    "গাঁজা ছাড়া",
+    "ইয়াবা ছাড়া",
+    "নেশা মুক্তি",
     "তামাক মুক্তি",
     "বাংলাদেশ",
     "ইসলামিক",
@@ -73,9 +77,9 @@ export const metadata: Metadata = {
   // to specify `openGraph.images` here explicitly. We keep the other
   // openGraph fields for clean social previews.
   openGraph: {
-    title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ যাত্রা",
+    title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম",
     description:
-      "তিনটি অ্যাপ। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা।",
+      "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা।",
     type: "website",
     locale: "bn_BD",
     url: "/",
@@ -83,9 +87,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ যাত্রা",
+    title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম",
     description:
-      "তিনটি অ্যাপ। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা।",
+      "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।",
   },
   robots: {
     index: true,
@@ -115,7 +119,8 @@ export default function RootLayout({
         name: "ধোঁয়া-মুক্ত পথ",
         url: SITE_URL,
         logo: `${SITE_URL}/icon.png`,
-        description: "তিনটি অ্যাপ। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা।",
+        description:
+          "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির যাত্রা।",
         contactPoint: {
           "@type": "ContactPoint",
           telephone: WHATSAPP_NUMBER,
@@ -126,9 +131,9 @@ export default function RootLayout({
       {
         "@type": "Product",
         "@id": `${SITE_URL}/#product`,
-        name: "ধোঁয়া-মুক্ত পথ - সম্পূর্ণ যাত্রা",
+        name: "ধোঁয়া-মুক্ত পথ - সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
         description:
-          "তিনটি অ্যাপ। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা। টেসলার ৩৬৯ মেথড, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
+          "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB বাংলা অডিওবুক ও প্রিন্টেবল PDF। টেসলার ৩৬৯ মেথড, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
         image: `${SITE_URL}/opengraph-image.png`,
         offers: {
           "@type": "Offer",

@@ -143,7 +143,7 @@ function buildEmailHtml(d: OrderData, id: string): string {
     <tr><td><strong>Transaction ID:</strong></td><td>${escape(d.trxId)}</td></tr>
     ${giftBlock}
   </table>
-  <p style="color:#666;margin-top:24px">Verify the bKash/Nagad transaction and reply with download links within 6 hours.</p>
+  <p style="color:#666;margin-top:24px">Verify the bKash/Nagad transaction and reply within 6 hours with the Google Drive bundle link (3 APKs + Offline Book HTML PWA + 163 MB Audiobook + Printable PDF).</p>
 </body></html>`;
 }
 

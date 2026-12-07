@@ -37,7 +37,7 @@ export function SkipPill() {
           <button
             type="button"
             onClick={reopenFromPill}
-            className="group flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-gradient-to-br from-[#10172a] to-[#0a0f1c] border border-[#D4A017]/30 text-[#faf8f1] shadow-lg hover:shadow-2xl hover:border-[#D4A017]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f1c]/80 transition-all font-hind-siliguri text-sm"
+            className="group flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 min-h-[44px] rounded-full bg-gradient-to-br from-[#10172a] to-[#0a0f1c] border border-[#D4A017]/30 text-[#faf8f1] shadow-lg hover:shadow-2xl hover:border-[#D4A017]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0f1c]/80 transition-all font-hind-siliguri text-sm"
             aria-label={hasHeard ? A11Y_TEXT.listenAgain : A11Y_TEXT.listenFirst}
             data-testid="sfp-audio-pill-play"
           >
@@ -63,7 +63,7 @@ export function SkipPill() {
           <button
             type="button"
             onClick={dismissMiniPlayer}
-            className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition"
+            className="w-11 h-11 rounded-full bg-[#10172a]/90 border border-white/15 hover:bg-white/20 text-[#faf8f1]/85 hover:text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] transition"
             aria-label={A11Y_TEXT.close}
             title={A11Y_TEXT.close}
           >

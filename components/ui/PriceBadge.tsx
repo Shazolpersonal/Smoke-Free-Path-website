@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/utils";
+import { toBnNumberString } from "./MotionPrimitives";
 
 interface PriceBadgeProps {
   original: number;
@@ -26,6 +29,16 @@ export function PriceBadge({
   className,
 }: PriceBadgeProps) {
   const discountPercent = Math.round((1 - discount / original) * 100);
+  const useBnNumerals = currency === "৳";
+  const originalText = useBnNumerals
+    ? toBnNumberString(original, false)
+    : original;
+  const discountText = useBnNumerals
+    ? toBnNumberString(discount, false)
+    : discount;
+  const discountPercentText = useBnNumerals
+    ? toBnNumberString(discountPercent, false)
+    : discountPercent;
 
   const surface =
     tone === "light"
@@ -41,9 +54,15 @@ export function PriceBadge({
         ].join(" ");
 
   const originalColor =
-    tone === "light" ? "text-charcoal/50" : "text-white-pure/55";
+    tone === "light" ? "text-ink-muted" : "text-ink-on-dark-muted";
   const labelColor =
-    tone === "light" ? "text-charcoal/75" : "text-white-pure/75";
+    tone === "light" ? "text-charcoal/85" : "text-ink-on-dark/90";
+  const priceColor =
+    tone === "light" ? "text-gold-bronze" : "text-gold-gradient";
+  const badgeColor =
+    tone === "light"
+      ? "text-red-alert bg-red-alert/12 border-red-alert/30"
+      : "text-[#FECACA] bg-[#2D1014]/95 border-red-coral/45";
 
   return (
     <div
@@ -55,27 +74,27 @@ export function PriceBadge({
       )}
     >
       <div className="flex items-center gap-3">
-        <span className={cn("text-base line-through", originalColor)}>
+        <span className={cn("text-base line-through tabular-nums", originalColor)}>
           {currency}
-          {original}
+          {originalText}
         </span>
-        <span className="text-3xl md:text-[2rem] font-bold text-gold-gradient leading-none font-hind-siliguri">
+        <span className={cn("text-3xl md:text-[2rem] font-bold leading-none font-hind-siliguri tabular-nums", priceColor)}>
           {currency}
-          {discount}
+          {discountText}
         </span>
-        <span className="text-xs font-bold text-red-alert bg-red-alert/15 px-2 py-1 rounded-full border border-red-alert/25">
-          {discountPercent}% ছাড়
+        <span className={cn("text-xs font-bold px-2.5 py-1 rounded-full border font-hind-siliguri", badgeColor)}>
+          {discountPercentText}% ছাড়
         </span>
       </div>
       {label && (
-        <p
+        <span
           className={cn(
-            "text-xs md:text-sm text-center mt-0.5 font-noto-bengali",
+            "block text-xs md:text-sm text-center mt-0.5 font-noto-bengali leading-[1.55]",
             labelColor,
           )}
         >
           {label}
-        </p>
+        </span>
       )}
     </div>
   );

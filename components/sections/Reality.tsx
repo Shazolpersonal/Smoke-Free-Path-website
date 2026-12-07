@@ -26,11 +26,11 @@ interface StatMeta {
 }
 
 const STAT_META: ReadonlyArray<StatMeta> = [
-  { category: "আর্থিক ক্ষয়", icon: Banknote },
-  { category: "সময়ের ক্ষয়", icon: Clock },
-  { category: "জাতীয় চিত্র", icon: Users },
-  { category: "অকাল প্রয়াণ", icon: HeartPulse },
-  { category: "হৃত আয়ু", icon: Hourglass },
+  { category: "তামাকে মৃত্যু", icon: HeartPulse },
+  { category: "তামাক ব্যবহারকারী", icon: Users },
+  { category: "অর্থনৈতিক ক্ষতি", icon: Banknote },
+  { category: "মাদক ব্যবহারকারী", icon: Hourglass },
+  { category: "ছাড়ার চেষ্টায় সফলতা", icon: Clock },
 ];
 
 export function Reality() {
@@ -124,7 +124,7 @@ export function Reality() {
             <BorderBeam tone="gold" />
 
             <div className="relative z-10">
-              {/* Top Featured Strip (৳৭২,০০০) */}
+              {/* Top Featured Stat Strip */}
               {featuredStat && (
                 <div className="p-5 sm:p-6 border-b border-white-pure/10">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
@@ -156,6 +156,11 @@ export function Reality() {
                       <p className="text-base sm:text-lg text-ink-on-dark font-noto-bengali leading-[1.7]">
                         {featuredStat.label}
                       </p>
+                      {featuredStat.source && (
+                        <span className="inline-block mt-2 text-xs font-semibold text-gold-glow/90 font-hind-siliguri">
+                          সূত্র: {featuredStat.source}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -206,9 +211,16 @@ export function Reality() {
                         </div>
                       </div>
 
-                      <p className="text-sm sm:text-[15px] text-ink-on-dark font-noto-bengali leading-[1.65]">
-                        {stat.label}
-                      </p>
+                      <div>
+                        <p className="text-sm sm:text-[15px] text-ink-on-dark font-noto-bengali leading-[1.65]">
+                          {stat.label}
+                        </p>
+                        {stat.source && (
+                          <span className="inline-block mt-2 text-xs font-semibold text-gold-glow/85 font-hind-siliguri">
+                            সূত্র: {stat.source}
+                          </span>
+                        )}
+                      </div>
                     </li>
                   );
                 })}

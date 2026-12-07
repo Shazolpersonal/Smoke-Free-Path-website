@@ -11,8 +11,12 @@ import { submitOrder, OrderData } from "@/lib/order";
 import {
   BKASH_NUMBER,
   NAGAD_NUMBER,
+  BUNDLE_PRICE,
+  ORIGINAL_PRICE,
+  CUSTOMER_LIMIT,
   formatBdPhoneDisplay,
 } from "@/lib/config";
+import { toBnNumberString } from "@/components/ui/MotionPrimitives";
 
 const giftSchema = z.object({
   name: z.string().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
@@ -106,7 +110,9 @@ export default function GiftPage() {
             প্রিয়জনকে উপহার দিন 🎁
           </h1>
           <p className="text-base md:text-lg text-charcoal/90 font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
-            আপনার এই উপহার হতে পারে সদকায়ে জারিয়া — ৩টি অ্যাপ, ৪১ দিনের বই, অডিওবুক ও PDF সহ মাত্র ৳৩৬৯।
+            আপনার এই উপহার হতে পারে সদকায়ে জারিয়া — ৩টি অ্যাপ, ১৩টি অধ্যায়ের ৪১ দিনের বই, ৩২টি অডিও ও PDF সহ{" "}
+            <span className="line-through opacity-75">৳{toBnNumberString(ORIGINAL_PRICE, false)}</span>{" "}
+            <strong>৳{toBnNumberString(BUNDLE_PRICE, false)}</strong> (প্রথম {toBnNumberString(CUSTOMER_LIMIT)} জনের জন্য)।
           </p>
         </div>
 
@@ -393,7 +399,7 @@ export default function GiftPage() {
                 <ol className="space-y-4 font-noto-bengali text-base md:text-lg leading-[1.75] text-charcoal/90">
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-gold-bronze shrink-0">১.</span>
-                    <span>আপনার {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপটি খুলুন।</span>
+                    <span>আপনার {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপটি খুলুন এবং <strong>সেন্ড মানি (Send Money)</strong> বেছে নিন।</span>
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-gold-bronze shrink-0">২.</span>
@@ -408,13 +414,13 @@ export default function GiftPage() {
                         <CopyNumberButton number={activeNumber} />
                       </div>
                       <span>
-                        এই <strong>পার্সোনাল</strong> নম্বরে <strong>Send Money</strong> করুন।
+                        এই <strong>পার্সোনাল</strong> নম্বরে <strong>সেন্ড মানি (Send Money)</strong> করুন (ক্যাশ আউট নয়)।
                       </span>
                     </div>
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-gold-bronze shrink-0">৩.</span>
-                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳৩৬৯</strong></span>
+                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳{toBnNumberString(BUNDLE_PRICE, false)}</strong></span>
                   </li>
                 </ol>
               </div>
@@ -442,7 +448,27 @@ export default function GiftPage() {
             </div>
 
             {/* 4. Submit */}
-            <div className="pt-8 border-t border-emerald-deep/12 text-center">
+            <div className="pt-8 border-t border-emerald-deep/12 text-center space-y-4">
+              <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
+                পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।
+              </p>
+              <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                অর্ডার করার আগে{" "}
+                <Link
+                  href="/policy/terms"
+                  className="text-emerald-deep font-bold underline hover:text-gold-bronze"
+                >
+                  শর্তাবলী
+                </Link>{" "}
+                ও{" "}
+                <Link
+                  href="/policy/refund"
+                  className="text-emerald-deep font-bold underline hover:text-gold-bronze"
+                >
+                  রিফান্ড পলিসি
+                </Link>{" "}
+                পড়ে নিন।
+              </p>
               <button
                 type="submit"
                 disabled={busy || locked}

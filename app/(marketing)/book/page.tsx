@@ -48,7 +48,7 @@ export default function BookPage() {
                 </h1>
                 <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.78] max-w-[66ch]">
                   ওয়েবসাইটেই সরাসরি বইয়ের পরিচিতি, অধ্যায় ১ থেকে ৩ এবং ৩ মিনিটের জরুরি SOS গাইড
-                  পড়ুন ও বাংলা অডিওবুক শুনুন। সম্পূর্ণ ১৫ অধ্যায়ের অফলাইন বই, ১৬৩ MB অডিওবুক,
+                  পড়ুন ও বাংলা অডিওবুক শুনুন। সম্পূর্ণ ১৩টি অধ্যায়ের অফলাইন বই, ৩২টি অডিও ট্র্যাক,
                   প্রিন্টেবল PDF ও ৩টি Android অ্যাপ একসাথে পাবেন মাত্র ৳{bundlePriceBn}-এ।
                 </p>
 

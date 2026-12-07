@@ -210,7 +210,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
               {BOOK_PREVIEW_META.title} — ফ্রি ইন্টারঅ্যাক্টিভ প্রিভিউ
             </span>
             <span className={`block text-xs sm:text-sm leading-[1.55] font-noto-bengali truncate ${styles.muted}`}>
-              পরিচিতি + অধ্যায় ১–৩ + SOS ৩ মিনিট গাইড ও অডিওবুক (অধ্যায় ৪–১৪ লকড)
+              পরিচিতি + অধ্যায় ১–৩ + SOS ৩ মিনিট গাইড ও অডিওবুক (অধ্যায় ৪–১৩ লকড)
             </span>
           </div>
         </div>
@@ -372,7 +372,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
           <div className="mt-4 pt-3 border-t border-current/10">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <span className={`block text-xs leading-[1.55] font-bold font-hind-siliguri ${styles.muted}`}>
-                সম্পূর্ণ বান্ডেলে আনলক (অধ্যায় ৪–১৪)
+                সম্পূর্ণ বান্ডেলে আনলক (অধ্যায় ৪–১৩)
               </span>
               <Lock className={`w-3.5 h-3.5 flex-none ${styles.muted}`} aria-hidden="true" />
             </div>
@@ -495,7 +495,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                   <BorderBeam tone="gold" />
                   <div className="relative z-10">
                     <h3 className="text-base md:text-lg font-bold font-hind-siliguri leading-[1.5] mb-2">
-                      অধ্যায় ৪ থেকে ১৪-তে রয়েছে আরও ১১টি পূর্ণাঙ্গ অধ্যায়, ৪১ দিনের ওয়ার্কবুক ও ১২টি শ্বাসের অডিও গাইড
+                      অধ্যায় ৪ থেকে ১৩-তে আরও ১০টি অধ্যায়, ৪১ দিনের ওয়ার্কবুক ও ১২টি শ্বাসের অডিও গাইড রয়েছে
                     </h3>
                     <p className="text-base text-ink-on-dark-muted font-noto-bengali leading-[1.75] mb-5">
                       সাথে পাচ্ছেন ৩টি Android অ্যাপ + ১৬৩ MB সম্পূর্ণ অডিওবুক + প্রিন্টেবল PDF — মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)}-এ।
@@ -548,7 +548,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                       <ul className="space-y-2.5 leading-[1.6]">
                         <li className="flex items-start gap-2.5">
                           <Check className="w-4 h-4 text-emerald-mint flex-none mt-1" aria-hidden="true" />
-                          <span>সম্পূর্ণ ১৫ অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA — Android/iPhone/PC)</span>
+                          <span>সম্পূর্ণ ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA — Android/iPhone/PC)</span>
                         </li>
                         <li className="flex items-start gap-2.5">
                           <Check className="w-4 h-4 text-emerald-mint flex-none mt-1" aria-hidden="true" />
@@ -560,7 +560,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                         </li>
                         <li className="flex items-start gap-2.5">
                           <Check className="w-4 h-4 text-emerald-mint flex-none mt-1" aria-hidden="true" />
-                          <span>৩টি Android অ্যাপ: মুহূর্ত ব্রেথ + পদক্ষেপ + ৩৬৯</span>
+                          <span>৩টি Android অ্যাপ: মুহূর্ত ব্রেথ + ৩৬৯ ধোঁয়া-মুক্ত পথ + পদক্ষেপ ধোঁয়া-মুক্ত পথ</span>
                         </li>
                       </ul>
                     </div>

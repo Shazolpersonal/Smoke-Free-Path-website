@@ -72,19 +72,19 @@ export default function DownloadPage() {
                 <span className="flex-none w-8 h-8 rounded-full bg-emerald-deep/10 text-emerald-deep font-bold font-hind-siliguri flex items-center justify-center text-sm">
                   ২
                 </span>
-                <span>
-                  আমরা আপনার বিকাশ বা নগদ লেনদেন যাচাই করে নিই (সাধারণত{" "}
-                  <strong>৬ ঘণ্টার মধ্যে</strong>)।
-                </span>
-              </li>
-              <li className="flex gap-4">
-                <span className="flex-none w-8 h-8 rounded-full bg-emerald-deep/10 text-emerald-deep font-bold font-hind-siliguri flex items-center justify-center text-sm">
-                  ৩
-                </span>
-                <span>
-                  যাচাই সম্পন্ন হলে আপনার ইমেইলে ৩টি Android APK এবং সম্পূর্ণ অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA + ১৬৩ MB অডিওবুক + প্রিন্টেবল PDF)-এর{" "}
-                  <strong>Google Drive ডাউনলোড লিংক</strong> পাঠানো হবে।
-                </span>
+                  <span>
+                    আমরা আপনার বিকাশ বা নগদ লেনদেন যাচাই করে নিই —{" "}
+                    <strong>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।</strong>
+                  </span>
+                </li>
+                <li className="flex gap-4">
+                  <span className="flex-none w-8 h-8 rounded-full bg-emerald-deep/10 text-emerald-deep font-bold font-hind-siliguri flex items-center justify-center text-sm">
+                    ৩
+                  </span>
+                  <span>
+                    যাচাই সম্পন্ন হলে আপনার ইমেইলে ৩টি Android APK এবং ১৩টি অধ্যায়ের সম্পূর্ণ অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA + ৩২টি অডিও + প্রিন্টেবল PDF)-এর{" "}
+                    <strong>Google Drive ডাউনলোড লিংক</strong> পাঠানো হবে।
+                  </span>
               </li>
               <li className="flex gap-4">
                 <span className="flex-none w-8 h-8 rounded-full bg-gold-royal/15 text-gold-bronze font-bold font-hind-siliguri flex items-center justify-center text-sm">

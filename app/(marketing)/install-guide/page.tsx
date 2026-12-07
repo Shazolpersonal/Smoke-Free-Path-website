@@ -25,9 +25,16 @@ export default function InstallGuidePage() {
           কীভাবে ইনস্টল ও ব্যবহার করবেন?
         </h1>
 
-        <p className="text-lg md:text-xl text-ink-muted text-center mb-12 font-noto-bengali max-w-2xl mx-auto leading-[1.75]">
+        <p className="text-lg md:text-xl text-ink-muted text-center mb-6 font-noto-bengali max-w-2xl mx-auto leading-[1.75]">
           চিন্তা করবেন না — Android অ্যাপ ইনস্টল করা এবং অফলাইন বই, অডিওবুক ও PDF ব্যবহার করা খুবই সহজ!
         </p>
+
+        <div className="max-w-xl mx-auto mb-12 rounded-2xl bg-white-pure border border-emerald-deep/15 px-6 py-4 text-center shadow-luxe-sm font-noto-bengali text-base md:text-lg text-charcoal space-y-1">
+          <p className="font-semibold text-emerald-deep">
+            অ্যাপ ৩টি শুধু Android-এ চলে।
+          </p>
+          <p>বই ও অডিও iPhone ও কম্পিউটারেও চলে।</p>
+        </div>
 
         <InstallGuideTabs />
 

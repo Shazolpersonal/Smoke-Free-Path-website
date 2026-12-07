@@ -134,7 +134,7 @@ export function AppCard({
         : String(total)
       : null;
 
-  const cta = demoLabel ?? "ডেমো দেখুন";
+  const cta = demoLabel ?? "অ্যাপ পরিচিতি দেখুন";
   const staggerIndex = typeof index === "number" ? index : 0;
 
   return (

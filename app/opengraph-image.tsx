@@ -182,7 +182,7 @@ export default async function Image() {
               lineHeight: 1.1,
             }}
           >
-            শেষ ধূমপান আজই হোক।
+            নেশা ছাড়া যায়।
           </span>
           <span
             style={{
@@ -193,7 +193,7 @@ export default async function Image() {
               lineHeight: 1.1,
             }}
           >
-            নতুন জীবন আগামীকাল।
+            পথটা জানলেই হয়।
           </span>
         </div>
 
@@ -215,7 +215,7 @@ export default async function Image() {
               fontWeight: 500,
             }}
           >
-            ৩টি অ্যাপ + ইন্টারঅ্যাক্টিভ বই ও অডিওবুক • ৪১ দিনের যাত্রা
+            ১৩টি অধ্যায়ের বই, ৩২টি অডিও ও ৩টি অ্যাপ • ৪১ দিনের যাত্রা
           </span>
           <div
             style={{

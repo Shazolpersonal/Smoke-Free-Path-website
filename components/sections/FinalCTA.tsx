@@ -84,11 +84,14 @@ export function FinalCTA() {
 
           <div className="flex items-center gap-2 text-gold-glow font-hind-siliguri font-semibold text-sm md:text-base mt-1">
             <Shield className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>৪১ দিনের মানি-ব্যাক গ্যারান্টি</span>
+            <span>৪১ দিনের মানি-ব্যাক প্রতিশ্রুতি</span>
           </div>
 
           <p className="text-base leading-[1.65] text-ink-on-dark-muted font-noto-bengali">
             {copyBn.finalCta.microtext}
+          </p>
+          <p className="text-sm leading-[1.65] text-gold-glow/90 font-noto-bengali">
+            {copyBn.finalCta.deliveryNote}
           </p>
         </motion.div>
 

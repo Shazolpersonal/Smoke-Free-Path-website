@@ -113,9 +113,9 @@ export default function CheckoutPage() {
               এই ৳৩৬৯ বান্ডেলে যা যা পাচ্ছেন (একবার পেমেন্ট, সারাজীবনের অ্যাক্সেস):
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
-              <li>✅ ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, পদক্ষেপ, ৩৬৯)</li>
-              <li>✅ ১৫ অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA)</li>
-              <li>✅ ১৬৩ MB বাংলা অডিওবুক (৩১টি অডিও ট্র্যাক)</li>
+              <li>✅ ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ)</li>
+              <li>✅ ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA)</li>
+              <li>✅ ৩২টি বাংলা অডিও ট্র্যাক (অডিওবুক + শ্বাস ও SOS গাইড)</li>
               <li>✅ প্রিন্টেবল PDF + ৪১ দিনের ৩-৬-৯ ডায়েরি ও ওয়ার্কবুক</li>
             </ul>
           </div>
@@ -357,11 +357,20 @@ export default function CheckoutPage() {
                 </button>
               </div>
 
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-deep/8 border border-emerald-deep/20 px-4 py-2.5 text-sm font-hind-siliguri">
+                <span className="font-bold text-emerald-deep">
+                  পেমেন্ট ধরন: সেন্ড মানি (Send Money)
+                </span>
+                <span className="text-ink-muted font-noto-bengali">
+                  পার্সোনাল নম্বরে সেন্ড মানি করুন — ক্যাশ আউট নয়
+                </span>
+              </div>
+
               <div className="bg-cream-parchment/60 p-6 md:p-8 rounded-2xl border border-emerald-deep/12">
                 <ol className="space-y-4 font-noto-bengali text-base md:text-lg leading-[1.75] text-charcoal/90">
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">১.</span>
-                    <span>আপনার {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপটি খুলুন।</span>
+                    <span>আপনার {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপটি খুলুন এবং <strong>সেন্ড মানি (Send Money)</strong> অপশন বেছে নিন।</span>
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">২.</span>
@@ -376,7 +385,7 @@ export default function CheckoutPage() {
                         <CopyNumberButton number={activeNumber} />
                       </div>
                       <span>
-                        এই <strong>পার্সোনাল</strong> নম্বরে <strong>Send Money</strong> করুন।
+                        এই <strong>পার্সোনাল</strong> নম্বরে <strong>সেন্ড মানি (Send Money)</strong> করুন।
                       </span>
                     </div>
                   </li>
@@ -419,11 +428,38 @@ export default function CheckoutPage() {
             </div>
 
             {/* 3. Submit */}
-            <div className="pt-8 border-t border-emerald-deep/12 text-center">
-              <p className="text-base text-ink-muted mb-6 font-noto-bengali leading-relaxed max-w-xl mx-auto">
-                অর্ডার পাঠানোর পর ৬ ঘণ্টার মধ্যে আপনার ইমেইলে ৩টি অ্যাপ, অফলাইন বই, অডিওবুক ও PDF-এর ডাউনলোড লিংক পৌঁছে যাবে।
+            <div className="pt-8 border-t border-emerald-deep/12 text-center space-y-5">
+              <div className="rounded-2xl bg-cream-parchment/65 border border-gold-royal/25 p-4 text-sm sm:text-base text-charcoal/90 font-noto-bengali leading-[1.75] max-w-xl mx-auto">
+                <p className="font-bold text-emerald-deep font-hind-siliguri mb-1">
+                  ৪১-দিন প্রতিশ্রুতি (রিফান্ড পলিসি)
+                </p>
+                <p>
+                  মন বদলালে টাকা ফেরত পাবেন। শুধু ৩টি কারণ লিখে পাঠান — কেন ফেরত চাইছেন। এর বাইরে আর কোনো প্রশ্ন নয়। কোনো যাচাই-বাছাইয়ের অপেক্ষা নয়।
+                </p>
+              </div>
+
+              <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
+                পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।
                 <br />
-                ইনবক্সে না পেলে অনুগ্রহ করে স্প্যাম ফোল্ডার দেখে নেবেন।
+                ইমেইলের ইনবক্সে না পেলে অনুগ্রহ করে স্প্যাম ফোল্ডার দেখে নেবেন।
+              </p>
+
+              <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                অর্ডার করার আগে{" "}
+                <Link
+                  href="/policy/terms"
+                  className="text-emerald-deep font-bold underline hover:text-gold-bronze"
+                >
+                  শর্তাবলী
+                </Link>{" "}
+                ও{" "}
+                <Link
+                  href="/policy/refund"
+                  className="text-emerald-deep font-bold underline hover:text-gold-bronze"
+                >
+                  রিফান্ড পলিসি
+                </Link>{" "}
+                পড়ে নিন।
               </p>
               <button
                 type="submit"

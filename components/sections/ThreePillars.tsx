@@ -161,7 +161,7 @@ export function ThreePillars() {
                 <h3 className="text-2xl md:text-3xl font-bold text-emerald-deep font-hind-siliguri leading-snug">
                   {threePillars.bookSummary.title}
                 </h3>
-                <p className="text-base text-charcoal/90 font-noto-bengali leading-[1.75] max-w-[65ch]">
+                <p className="text-base text-charcoal/90 font-noto-bengali leading-[1.75] max-w-[65ch] whitespace-pre-line">
                   {threePillars.bookSummary.subtitle}
                 </p>
                 <ul className="space-y-2.5 pt-1">
@@ -183,11 +183,11 @@ export function ThreePillars() {
               <div className="lg:col-span-4 flex flex-col gap-3 rounded-2xl bg-emerald-deep/5 border border-emerald-deep/15 p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-emerald-deep font-noto-bengali">
                   <Headphones className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>১৬৩ MB অডিওবুক + প্রিন্টেবল PDF</span>
+                  <span>৩২টি অডিও ট্র্যাক + প্রিন্টেবল PDF</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm font-semibold text-emerald-deep font-noto-bengali">
                   <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>১৫ অধ্যায় + ৪১ দিনের ওয়ার্কবুক</span>
+                  <span>১৩টি অধ্যায় + ৪১ দিনের ওয়ার্কবুক</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm font-semibold text-emerald-deep font-noto-bengali">
                   <Smartphone className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -214,7 +214,7 @@ export function ThreePillars() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7, delay: 0.3, ease: EASE_LUXE }}
       >
-        <p className="text-ink-muted text-center font-noto-bengali text-base md:text-lg max-w-[62ch] leading-[1.75]">
+        <p className="text-ink-muted text-center font-noto-bengali text-base md:text-lg max-w-[62ch] leading-[1.75] whitespace-pre-line">
           {threePillars.bundleHook}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-5">

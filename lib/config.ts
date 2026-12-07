@@ -39,7 +39,7 @@ export const ORIGINAL_PRICE: number = Number(
   process.env.NEXT_PUBLIC_ORIGINAL_PRICE || 963
 );
 export const CUSTOMER_LIMIT: number = Number(
-  process.env.NEXT_PUBLIC_CUSTOMER_LIMIT || 963
+  process.env.NEXT_PUBLIC_CUSTOMER_LIMIT || 1800
 );
 
 export const ORDER_WORKER_URL: string | undefined =

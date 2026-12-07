@@ -65,6 +65,9 @@ function ReviewCard({
             <span className="block text-xs sm:text-sm text-ink-on-dark-muted font-noto-bengali leading-[1.6] mt-0.5 break-words">
               {review.location} • {review.context}
             </span>
+            <span className="block text-xs text-gold-glow/80 font-hind-siliguri mt-0.5">
+              {review.date}
+            </span>
           </div>
 
           <span

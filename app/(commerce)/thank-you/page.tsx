@@ -47,11 +47,11 @@ export default function ThankYouPage() {
             </li>
             <li className="flex items-start gap-3">
               <span className="text-gold-bronze shrink-0" aria-hidden="true">⏳</span>
-              <span>লেনদেন যাচাই করা হচ্ছে (সাধারণত ৬ ঘণ্টার মধ্যে)</span>
+              <span>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📧</span>
-              <span>ইমেইলে ৩টি অ্যাপ + অফলাইন ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF-এর ডাউনলোড লিংক পাঠানো হবে</span>
+              <span>ইমেইলে ৩টি অ্যাপ + ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই, ৩২টি অডিও ও PDF-এর ডাউনলোড লিংক পাঠানো হবে</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📱</span>

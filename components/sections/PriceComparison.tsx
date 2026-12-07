@@ -45,7 +45,7 @@ export function PriceComparison() {
               className="w-1.5 h-1.5 rounded-full bg-gold-royal"
             />
             <span className="text-xs font-bold text-gold-glow font-hind-siliguri tracking-normal">
-              সত্যিকারের মূল্য
+              হিসাব করে দেখুন
             </span>
           </span>
         </motion.div>
@@ -156,6 +156,10 @@ export function PriceComparison() {
                 </div>
              ))}
           </div>
+
+          <p className="mt-6 text-center text-sm sm:text-base text-ink-on-dark-muted font-noto-bengali leading-[1.7] max-w-2xl mx-auto">
+            {copyBn.priceComparison.calculatorNote}
+          </p>
         </div>
 
         {/* Bundle highlight card with Animated Gold Border Beam */}

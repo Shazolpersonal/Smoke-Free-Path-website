@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "আচরণগত বিজ্ঞান",
     "৩৬৯ মেথড",
   ],
-  authors: [{ name: "তানভির হাসান" }],
+  authors: [{ name: "সজল ইসলাম (তানভির হাসান)" }],
   // `app/opengraph-image.tsx` and `app/twitter-image.tsx` (if present)
   // are auto-picked up by Next.js file-based metadata — we don't need
   // to specify `openGraph.images` here explicitly. We keep the other

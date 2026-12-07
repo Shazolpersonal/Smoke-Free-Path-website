@@ -10,6 +10,7 @@ const ThreePillars = dynamic(() => import("@/components/sections/ThreePillars").
 const LiveDemo = dynamic(() => import("@/components/sections/LiveDemo").then((mod) => mod.LiveDemo));
 const FounderStory = dynamic(() => import("@/components/sections/FounderStory").then((mod) => mod.FounderStory));
 const PriceComparison = dynamic(() => import("@/components/sections/PriceComparison").then((mod) => mod.PriceComparison));
+const HiddenCost = dynamic(() => import("@/components/sections/HiddenCost").then((mod) => mod.HiddenCost));
 const PromiseSection = dynamic(() => import("@/components/sections/Promise").then((mod) => mod.Promise));
 const IslamicInspiration = dynamic(() => import("@/components/sections/IslamicInspiration").then((mod) => mod.IslamicInspiration));
 const FAQ = dynamic(() => import("@/components/sections/FAQ").then((mod) => mod.FAQ));
@@ -27,6 +28,7 @@ export default function Home() {
       <LiveDemo />
       <FounderStory />
       <PriceComparison />
+      <HiddenCost />
       <PromiseSection />
       <IslamicInspiration />
       <FAQ />

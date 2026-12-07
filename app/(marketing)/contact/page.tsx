@@ -132,7 +132,7 @@ export default function ContactPage() {
               অর্ডার ট্র্যাকিং
             </h2>
             <p className="text-base text-ink-muted font-noto-bengali leading-relaxed">
-              ডাউনলোড লিংক সাধারণত ৬ ঘণ্টার মধ্যেই আপনার ইমেইলে পৌঁছে যাবে। না পেলে WhatsApp করুন।
+              পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে। না পেলে WhatsApp করুন।
             </p>
           </div>
         </div>

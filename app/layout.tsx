@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { AudioMount } from "@/components/audio/AudioMount";
+import { TrackingCapture } from "@/components/TrackingCapture";
 import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -155,6 +156,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <AudioMount />
+          <TrackingCapture />
         </AudioProvider>
       </body>
     </html>

@@ -14,6 +14,8 @@
  * it; otherwise we degrade gracefully.
  */
 
+import { getTrackingCode, reportTrackedOrder } from "@/lib/tracking";
+
 export interface OrderData {
   name: string;
   email: string;
@@ -23,6 +25,8 @@ export interface OrderData {
   recipientName?: string;
   recipientEmail?: string;
   message?: string;
+  /** Short call-link tracking code from the SMS link, if any. */
+  trackingCode?: string;
 }
 
 export interface OrderResult {
@@ -47,7 +51,9 @@ function buildEmailBody(data: OrderData): string {
   body += `Email: ${data.email}\n`;
   body += `Phone: ${data.phone}\n`;
   body += `Purpose: ${data.purpose}\n`;
-  body += `Transaction ID: ${data.trxId}\n\n`;
+  body += `Transaction ID: ${data.trxId}\n`;
+  if (data.trackingCode) body += `Tracking Code: ${data.trackingCode}\n`;
+  body += `\n`;
 
   if (data.purpose === "gift") {
     body += `GIFT DETAILS:\n-------------------\n`;
@@ -70,7 +76,12 @@ function openMailto(data: OrderData): void {
   window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
 }
 
-export async function submitOrder(data: OrderData): Promise<OrderResult> {
+export async function submitOrder(
+  input: OrderData
+): Promise<OrderResult> {
+  // Attach the call-link tracking code automatically; the customer
+  // never sees or types it.
+  const data: OrderData = { ...input, trackingCode: getTrackingCode() };
   const workerUrl = process.env.NEXT_PUBLIC_ORDER_WORKER_URL;
 
   // Path A: Worker is configured — POST JSON.
@@ -83,6 +94,7 @@ export async function submitOrder(data: OrderData): Promise<OrderResult> {
       });
 
       if (res.ok) {
+        await reportTrackedOrder(data);
         const json = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
           id?: string;
@@ -105,6 +117,7 @@ export async function submitOrder(data: OrderData): Promise<OrderResult> {
   }
 
   // Path B: no Worker configured OR Worker failed — mailto fallback.
+  await reportTrackedOrder(data);
   openMailto(data);
   return {
     ok: true,

@@ -38,9 +38,24 @@ export const BUNDLE_PRICE: number = Number(
 export const ORIGINAL_PRICE: number = Number(
   process.env.NEXT_PUBLIC_ORIGINAL_PRICE || 963
 );
-export const CUSTOMER_LIMIT: number = Number(
-  process.env.NEXT_PUBLIC_CUSTOMER_LIMIT || 1800
-);
+/**
+ * First-customer offer limit: first 1,800 people.
+ * Deliberately NOT read from NEXT_PUBLIC_CUSTOMER_LIMIT: the production
+ * Pages environment still carried the old value 963, which made /gift/
+ * show "প্রথম ৯৬৩ জন" even though the copy said 1,800. (963 is the
+ * regular price in taka, not a customer count.)
+ */
+export const CUSTOMER_LIMIT: number = 1800;
+
+/**
+ * Call-link tracking handler (see workers/tracking-handler/).
+ * Records first click + order per short SMS code; admin view lives at
+ * `${TRACKING_WORKER_URL}/admin` behind a token kept out of git.
+ */
+export const TRACKING_WORKER_URL: string = (
+  process.env.NEXT_PUBLIC_TRACKING_WORKER_URL ||
+  "https://sfp-tracking.themuhurtoofficial.workers.dev"
+).replace(/\/$/, "");
 
 export const ORDER_WORKER_URL: string | undefined =
   process.env.NEXT_PUBLIC_ORDER_WORKER_URL || undefined;

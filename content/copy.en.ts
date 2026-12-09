@@ -29,7 +29,7 @@ export const HOME_SECTIONS_EN = {
     stat: "66.2% want to quit, yet only 5.5% succeed annually.",
     statSource: "Source: WHO GATS, 2017",
     fatherTeaser:
-      "My father's name was Abdul Karim. After losing repeatedly to the wrong methods, he passed away from lung cancer at 52.",
+      "My father's name was Abdul Karim. After losing repeatedly to the wrong methods, he passed away from lung cancer at 44.",
     storyLink: {
       label: "Read full story & facts →",
       href: "/story",
@@ -267,7 +267,7 @@ export const copyEn = {
       "The last words in his diary were:",
       "'I couldn't do it, Ma.\nI don't know if I'll see my daughter's wedding day.'",
       "He couldn't.",
-      "At 52 years old — lung cancer.",
+      "At 44 years old — lung cancer.",
       "He passed away three months before my younger sister's wedding.",
       "I built this 41-day book, 32 audio tracks, and 3 companion apps in his memory.",
       "If it helps even one person reclaim their freedom, my father's memory finds peace.",

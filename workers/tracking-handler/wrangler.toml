@@ -1,0 +1,12 @@
+# Call-link tracking handler. Deployed in the site owner's Cloudflare
+# account (themuhurtoofficial) so click/order records belong to the owner,
+# independent of who hosts the Pages site.
+# ADMIN_TOKEN is set as a secret in the dashboard / deploy step.
+# Never commit the token value to git.
+name = "sfp-tracking"
+main = "src/index.js"
+compatibility_date = "2026-04-01"
+
+[[kv_namespaces]]
+binding = "TRACKING_KV"
+id = "c7235e26fee64099b3377f77b12113e4"

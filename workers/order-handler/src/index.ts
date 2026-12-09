@@ -33,6 +33,7 @@ interface OrderData {
   recipientName?: string;
   recipientEmail?: string;
   message?: string;
+  trackingCode?: string;
 }
 
 /** very small validator — no external deps */
@@ -71,7 +72,7 @@ function validateOrder(o: unknown): OrderData | string {
   }
 
   // 🛡️ Sentinel: Enforce types and bounds on optional fields
-  const optional: Array<keyof OrderData> = ["recipientName", "recipientEmail", "message"];
+  const optional: Array<keyof OrderData> = ["recipientName", "recipientEmail", "message", "trackingCode"];
   for (const k of optional) {
     if (d[k] !== undefined) {
       if (typeof d[k] !== "string") return `Field '${k}' must be a string if provided`;
@@ -141,6 +142,7 @@ function buildEmailHtml(d: OrderData, id: string): string {
     <tr><td><strong>Phone:</strong></td><td><a href="tel:+88${escape(d.phone)}">${escape(d.phone)}</a></td></tr>
     <tr><td><strong>Purpose:</strong></td><td>${d.purpose}</td></tr>
     <tr><td><strong>Transaction ID:</strong></td><td>${escape(d.trxId)}</td></tr>
+    ${d.trackingCode ? `<tr><td><strong>Tracking Code:</strong></td><td>${escape(d.trackingCode)}</td></tr>` : ""}
     ${giftBlock}
   </table>
   <p style="color:#666;margin-top:24px">Verify the bKash/Nagad transaction and reply within 6 hours with the Google Drive bundle link (3 APKs + Offline Book HTML PWA + 163 MB Audiobook + Printable PDF).</p>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   WHATSAPP_NUMBER,
   SUPPORT_EMAIL,
@@ -5,10 +6,19 @@ import {
 } from "@/lib/config";
 import { InstallGuideTabs } from "@/components/sections/InstallGuideTabs";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "ইনস্টল ও ব্যবহার গাইড | ধোঁয়া-মুক্ত পথ",
   description:
     "কীভাবে ৩টি Android অ্যাপ ইনস্টল করবেন এবং অফলাইন ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF ব্যবহার করবেন তার বিস্তারিত গাইড।",
+  alternates: { canonical: "/install-guide/" },
+  openGraph: {
+    title: "ইনস্টল ও ব্যবহার গাইড | ধোঁয়া-মুক্ত পথ",
+    description: "কীভাবে ৩টি Android অ্যাপ ইনস্টল করবেন এবং অফলাইন বই, অডিওবুক ও PDF ব্যবহার করবেন তার সহজ গাইড।",
+    url: "/install-guide/",
+    type: "website",
+    locale: "bn_BD",
+    siteName: "ধোঁয়া-মুক্ত পথ",
+  },
 };
 
 const WA_SUPPORT_HREF = `https://wa.me/${toIntlBdPhone(

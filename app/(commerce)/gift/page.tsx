@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useForm, useWatch } from "react-hook-form";
@@ -8,39 +8,96 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { CopyNumberButton, IslamicQuote } from "@/components/ui";
 import { copyBn } from "@/content";
-import { submitOrder, OrderData } from "@/lib/order";
+import { submitOrder } from "@/lib/order";
 import {
   BKASH_NUMBER,
   NAGAD_NUMBER,
   BUNDLE_PRICE,
   ORIGINAL_PRICE,
   CUSTOMER_LIMIT,
+  PAYMENT_ACCOUNT_NAME,
+  WHATSAPP_NUMBER,
   formatBdPhoneDisplay,
+  normalizeBdPhone,
+  toIntlBdPhone,
 } from "@/lib/config";
+
+const whatsappHelpUrl = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
+  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ উপহার অর্ডার নিয়ে একটু সাহায্য দরকার।"
+)}`;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 import { toBnNumberString } from "@/components/ui/MotionPrimitives";
 
-const giftSchema = z.object({
-  name: z.string().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
-  email: z.string().email("সঠিক ইমেইল ঠিকানা দিন"),
-  phone: z.string().regex(/^01[3-9]\d{8}$/, "সঠিক বাংলাদেশি মোবাইল নম্বর দিন"),
-  recipientName: z.string().min(2, "প্রাপকের নাম দিন"),
-  recipientEmail: z.string().email("প্রাপকের সঠিক ইমেইল ঠিকানা দিন"),
-  message: z.string().max(500, "মেসেজ ৫০০ অক্ষরের মধ্যে হতে হবে").optional(),
-  trxId: z.string().min(5, "সঠিক ট্রানজেকশন আইডি দিন"),
-  purpose: z.literal("gift"),
-});
+const giftSchema = z
+  .object({
+    name: z.string().trim().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
+    // WhatsApp ডেলিভারিতে ইমেইল ঐচ্ছিক — superRefine-এ যাচাই হয়।
+    email: z.string().trim(),
+    phone: z
+      .string()
+      .transform(normalizeBdPhone)
+      .pipe(
+        z
+          .string()
+          .regex(/^01[3-9]\d{8}$/, "সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01712345678)")
+      ),
+    recipientName: z.string().trim().min(2, "প্রাপকের নাম দিন"),
+    recipientEmail: z.string().trim(),
+    message: z.string().max(500, "মেসেজ ৫০০ অক্ষরের মধ্যে হতে হবে").optional(),
+    deliveryMethod: z.enum(["email", "whatsapp"]),
+    trxId: z
+      .string()
+      .trim()
+      .min(5, "সঠিক ট্রানজেকশন আইডি দিন")
+      .transform((v) => v.toUpperCase()),
+    purpose: z.literal("gift"),
+  })
+  .superRefine((data, ctx) => {
+    const checkEmail = (
+      value: string,
+      path: "email" | "recipientEmail",
+      message: string
+    ) => {
+      const required = data.deliveryMethod === "email";
+      if ((required && !EMAIL_RE.test(value)) || (value && !EMAIL_RE.test(value))) {
+        ctx.addIssue({ code: "custom", path: [path], message });
+      }
+    };
+    checkEmail(data.email, "email", "সঠিক ইমেইল ঠিকানা দিন");
+    checkEmail(
+      data.recipientEmail,
+      "recipientEmail",
+      "প্রাপকের সঠিক ইমেইল ঠিকানা দিন"
+    );
+  });
 
-type GiftFormValues = z.infer<typeof giftSchema>;
+type GiftFormInput = z.input<typeof giftSchema>;
+type GiftFormValues = z.output<typeof giftSchema>;
 
 type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
-  | { kind: "success"; message: string; mailtoFallback: boolean; orderId?: string }
+  | {
+      kind: "success";
+      message: string;
+      channel: "worker" | "mailto" | "whatsapp";
+      actionUrl?: string;
+      orderId?: string;
+    }
   | { kind: "error"; message: string };
 
 export default function GiftPage() {
   const [paymentMethod, setPaymentMethod] = useState<"bkash" | "nagad">("bkash");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const statusRef = useRef<HTMLDivElement>(null);
+
+  // ফলাফলের বার্তা এলে সেখানে স্ক্রল করে নিয়ে যাওয়া।
+  useEffect(() => {
+    if (status.kind === "success" || status.kind === "error") {
+      statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [status]);
 
   const {
     register,
@@ -48,9 +105,17 @@ export default function GiftPage() {
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<GiftFormValues>({
+  } = useForm<GiftFormInput, unknown, GiftFormValues>({
     resolver: zodResolver(giftSchema),
     defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      recipientName: "",
+      recipientEmail: "",
+      message: "",
+      deliveryMethod: "email",
+      trxId: "",
       purpose: "gift",
     },
   });
@@ -65,20 +130,32 @@ export default function GiftPage() {
     name: "message",
   });
 
+  const deliveryMethod = useWatch({
+    control,
+    name: "deliveryMethod",
+    defaultValue: "email",
+  });
+
   const onSubmit = async (data: GiftFormValues) => {
     if (status.kind === "submitting" || status.kind === "success") return;
 
     setStatus({ kind: "submitting" });
     try {
-      const res = await submitOrder(data as OrderData);
+      const res = await submitOrder({
+        ...data,
+        email: data.email || undefined,
+        recipientEmail: data.recipientEmail || undefined,
+        paymentMethod,
+      });
       if (res.ok) {
         setStatus({
           kind: "success",
           message: res.message,
-          mailtoFallback: res.mailtoFallback,
+          channel: res.channel,
+          actionUrl: res.actionUrl,
           orderId: res.id,
         });
-        reset({ purpose: "gift" });
+        reset({ purpose: "gift", deliveryMethod: "email" });
       } else {
         setStatus({
           kind: "error",
@@ -121,6 +198,7 @@ export default function GiftPage() {
           {/* Status banners */}
           {status.kind === "success" && (
             <div
+              ref={statusRef}
               role="status"
               aria-live="polite"
               className="mb-8 rounded-2xl border-2 border-gold-royal bg-gold-royal/10 p-6 text-center"
@@ -136,7 +214,11 @@ export default function GiftPage() {
                 </svg>
               </div>
               <h2 className="mb-2 text-2xl font-bold text-charcoal font-hind-siliguri">
-                উপহার পাঠানো হয়েছে 🎁
+                {status.channel === "worker"
+                  ? "উপহারের অর্ডার গৃহীত হয়েছে 🎁"
+                  : status.channel === "whatsapp"
+                    ? "শেষ ধাপ: WhatsApp-এ বার্তাটি পাঠান"
+                    : "শেষ ধাপ: মেইলটি পাঠান"}
               </h2>
               <p className="mb-4 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
                 {status.message}
@@ -147,12 +229,27 @@ export default function GiftPage() {
                 </p>
               )}
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
+                {status.actionUrl && (
+                  <a
+                    href={status.actionUrl}
+                    {...(status.channel === "whatsapp"
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
+                  >
+                    {status.channel === "whatsapp"
+                      ? "WhatsApp খুলে বার্তাটি পাঠান"
+                      : "মেইল অ্যাপ খুলুন"}
+                  </a>
+                )}
+                {status.channel === "worker" && (
                 <Link
                   href="/thank-you"
                   className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
                 >
                   পরবর্তী ধাপ দেখুন →
                 </Link>
+                )}
                 <Link
                   href="/"
                   className="inline-flex items-center justify-center min-h-[44px] rounded-xl border-2 border-emerald-deep/25 px-6 py-3 font-bold font-hind-siliguri text-charcoal transition-all hover:border-emerald-deep hover:text-emerald-deep"
@@ -165,6 +262,7 @@ export default function GiftPage() {
 
           {status.kind === "error" && (
             <div
+              ref={statusRef}
               role="alert"
               aria-live="assertive"
               className="mb-8 rounded-2xl border-2 border-red-alert bg-red-alert/5 p-5 text-center"
@@ -183,6 +281,7 @@ export default function GiftPage() {
           )}
 
           <form
+            noValidate
             onSubmit={handleSubmit(onSubmit)}
             className={`space-y-10 ${locked ? "opacity-50 pointer-events-none" : ""}`}
           >
@@ -208,6 +307,7 @@ export default function GiftPage() {
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="আপনার পুরো নাম"
+                    autoComplete="name"
                   />
                   {errors.name && (
                     <p id="name-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.name.message}</p>
@@ -215,7 +315,7 @@ export default function GiftPage() {
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
-                    ইমেইল ঠিকানা
+                    ইমেইল ঠিকানা{deliveryMethod === "whatsapp" ? " (ঐচ্ছিক)" : ""}
                   </label>
                   <input
                     id="email"
@@ -230,6 +330,8 @@ export default function GiftPage() {
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="example@email.com"
                     type="email"
+                    autoComplete="email"
+                    inputMode="email"
                   />
                   {errors.email && (
                     <p id="email-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.email.message}</p>
@@ -252,11 +354,47 @@ export default function GiftPage() {
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="01XXXXXXXXX"
                     type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
                   />
                   {errors.phone && (
                     <p id="phone-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.phone.message}</p>
                   )}
                 </div>
+              </div>
+              <div className="mt-4 p-5 bg-cream-parchment/55 rounded-2xl border border-emerald-deep/12">
+                <fieldset>
+                  <legend className="block text-base font-semibold text-charcoal mb-3 font-hind-siliguri">
+                    ডাউনলোড লিংক কোথায় পাবেন?
+                  </legend>
+                  <div className="flex flex-wrap gap-6">
+                    <label htmlFor="delivery-email" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
+                      <input
+                        id="delivery-email"
+                        type="radio"
+                        value="email"
+                        {...register("deliveryMethod")}
+                        disabled={busy}
+                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
+                      />
+                      <span>ইমেইলে</span>
+                    </label>
+                    <label htmlFor="delivery-whatsapp" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
+                      <input
+                        id="delivery-whatsapp"
+                        type="radio"
+                        value="whatsapp"
+                        {...register("deliveryMethod")}
+                        disabled={busy}
+                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
+                      />
+                      <span>WhatsApp-এ</span>
+                    </label>
+                  </div>
+                  <p className="mt-2 text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                    WhatsApp বাছলে ইমেইল না দিলেও চলবে — অর্ডারের বিবরণ সাজানো WhatsApp বার্তায় যাবে, বার্তাটি পাঠালেই অর্ডার সম্পূর্ণ হবে।
+                  </p>
+                </fieldset>
               </div>
             </div>
 
@@ -282,6 +420,7 @@ export default function GiftPage() {
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="যার জন্য পাঠাচ্ছেন"
+                    autoComplete="off"
                   />
                   {errors.recipientName && (
                     <p id="recipientName-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.recipientName.message}</p>
@@ -289,7 +428,7 @@ export default function GiftPage() {
                 </div>
                 <div>
                   <label htmlFor="recipientEmail" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
-                    প্রাপকের ইমেইল
+                    প্রাপকের ইমেইল{deliveryMethod === "whatsapp" ? " (ঐচ্ছিক)" : ""}
                   </label>
                   <input
                     id="recipientEmail"
@@ -304,6 +443,8 @@ export default function GiftPage() {
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="প্রাপকের ইমেইল ঠিকানা"
                     type="email"
+                    autoComplete="off"
+                    inputMode="email"
                   />
                   {errors.recipientEmail && (
                     <p id="recipientEmail-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.recipientEmail.message}</p>
@@ -336,7 +477,7 @@ export default function GiftPage() {
             {/* Preview Section */}
             <div className="bg-cream-parchment/70 p-6 rounded-2xl border border-gold-royal/25">
               <h3 className="text-sm font-bold text-ink-muted mb-4 font-hind-siliguri">
-                ইমেইল প্রিভিউ
+                {deliveryMethod === "whatsapp" ? "উপহার বার্তার প্রিভিউ" : "ইমেইল প্রিভিউ"}
               </h3>
               <div className="bg-white-pure p-6 rounded-xl border border-emerald-deep/12 shadow-luxe-sm">
                 <p className="text-lg font-bold text-charcoal mb-4 font-hind-siliguri">প্রিয় {recipientName},</p>
@@ -344,7 +485,7 @@ export default function GiftPage() {
                   {customMessage}
                 </p>
                 <p className="text-base text-charcoal/90 font-noto-bengali leading-relaxed">
-                  আপনার জন্য ৩টি অ্যাপ এবং ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক ও PDF-এর সম্পূর্ণ বান্ডেল উপহার হিসেবে পাঠানো হয়েছে। নিচের লিংকে ক্লিক করে ডাউনলোড করুন।
+                  আপনার জন্য ৩টি অ্যাপ এবং ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক ও PDF-এর সম্পূর্ণ বান্ডেল উপহার হিসেবে পাঠানো হবে। নিচের লিংকে ক্লিক করে ডাউনলোড করুন।
                 </p>
               </div>
             </div>
@@ -414,6 +555,10 @@ export default function GiftPage() {
                         </strong>
                         <CopyNumberButton number={activeNumber} />
                       </div>
+
+                      <p className="text-base font-noto-bengali text-charcoal/90">
+                        অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong> — পাঠানোর আগে অ্যাপে এই নামটি মিলিয়ে নিন।
+                      </p>
                       <span>
                         এই <strong>পার্সোনাল</strong> নম্বরে <strong>সেন্ড মানি (Send Money)</strong> করুন (ক্যাশ আউট নয়)।
                       </span>
@@ -434,14 +579,20 @@ export default function GiftPage() {
                   {...register("trxId")}
                   disabled={busy}
                   aria-invalid={errors.trxId ? "true" : "false"}
-                  aria-describedby={errors.trxId ? "trxId-error" : undefined}
+                  aria-describedby={errors.trxId ? "trxId-error trxId-help" : "trxId-help"}
                   className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                     errors.trxId
                       ? "border-red-alert bg-red-alert/5"
                       : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                   } placeholder:text-ink-muted/75 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all uppercase disabled:cursor-not-allowed`}
                   placeholder="যেমন: 9E5BXXXXXXXX"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
                 />
+                <p id="trxId-help" className="text-sm text-ink-muted mt-1.5 font-noto-bengali leading-relaxed">
+                  পেমেন্ট সফল হলে {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপের হিস্ট্রি (History) বা নিশ্চিতকরণ SMS-এ TrxID পাবেন — হুবহু কপি করে এখানে বসান।
+                </p>
                 {errors.trxId && (
                   <p id="trxId-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.trxId.message}</p>
                 )}
@@ -451,7 +602,9 @@ export default function GiftPage() {
             {/* 4. Submit */}
             <div className="pt-8 border-t border-emerald-deep/12 text-center space-y-4">
               <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
-                পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।
+                {deliveryMethod === "whatsapp"
+                  ? "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে WhatsApp-এই ডাউনলোড লিংক পাবেন — প্রাপকের তথ্যসহ অর্ডারের বিবরণ WhatsApp বার্তায় যাবে।"
+                  : "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।"}
               </p>
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
                 অর্ডার করার আগে{" "}
@@ -496,6 +649,17 @@ export default function GiftPage() {
                   "উপহার পাঠান"
                 )}
               </button>
+              <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                কোনো সমস্যা হলে{" "}
+                <a
+                  href={whatsappHelpUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 font-bold font-hind-siliguri text-emerald-deep underline hover:text-emerald-bright"
+                >
+                  WhatsApp-এ সাহায্য নিন
+                </a>
+              </p>
             </div>
           </form>
         </div>

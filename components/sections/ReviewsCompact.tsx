@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
 import { SectionWrapper } from "@/components/ui";
 import { HOME_REVIEWS, HOME_SECTIONS } from "@/content";
-import { EASE_LUXE } from "@/lib/motion";
+import { EASE_LUXE, fadeUp, staggerContainer } from "@/lib/motion";
 
 export function ReviewsCompact() {
   return (
@@ -29,10 +28,18 @@ export function ReviewsCompact() {
           {HOME_SECTIONS.reviews.heading}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          variants={staggerContainer()}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+        >
           {HOME_REVIEWS.map((review) => (
-            <article
+            <motion.article
               key={review.id}
+              variants={fadeUp}
+              transition={{ duration: 0.65, ease: EASE_LUXE }}
               className="rounded-2xl bg-white-pure border border-gold-royal/25 p-5 shadow-luxe-sm flex flex-col justify-between gap-4"
             >
               <div className="space-y-2.5">
@@ -40,14 +47,6 @@ export function ReviewsCompact() {
                   <span className="text-xs font-bold text-emerald-deep bg-emerald-deep/10 px-2.5 py-1 rounded-full font-hind-siliguri">
                     {review.toolUsed}
                   </span>
-                  <div className="inline-flex items-center gap-0.5" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <Star
-                        key={idx}
-                        className="w-3.5 h-3.5 text-gold-royal fill-gold-royal"
-                      />
-                    ))}
-                  </div>
                 </div>
 
                 <blockquote className="text-sm sm:text-base text-charcoal/90 font-noto-bengali leading-[1.65]">
@@ -62,9 +61,9 @@ export function ReviewsCompact() {
                   • {review.location}
                 </span>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </motion.div>
     </SectionWrapper>
   );

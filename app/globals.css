@@ -574,3 +574,51 @@
     display: none;
   }
 }
+
+/* =====================================================================
+ * মোবাইলে হালকা সৌন্দর্য — infinite blur/pulse-এর ভার কমানো।
+ * ডেস্কটপে সব আগের মতোই; মোবাইলে বড় blurred orb-এর নড়াচড়া বন্ধ,
+ * blur ছোট, glass-এর backdrop-blur হালকা, pulse/shimmer ধীর।
+ * ===================================================================== */
+@media (max-width: 767px) {
+  .luxe-orb {
+    filter: blur(48px);
+    opacity: 0.35;
+  }
+  .luxe-orb-drift-a,
+  .luxe-orb-drift-b,
+  .luxe-aurora-breathe,
+  .luxe-float {
+    animation: none;
+  }
+  .luxe-glass {
+    backdrop-filter: blur(6px) saturate(130%);
+    -webkit-backdrop-filter: blur(6px) saturate(130%);
+  }
+  .luxe-glass-light {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .luxe-noise {
+    opacity: 0.04;
+  }
+  .luxe-pulse-ring::after {
+    animation-duration: 4200ms;
+  }
+  .luxe-cta-auto-shimmer::before {
+    animation: none;
+  }
+  .border-beam-mask::before {
+    animation-duration: 11s;
+  }
+}
+
+/* অ্যাপ কার্ডের swipe সারি — scrollbar দেখাবে না, টান মসৃণ থাকবে */
+.sfp-swipe-row {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.sfp-swipe-row::-webkit-scrollbar {
+  display: none;
+}

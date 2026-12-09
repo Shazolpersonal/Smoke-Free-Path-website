@@ -1,6 +1,11 @@
 # Cloudflare Pages redirects
-
-# Redirect old paths if any (none currently needed)
-
-# SPA fallback for 404
-/* /404.html 404
+#
+# No redirect rules are currently needed.
+#
+# Do NOT add a catch-all SPA/404 fallback here (e.g. "/* /404.html 404"):
+# Cloudflare Pages _redirects only supports 301/302/303/307/308 redirects
+# and 200 proxying — other status codes such as 404 are unsupported and
+# wrangler rejects the file as invalid. Unknown paths are already served
+# the static export's top-level 404.html automatically, real pages are
+# served as files, and /<code> call-link tracking is handled by
+# functions/_middleware.ts, which a catch-all rule here could shadow.

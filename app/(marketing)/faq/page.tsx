@@ -7,12 +7,13 @@ export const metadata: Metadata = {
   title: "সাধারণ জিজ্ঞাসা (FAQ) | ধোঁয়া-মুক্ত পথ",
   description:
     "অ্যাপ ইনস্টল, পেমেন্ট, প্রাইভেসি, ৪১-দিন প্রতিশ্রুতি, iPhone সাপোর্ট — সবচেয়ে গুরুত্বপূর্ণ প্রশ্নগুলোর উত্তর এক জায়গায়।",
-  alternates: { canonical: "/faq" },
+  alternates: { canonical: "/faq/" },
   openGraph: {
     title: "সাধারণ জিজ্ঞাসা | ধোঁয়া-মুক্ত পথ",
     description:
       "অ্যাপ, পেমেন্ট, ৪১-দিন প্রতিশ্রুতি — সব প্রশ্নের উত্তর।",
-    url: "/faq",
+    url: "/faq/",
+    siteName: "ধোঁয়া-মুক্ত পথ",
     type: "website",
     locale: "bn_BD",
   },

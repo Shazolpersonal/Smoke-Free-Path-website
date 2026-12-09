@@ -26,9 +26,12 @@ interface Env {
 
 interface OrderData {
   name: string;
-  email: string;
+  /** WhatsApp ডেলিভারি বাছলে ইমেইল নাও থাকতে পারে। */
+  email?: string;
   phone: string;
   purpose: "self" | "gift";
+  paymentMethod?: "bkash" | "nagad";
+  deliveryMethod?: "email" | "whatsapp";
   trxId: string;
   recipientName?: string;
   recipientEmail?: string;
@@ -42,7 +45,6 @@ function validateOrder(o: unknown): OrderData | string {
   const d = o as Record<string, unknown>;
   const required: Array<keyof OrderData> = [
     "name",
-    "email",
     "phone",
     "purpose",
     "trxId",
@@ -59,20 +61,50 @@ function validateOrder(o: unknown): OrderData | string {
   if (d.purpose !== "self" && d.purpose !== "gift") {
     return "purpose must be 'self' or 'gift'";
   }
+  if (
+    d.paymentMethod !== undefined &&
+    d.paymentMethod !== "bkash" &&
+    d.paymentMethod !== "nagad"
+  ) {
+    return "paymentMethod must be 'bkash' or 'nagad'";
+  }
+  if (
+    d.deliveryMethod !== undefined &&
+    d.deliveryMethod !== "email" &&
+    d.deliveryMethod !== "whatsapp"
+  ) {
+    return "deliveryMethod must be 'email' or 'whatsapp'";
+  }
+  // ইমেইল ডেলিভারিতে ইমেইল বাধ্যতামূলক; WhatsApp ডেলিভারিতে ঐচ্ছিক।
+  if (d.deliveryMethod !== "whatsapp") {
+    if (typeof d.email !== "string" || d.email.length === 0) {
+      return "Field 'email' is required";
+    }
+    if (d.email.length > 255) {
+      return "Field 'email' exceeds maximum length of 255";
+    }
+  }
   if (!/^01[3-9]\d{8}$/.test(d.phone as string)) {
     return "phone must be a valid BD mobile (01[3-9]XXXXXXXX)";
   }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email as string)) {
+  if (
+    d.email !== undefined &&
+    (typeof d.email !== "string" ||
+      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))
+  ) {
     return "email is not valid";
   }
   if ((d.purpose as string) === "gift") {
-    if (!d.recipientName || !d.recipientEmail) {
-      return "gift orders need recipientName and recipientEmail";
+    if (!d.recipientName) {
+      return "gift orders need recipientName";
+    }
+    if (d.deliveryMethod !== "whatsapp" && !d.recipientEmail) {
+      return "gift orders need recipientEmail for email delivery";
     }
   }
 
   // 🛡️ Sentinel: Enforce types and bounds on optional fields
-  const optional: Array<keyof OrderData> = ["recipientName", "recipientEmail", "message", "trackingCode"];
+  const optional: Array<keyof OrderData> = ["recipientName", "recipientEmail", "message", "trackingCode", "email"];
   for (const k of optional) {
     if (d[k] !== undefined) {
       if (typeof d[k] !== "string") return `Field '${k}' must be a string if provided`;
@@ -128,7 +160,7 @@ function buildEmailHtml(d: OrderData, id: string): string {
     d.purpose === "gift"
       ? `
     <tr><td><strong>Gift for:</strong></td><td>${escape(d.recipientName || "")}</td></tr>
-    <tr><td><strong>Recipient email:</strong></td><td>${escape(d.recipientEmail || "")}</td></tr>
+    <tr><td><strong>Recipient email:</strong></td><td>${escape(d.recipientEmail || "—")}</td></tr>
     <tr><td><strong>Message:</strong></td><td>${escape(d.message || "—")}</td></tr>`
       : "";
 
@@ -138,9 +170,11 @@ function buildEmailHtml(d: OrderData, id: string): string {
   <p>Order id: <code>${id}</code></p>
   <table cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;border:1px solid #ddd">
     <tr><td><strong>Name:</strong></td><td>${escape(d.name)}</td></tr>
-    <tr><td><strong>Email:</strong></td><td><a href="mailto:${escape(d.email)}">${escape(d.email)}</a></td></tr>
+    ${d.email ? `<tr><td><strong>Email:</strong></td><td><a href="mailto:${escape(d.email)}">${escape(d.email)}</a></td></tr>` : ""}
     <tr><td><strong>Phone:</strong></td><td><a href="tel:+88${escape(d.phone)}">${escape(d.phone)}</a></td></tr>
     <tr><td><strong>Purpose:</strong></td><td>${d.purpose}</td></tr>
+    <tr><td><strong>Payment Method:</strong></td><td>${d.paymentMethod === "bkash" ? "বিকাশ (bKash)" : d.paymentMethod === "nagad" ? "নগদ (Nagad)" : "—"}</td></tr>
+    <tr><td><strong>Delivery Method:</strong></td><td>${d.deliveryMethod === "whatsapp" ? "WhatsApp" : "Email"}</td></tr>
     <tr><td><strong>Transaction ID:</strong></td><td>${escape(d.trxId)}</td></tr>
     ${d.trackingCode ? `<tr><td><strong>Tracking Code:</strong></td><td>${escape(d.trackingCode)}</td></tr>` : ""}
     ${giftBlock}
@@ -159,7 +193,7 @@ async function sendViaResend(env: Env, d: OrderData, id: string) {
     body: JSON.stringify({
       from: env.FROM_EMAIL,
       to: env.ORDER_EMAIL,
-      reply_to: d.email,
+      ...(d.email ? { reply_to: d.email } : {}),
       subject: `New Order: ${d.purpose.toUpperCase()} - ${d.name}`,
       html: buildEmailHtml(d, id),
     }),

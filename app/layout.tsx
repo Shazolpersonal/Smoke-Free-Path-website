@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { AudioMount } from "@/components/audio/AudioMount";
 import { TrackingCapture } from "@/components/TrackingCapture";
+import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA";
 import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -23,9 +24,10 @@ export const metadata: Metadata = {
     "বাংলাদেশ",
     "ইসলামিক",
     "আচরণগত বিজ্ঞান",
-    "৩৬৯ মেথড",
+    "৩-৬-৯ নিয়ম",
   ],
   authors: [{ name: "সজল ইসলাম (তানভির হাসান)" }],
+  alternates: { canonical: "/" },
   // `app/opengraph-image.tsx` and `app/twitter-image.tsx` (if present)
   // are auto-picked up by Next.js file-based metadata — we don't need
   // to specify `openGraph.images` here explicitly. We keep the other
@@ -72,7 +74,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#organization`,
         name: "ধোঁয়া-মুক্ত পথ",
         url: SITE_URL,
-        logo: `${SITE_URL}/icon.png`,
+        logo: `${SITE_URL}/brand/logomark.svg`,
         description:
           "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির যাত্রা।",
         contactPoint: {
@@ -87,20 +89,15 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#product`,
         name: "ধোঁয়া-মুক্ত পথ - সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
         description:
-          "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB বাংলা অডিওবুক ও প্রিন্টেবল PDF। টেসলার ৩৬৯ মেথড, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
-        image: `${SITE_URL}/opengraph-image.png`,
+          "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB বাংলা অডিওবুক ও প্রিন্টেবল PDF। বইয়ের নিজের ৩-৬-৯ নিয়ম, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
+        image: `${SITE_URL}/og/hero-og.svg`,
         offers: {
           "@type": "Offer",
           price: String(BUNDLE_PRICE),
           priceCurrency: "BDT",
           availability: "https://schema.org/InStock",
           priceValidUntil: "2027-12-31",
-          url: `${SITE_URL}/checkout`,
-        },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "5",
-          reviewCount: "1",
+          url: `${SITE_URL}/checkout/`,
         },
       },
     ],
@@ -155,6 +152,7 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
+          <StickyMobileCTA />
           <AudioMount />
           <TrackingCapture />
         </AudioProvider>

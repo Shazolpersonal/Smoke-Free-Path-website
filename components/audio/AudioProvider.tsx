@@ -13,13 +13,14 @@
  * is not interrupted by client-side navigation.
  *
  * State machine (uiMode):
- *   hidden  ─┐ first-visit after 1500ms ┌→ modal
- *            │                          │
- *   hidden  ─┼─ return visit (pill)   ─→ pill  ──click──→ mini
- *            │                                            │
- *            └─ dismissed                         expand →│
- *                                                        ↓
- *                                                   expanded ←esc/backdrop→ mini
+ *   hidden (default on entry, every page — no prompt/pill, per
+ *   Shazol's instruction 2026-12-10)
+ *            │ explicit startListening() from an intentional
+ *            │ in-page button only (none mounted at present)
+ *            ↓
+ *           mini ──expand──→ expanded ←esc/backdrop→ mini
+ *   The old entry prompt surfaces (modal / pill) are not mounted;
+ *   see AudioMount.tsx.
  *
  * Privacy: a small number of `sfp_audio_*` keys in localStorage remember
  * whether the user has already heard / skipped / dismissed the narration.
@@ -193,16 +194,18 @@ export function AudioProvider({ children }: { children: ReactNode }) {
 
   /* ----- uiMode state machine ----- */
   // `userOverride` captures explicit user actions (play, expand, dismiss …).
-  // Visitors land directly on the page with the corner audio pill visible
-  // (no blocking first-visit modal popup).
+  // Default is "hidden" on every page: entering the site must not prompt
+  // the visitor to play the narration (no pill, no modal — Shazol's
+  // instruction, 2026-12-10), regardless of any localStorage flags.
+  // Only an explicit startListening() from an intentional in-page
+  // button can move uiMode to "mini"/"expanded".
   const [userOverride, setUserOverride] = useState<AudioUiMode | null>(null);
   const [transcript, setTranscript] = useState<Transcript | null>(null);
 
   const uiMode: AudioUiMode = useMemo(() => {
     if (userOverride) return userOverride;
-    if (hasDismissed) return "hidden";
-    return "pill";
-  }, [userOverride, hasDismissed]);
+    return "hidden";
+  }, [userOverride]);
 
   /* ----- audio element event wiring ----- */
   useEffect(() => {
@@ -538,10 +541,17 @@ export function AudioProvider({ children }: { children: ReactNode }) {
           We intentionally DO NOT pass `autoPlay` — per Islamic adab &
           browser autoplay policies, playback requires an explicit tap.
         */}
+        {/*
+          preload="none": do not download the ~2.6 MB narration until the
+          visitor actually presses play. Playback still works because
+          play() calls audio.play(), which makes the browser load the
+          file on demand; duration display falls back to
+          AUDIO_CONFIG.durationSec until loadedmetadata fires.
+        */}
         <audio
           ref={audioRef}
           src={AUDIO_CONFIG.src}
-          preload="metadata"
+          preload="none"
           playsInline
           className="sr-only"
           aria-hidden="true"

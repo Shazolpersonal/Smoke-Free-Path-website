@@ -1,27 +1,38 @@
 "use client";
 
 /**
- * AudioMount — decides which surface (modal / pill / mini / expanded) to
- * render based on `uiMode`. Also handles the global completion side-effects:
+ * AudioMount — renders the audio player surfaces, but ONLY after the
+ * visitor has explicitly started listening.
+ *
+ * Per Shazol's instruction (2026-12-10), entering the website must not
+ * prompt anyone to play the "আব্বার কথা" narration: no modal, no
+ * floating pill, on any page. The SkipPill / MemorialModal prompt
+ * surfaces are therefore not mounted here at all, and AudioProvider's
+ * default uiMode is "hidden".
+ *
+ * MiniPlayer / ExpandedPlayer are kept (dormant) so that if an
+ * intentional in-page "listen" button is added later and calls
+ * startListening(), the visitor still gets playback controls. Until
+ * then uiMode never leaves "hidden", these dynamic chunks are never
+ * downloaded, and nothing audio-related is shown on entry. The audio
+ * file and the <audio> element (preload="none", in AudioProvider)
+ * remain in place, untouched.
+ *
+ * Also handles the global completion side-effects (only reachable after
+ * a full intentional listen):
  *   1. highlights the price section with a gentle gold/emerald glow,
  *   2. smooth-scrolls to it,
  *   3. shows an 8-second thank-you toast.
- *
- * Dynamic imports keep the first-paint bundle small: returning visitors
- * who have dismissed the player never download the modal or expanded code.
  */
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { AUDIO_CONFIG, A11Y_TEXT } from "./audio-config";
+import { useAudioPlayer } from "./AudioProvider";
 
 /** `ssr: false` — these components read `window` inside effects. */
 const MiniPlayer = dynamic(
   () => import("./MiniPlayer").then((m) => m.MiniPlayer),
-  { ssr: false }
-);
-const SkipPill = dynamic(
-  () => import("./SkipPill").then((m) => m.SkipPill),
   { ssr: false }
 );
 const ExpandedPlayer = dynamic(
@@ -31,6 +42,7 @@ const ExpandedPlayer = dynamic(
 
 export function AudioMount() {
   const [toast, setToast] = useState<string | null>(null);
+  const { uiMode } = useAudioPlayer();
 
   // Listen for the custom completion event dispatched by AudioProvider.
   useEffect(() => {
@@ -56,16 +68,20 @@ export function AudioMount() {
       window.removeEventListener("sfp:audio-completed", onCompleted as EventListener);
   }, []);
 
+  // No entry prompt: "hidden" (the default), "pill" and "modal" render
+  // no floating surface at all. Controls appear only in the "mini" /
+  // "expanded" modes, which are reached solely via an explicit
+  // startListening() call from an intentional in-page button.
+  const showControls = uiMode === "mini" || uiMode === "expanded";
+
   return (
     <>
-      <SkipPill />
-      <MiniPlayer />
-      {/*
-       * ExpandedPlayer is always rendered; its own AnimatePresence keeps
-       * the DOM empty when uiMode !== "expanded". The dynamic import
-       * above means the chunk loads on first client paint, not during SSR.
-       */}
-      <ExpandedPlayer />
+      {showControls && (
+        <>
+          <MiniPlayer />
+          <ExpandedPlayer />
+        </>
+      )}
 
       {toast && (
         <div

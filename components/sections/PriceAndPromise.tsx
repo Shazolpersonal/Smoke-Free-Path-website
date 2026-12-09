@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { BorderBeam, LuxeBackground, SectionWrapper } from "@/components/ui";
+import {
+  BorderBeam,
+  CTAButton,
+  LuxeBackground,
+  SectionWrapper,
+} from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
 
@@ -60,6 +65,17 @@ export function PriceAndPromise() {
               <p className="text-sm sm:text-base text-gold-glow/90">
                 {priceAndPromise.deliveryLine}
               </p>
+            </div>
+
+            <div className="flex justify-center pt-2">
+              <CTAButton
+                variant="luxe"
+                href={HOME_SECTIONS.hero.primaryCta.href}
+                size="lg"
+                className="w-full sm:w-auto"
+              >
+                {HOME_SECTIONS.hero.primaryCta.label}
+              </CTAButton>
             </div>
           </div>
         </div>

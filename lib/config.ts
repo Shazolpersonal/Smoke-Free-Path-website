@@ -20,6 +20,9 @@ export const NAGAD_NUMBER: string =
 export const WHATSAPP_NUMBER: string =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "01977752579";
 
+/** বিকাশ/নগদ অ্যাকাউন্টের নাম — পেমেন্টের আগে ক্রেতা মিলিয়ে নেবেন। */
+export const PAYMENT_ACCOUNT_NAME: string = "সজল ইসলাম";
+
 export const SUPPORT_EMAIL: string =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "niyyah369app@gmail.com";
 
@@ -60,11 +63,29 @@ export const TRACKING_WORKER_URL: string = (
 export const ORDER_WORKER_URL: string | undefined =
   process.env.NEXT_PUBLIC_ORDER_WORKER_URL || undefined;
 
+/**
+ * মোবাইল নম্বরকে 01… রূপে আনা — validation-এর আগে ব্যবহার করুন।
+ * বাংলা অঙ্ক (০১৭…), +880/880/00880 দিয়ে লেখা নম্বর ও ফাঁক/ড্যাশ
+ * সবই ঠিক হয়ে 11 অঙ্কের 01… রূপে আসে। মেলাতে না পারলে শুধু
+ * অঙ্কগুলো ফেরত যায়, যাতে validation সঠিক বার্তা দেখাতে পারে।
+ */
+export function normalizeBdPhone(input: string | undefined | null): string {
+  if (!input) return "";
+  const bnDigits = "০১২৩৪৫৬৭৮৯";
+  const latin = input.replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d)));
+  let digits = latin.replace(/\D/g, "");
+  if (digits.startsWith("00880")) digits = digits.slice(2);
+  if (digits.startsWith("880") && digits.length === 13) {
+    return "0" + digits.slice(3);
+  }
+  if (digits.length === 10 && digits.startsWith("1")) return "0" + digits;
+  return digits;
+}
+
 /** Convert "01977752579" → "8801977752579" for wa.me / tel: links. */
 export function toIntlBdPhone(n: string | undefined | null): string {
   if (!n) return "";
-  const digits = n.replace(/\D/g, "");
-  if (digits.startsWith("880")) return digits;
+  const digits = normalizeBdPhone(n);
   if (digits.startsWith("0")) return "880" + digits.slice(1);
   return digits;
 }

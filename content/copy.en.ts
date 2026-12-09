@@ -76,7 +76,7 @@ export const HOME_SECTIONS_EN = {
     annualCostLine: "1 pack/day (20 sticks) ≈ ৳45,000+ per year.",
     hiddenCostLine:
       "5 shop trips for a ৳50 pack means ৳100/day with tea and snacks. Skip it, and ৳100 stays with you.",
-    refundLine: "Change your mind, get a refund — just write 3 reasons.",
+    refundLine: "Buy it, follow the full 41 days, and if it still does not work for you, just write your 3 reasons and your money is refunded.",
     refundLink: {
       label: "Read Refund Policy",
       href: "/policy/refund",
@@ -299,13 +299,13 @@ export const copyEn = {
 
   promise: {
     heading: "🛡️ Our 41-Day Promise",
-    subHeading: "Change your mind, get your money back.",
+    subHeading: "Follow the full 41 days — if it does not work for you, your money is refunded.",
     intro:
-      "If you change your mind, you'll get a refund. Just send us 3 reasons why you want a refund.\nNo further questions. No waiting for verification.",
+      "Buy it, follow the full 41 days, and if it still does not work for you, just write your 3 reasons and your money is refunded.\nNo further questions. No waiting for verification.",
     thenHeading: "Simple & Fair:",
     benefits: [
-      "✓ Change your mind, get a full refund",
-      "✓ Just write 3 reasons why you are requesting a refund",
+      "✓ Follow the full 41 days after buying",
+      "✓ If it still does not work for you, write your 3 reasons for a full refund",
       "✓ No other questions, no verification delays",
     ],
     whyHeading: "Why this promise?",

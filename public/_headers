@@ -1,3 +1,10 @@
+# Cloudflare Pages _headers: every matching rule applies, in file order,
+# and a repeated header is joined with a comma instead of overriding.
+# So each narrower Cache-Control rule below first detaches the broad /*
+# value with "! Cache-Control", then sets its own — otherwise responses
+# would carry e.g. "max-age=3600, ..., max-age=31536000, immutable".
+# HTML keeps the broad rule's short cache (max-age=3600) on purpose.
+
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -7,18 +14,23 @@
   Cache-Control: public, max-age=3600
 
 /*.svg
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.mp4
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.png
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.webp
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /og-image.svg
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 # ---------- Audio narration — "আব্বার কথা" ----------
@@ -28,12 +40,28 @@
 /audio/*.mp3
   Content-Type: audio/mpeg
   Accept-Ranges: bytes
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /audio/*.webp
   Content-Type: image/webp
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /audio/*.json
   Content-Type: application/json; charset=utf-8
+  ! Cache-Control
   Cache-Control: public, max-age=86400
+
+# ---------- Hashed build assets & fonts ----------
+# /_next/static/* filenames carry a content hash, so a changed file gets
+# a new URL and these can be cached forever. Font filenames under
+# /fonts/ are versioned by name; if a font file is ever replaced, give
+# it a new filename instead of overwriting the old one.
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

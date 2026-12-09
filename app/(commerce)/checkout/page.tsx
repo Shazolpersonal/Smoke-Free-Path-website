@@ -1,40 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { CopyNumberButton } from "@/components/ui";
-import { submitOrder, OrderData } from "@/lib/order";
+import { submitOrder } from "@/lib/order";
 import {
   BKASH_NUMBER,
   NAGAD_NUMBER,
+  PAYMENT_ACCOUNT_NAME,
+  WHATSAPP_NUMBER,
   formatBdPhoneDisplay,
+  normalizeBdPhone,
+  toIntlBdPhone,
 } from "@/lib/config";
 
-const checkoutSchema = z.object({
-  name: z.string().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
-  email: z.string().email("সঠিক ইমেইল ঠিকানা দিন"),
-  phone: z
-    .string()
-    .regex(/^01[3-9]\d{8}$/, "সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01712345678)"),
-  purpose: z.enum(["self", "gift"]),
-  trxId: z.string().min(5, "সঠিক ট্রানজেকশন আইডি দিন"),
-});
+const whatsappHelpUrl = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
+  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ অর্ডার নিয়ে একটু সাহায্য দরকার।"
+)}`;
 
-type CheckoutFormValues = z.infer<typeof checkoutSchema>;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const checkoutSchema = z
+  .object({
+    name: z.string().trim().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
+    // WhatsApp ডেলিভারিতে ইমেইল ঐচ্ছিক — superRefine-এ যাচাই হয়।
+    email: z.string().trim(),
+    phone: z
+      .string()
+      .transform(normalizeBdPhone)
+      .pipe(
+        z
+          .string()
+          .regex(/^01[3-9]\d{8}$/, "সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01712345678)")
+      ),
+    purpose: z.enum(["self", "gift"]),
+    deliveryMethod: z.enum(["email", "whatsapp"]),
+    trxId: z
+      .string()
+      .trim()
+      .min(5, "সঠিক ট্রানজেকশন আইডি দিন")
+      .transform((v) => v.toUpperCase()),
+  })
+  .superRefine((data, ctx) => {
+    if (data.deliveryMethod === "email" && !EMAIL_RE.test(data.email)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["email"],
+        message: "সঠিক ইমেইল ঠিকানা দিন",
+      });
+    } else if (data.email && !EMAIL_RE.test(data.email)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["email"],
+        message: "সঠিক ইমেইল ঠিকানা দিন",
+      });
+    }
+  });
+
+type CheckoutFormInput = z.input<typeof checkoutSchema>;
+type CheckoutFormValues = z.output<typeof checkoutSchema>;
 
 type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
-  | { kind: "success"; message: string; mailtoFallback: boolean; orderId?: string }
+  | {
+      kind: "success";
+      message: string;
+      channel: "worker" | "mailto" | "whatsapp";
+      actionUrl?: string;
+      orderId?: string;
+    }
   | { kind: "error"; message: string };
 
 export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<"bkash" | "nagad">("bkash");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const statusRef = useRef<HTMLDivElement>(null);
+
+  // ফলাফলের বার্তা এলে সেখানে স্ক্রল করে নিয়ে যাওয়া।
+  useEffect(() => {
+    if (status.kind === "success" || status.kind === "error") {
+      statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [status]);
 
   const {
     register,
@@ -42,10 +94,15 @@ export default function CheckoutPage() {
     control,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<CheckoutFormValues>({
+  } = useForm<CheckoutFormInput, unknown, CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
     defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
       purpose: "self",
+      deliveryMethod: "email",
+      trxId: "",
     },
   });
 
@@ -55,18 +112,29 @@ export default function CheckoutPage() {
     defaultValue: "self",
   });
 
+  const deliveryMethod = useWatch({
+    control,
+    name: "deliveryMethod",
+    defaultValue: "email",
+  });
+
   const onSubmit = async (data: CheckoutFormValues) => {
     // Guard against double-submission while a request is in flight.
     if (status.kind === "submitting" || status.kind === "success") return;
 
     setStatus({ kind: "submitting" });
     try {
-      const res = await submitOrder(data as OrderData);
+      const res = await submitOrder({
+        ...data,
+        email: data.email || undefined,
+        paymentMethod,
+      });
       if (res.ok) {
         setStatus({
           kind: "success",
           message: res.message,
-          mailtoFallback: res.mailtoFallback,
+          channel: res.channel,
+          actionUrl: res.actionUrl,
           orderId: res.id,
         });
         reset();
@@ -122,6 +190,7 @@ export default function CheckoutPage() {
           {/* Global status banners (appear above the form) */}
           {status.kind === "success" && (
             <div
+              ref={statusRef}
               role="status"
               aria-live="polite"
               className="mb-8 rounded-2xl border-2 border-emerald-deep bg-emerald-deep/5 p-6 text-center"
@@ -137,7 +206,11 @@ export default function CheckoutPage() {
                 </svg>
               </div>
               <h2 className="mb-2 text-2xl font-bold text-emerald-deep font-hind-siliguri">
-                অর্ডার গৃহীত হয়েছে ✨
+                {status.channel === "worker"
+                  ? "অর্ডার গৃহীত হয়েছে ✨"
+                  : status.channel === "whatsapp"
+                    ? "শেষ ধাপ: WhatsApp-এ বার্তাটি পাঠান"
+                    : "শেষ ধাপ: মেইলটি পাঠান"}
               </h2>
               <p className="mb-4 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
                 {status.message}
@@ -148,12 +221,27 @@ export default function CheckoutPage() {
                 </p>
               )}
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
+                {status.actionUrl && (
+                  <a
+                    href={status.actionUrl}
+                    {...(status.channel === "whatsapp"
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
+                  >
+                    {status.channel === "whatsapp"
+                      ? "WhatsApp খুলে বার্তাটি পাঠান"
+                      : "মেইল অ্যাপ খুলুন"}
+                  </a>
+                )}
+                {status.channel === "worker" && (
                 <Link
                   href="/thank-you"
                   className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
                 >
                   পরবর্তী ধাপ দেখুন →
                 </Link>
+                )}
                 <Link
                   href="/"
                   className="inline-flex items-center justify-center min-h-[44px] rounded-xl border-2 border-emerald-deep/25 px-6 py-3 font-bold font-hind-siliguri text-charcoal transition-all hover:border-emerald-deep hover:text-emerald-deep"
@@ -166,6 +254,7 @@ export default function CheckoutPage() {
 
           {status.kind === "error" && (
             <div
+              ref={statusRef}
               role="alert"
               aria-live="assertive"
               className="mb-8 rounded-2xl border-2 border-red-alert bg-red-alert/5 p-5 text-center"
@@ -184,6 +273,7 @@ export default function CheckoutPage() {
           )}
 
           <form
+            noValidate
             onSubmit={handleSubmit(onSubmit)}
             className={`space-y-8 ${locked ? "opacity-50 pointer-events-none" : ""}`}
           >
@@ -210,6 +300,7 @@ export default function CheckoutPage() {
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="আপনার পুরো নাম"
+                    autoComplete="name"
                   />
                   {errors.name && (
                     <p id="name-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.name.message}</p>
@@ -218,7 +309,7 @@ export default function CheckoutPage() {
 
                 <div>
                   <label htmlFor="email" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
-                    ইমেইল ঠিকানা
+                    ইমেইল ঠিকানা{deliveryMethod === "whatsapp" ? " (ঐচ্ছিক)" : ""}
                   </label>
                   <input
                     id="email"
@@ -233,6 +324,8 @@ export default function CheckoutPage() {
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="example@email.com"
                     type="email"
+                    autoComplete="email"
+                    inputMode="email"
                   />
                   {errors.email && (
                     <p id="email-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.email.message}</p>
@@ -256,6 +349,8 @@ export default function CheckoutPage() {
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="01XXXXXXXXX"
                     type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
                   />
                   {errors.phone && (
                     <p id="phone-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.phone.message}</p>
@@ -292,6 +387,42 @@ export default function CheckoutPage() {
                       <span>উপহার হিসেবে</span>
                     </label>
                   </div>
+                </fieldset>
+              </div>
+
+
+              <div className="mt-4 p-5 bg-cream-parchment/55 rounded-2xl border border-emerald-deep/12">
+                <fieldset>
+                  <legend className="block text-base font-semibold text-charcoal mb-3 font-hind-siliguri">
+                    ডাউনলোড লিংক কোথায় পাবেন?
+                  </legend>
+                  <div className="flex flex-wrap gap-6">
+                    <label htmlFor="delivery-email" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
+                      <input
+                        id="delivery-email"
+                        type="radio"
+                        value="email"
+                        {...register("deliveryMethod")}
+                        disabled={busy}
+                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
+                      />
+                      <span>ইমেইলে</span>
+                    </label>
+                    <label htmlFor="delivery-whatsapp" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
+                      <input
+                        id="delivery-whatsapp"
+                        type="radio"
+                        value="whatsapp"
+                        {...register("deliveryMethod")}
+                        disabled={busy}
+                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
+                      />
+                      <span>WhatsApp-এ</span>
+                    </label>
+                  </div>
+                  <p className="mt-2 text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                    WhatsApp বাছলে ইমেইল না দিলেও চলবে — অর্ডারের বিবরণ সাজানো WhatsApp বার্তায় যাবে, বার্তাটি পাঠালেই অর্ডার সম্পূর্ণ হবে।
+                  </p>
                 </fieldset>
               </div>
 
@@ -384,6 +515,10 @@ export default function CheckoutPage() {
                         </strong>
                         <CopyNumberButton number={activeNumber} />
                       </div>
+
+                      <p className="text-base font-noto-bengali text-charcoal/90">
+                        অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong> — পাঠানোর আগে অ্যাপে এই নামটি মিলিয়ে নিন।
+                      </p>
                       <span>
                         এই <strong>পার্সোনাল</strong> নম্বরে <strong>সেন্ড মানি (Send Money)</strong> করুন।
                       </span>
@@ -413,14 +548,20 @@ export default function CheckoutPage() {
                   {...register("trxId")}
                   disabled={busy}
                   aria-invalid={errors.trxId ? "true" : "false"}
-                  aria-describedby={errors.trxId ? "trxId-error" : undefined}
+                  aria-describedby={errors.trxId ? "trxId-error trxId-help" : "trxId-help"}
                   className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                     errors.trxId
                       ? "border-red-alert bg-red-alert/5"
                       : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                   } placeholder:text-ink-muted/75 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all uppercase disabled:cursor-not-allowed`}
                   placeholder="যেমন: 9E5BXXXXXXXX"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
                 />
+                <p id="trxId-help" className="text-sm text-ink-muted mt-1.5 font-noto-bengali leading-relaxed">
+                  পেমেন্ট সফল হলে {paymentMethod === "bkash" ? "বিকাশ" : "নগদ"} অ্যাপের হিস্ট্রি (History) বা নিশ্চিতকরণ SMS-এ TrxID পাবেন — হুবহু কপি করে এখানে বসান।
+                </p>
                 {errors.trxId && (
                   <p id="trxId-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.trxId.message}</p>
                 )}
@@ -434,14 +575,20 @@ export default function CheckoutPage() {
                   ৪১-দিন প্রতিশ্রুতি (রিফান্ড পলিসি)
                 </p>
                 <p>
-                  মন বদলালে টাকা ফেরত পাবেন। শুধু ৩টি কারণ লিখে পাঠান — কেন ফেরত চাইছেন। এর বাইরে আর কোনো প্রশ্ন নয়। কোনো যাচাই-বাছাইয়ের অপেক্ষা নয়।
+                  কেনার পর পুরো ৪১ দিন মেনে চলেও যদি আপনার ক্ষেত্রে কাজ না হয়, নিজের ৩টি কারণ লিখে পাঠালেই টাকা ফেরত পাবেন। এর বাইরে আর কোনো প্রশ্ন নয়।
                 </p>
               </div>
 
               <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
-                পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।
-                <br />
-                ইমেইলের ইনবক্সে না পেলে অনুগ্রহ করে স্প্যাম ফোল্ডার দেখে নেবেন।
+                {deliveryMethod === "whatsapp" ? (
+                  "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে WhatsApp-এই ডাউনলোড লিংক পাবেন।"
+                ) : (
+                  <>
+                    পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।
+                    <br />
+                    ইমেইলের ইনবক্সে না পেলে অনুগ্রহ করে স্প্যাম ফোল্ডার দেখে নেবেন।
+                  </>
+                )}
               </p>
 
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
@@ -500,6 +647,17 @@ export default function CheckoutPage() {
                   "অর্ডার নিশ্চিত করুন"
                 )}
               </button>
+              <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                কোনো সমস্যা হলে{" "}
+                <a
+                  href={whatsappHelpUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 font-bold font-hind-siliguri text-emerald-deep underline hover:text-emerald-bright"
+                >
+                  WhatsApp-এ সাহায্য নিন
+                </a>
+              </p>
             </div>
           </form>
         </div>

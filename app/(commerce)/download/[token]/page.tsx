@@ -1,9 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
   description:
     "অর্ডার সফল হলে আপনার ইমেইলে ৩টি অ্যাপ, ইন্টারঅ্যাক্টিভ বই ও অডিওবুকের ডাউনলোড লিংক পাঠানো হবে ৬ ঘণ্টার মধ্যে।",
+  alternates: { canonical: "/download/inbox/" },
+  openGraph: {
+    title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
+    description:
+      "অর্ডার সফল হলে আপনার ইমেইলে ডাউনলোড লিংক পাঠানো হবে।",
+    url: "/download/inbox/",
+    type: "website",
+    locale: "bn_BD",
+    siteName: "ধোঁয়া-মুক্ত পথ",
+  },
   robots: {
     index: false,
     follow: false,

@@ -1,14 +1,19 @@
+import type { Metadata } from "next";
 import { Mail, MessageCircle, Package } from "lucide-react";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
   description:
     "যেকোনো প্রয়োজনে আমাদের সাথে যোগাযোগ করুন। WhatsApp-এ দ্রুত উত্তর পাবেন, ইমেইলে বিস্তারিত কথা বলতে পারবেন।",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact/" },
   openGraph: {
     title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
     description: "যেকোনো প্রশ্নে আমাদের WhatsApp বা ইমেইল করুন।",
+    url: "/contact/",
+    type: "website",
+    locale: "bn_BD",
+    siteName: "ধোঁয়া-মুক্ত পথ",
   },
 };
 

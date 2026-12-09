@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
-import { EASE_LUXE } from "@/lib/motion";
+import { EASE_LUXE, fadeUp, staggerContainer } from "@/lib/motion";
 
 export function HowItWorks() {
   const { howItWorks } = HOME_SECTIONS;
@@ -30,18 +30,26 @@ export function HowItWorks() {
           {howItWorks.heading}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          variants={staggerContainer()}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+        >
           {howItWorks.steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={fadeUp}
+              transition={{ duration: 0.65, ease: EASE_LUXE }}
               className="rounded-2xl luxe-glass border border-gold-royal/30 p-5 text-center"
             >
               <p className="text-base sm:text-lg font-semibold text-ink-on-dark font-noto-bengali leading-[1.65]">
                 {step}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </motion.div>
     </SectionWrapper>
   );

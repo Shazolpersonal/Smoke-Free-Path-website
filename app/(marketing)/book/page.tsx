@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ArrowLeft, Headphones, FileText, Smartphone } from "lucide-react";
 import { BookPreviewReader } from "@/components/book/BookPreviewReader";
@@ -10,10 +11,19 @@ function formatBnNumber(value: number): string {
   return String(Math.round(value)).replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
 }
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "বই ও অডিওবুক (ফ্রি প্রিভিউ) | ধোঁয়া-মুক্ত পথ",
   description:
     "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক — বই পরিচিতি, অধ্যায় ১–৩ এবং SOS ৩ মিনিট গাইড এখনই ফ্রি পড়ুন ও শুনুন।",
+  alternates: { canonical: "/book/" },
+  openGraph: {
+    title: "বই ও অডিওবুক (ফ্রি প্রিভিউ) | ধোঁয়া-মুক্ত পথ",
+    description: "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের বই — পরিচিতি, অধ্যায় ১–৩ ও SOS গাইড ফ্রি পড়ুন ও শুনুন।",
+    url: "/book/",
+    type: "website",
+    locale: "bn_BD",
+    siteName: "ধোঁয়া-মুক্ত পথ",
+  },
 };
 
 export default function BookPage() {

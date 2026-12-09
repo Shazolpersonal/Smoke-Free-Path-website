@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { SectionWrapper, SpotlightCard } from "@/components/ui";
+import { SectionWrapper } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
-import { EASE_LUXE } from "@/lib/motion";
+import { EASE_LUXE, fadeUp, staggerContainer } from "@/lib/motion";
 
 export function YouAreNotAlone() {
   const { youAreNotAlone } = HOME_SECTIONS;
@@ -32,19 +32,26 @@ export function YouAreNotAlone() {
         </h2>
 
         {/* 3 Thoughts */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          variants={staggerContainer()}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+        >
           {youAreNotAlone.thoughts.map((thought, idx) => (
-            <SpotlightCard
+            <motion.div
               key={idx}
-              spotlightColor="rgba(212, 160, 23, 0.16)"
+              variants={fadeUp}
+              transition={{ duration: 0.65, ease: EASE_LUXE }}
               className="rounded-2xl luxe-glass border border-gold-royal/25 p-5 flex items-center justify-center text-center"
             >
               <p className="text-base sm:text-lg text-ink-on-dark font-noto-bengali italic leading-[1.7]">
                 {thought}
               </p>
-            </SpotlightCard>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* 1 Stat + 2-line Father Teaser */}
         <div className="rounded-2xl luxe-glass border border-gold-royal/25 p-5 sm:p-6 text-center space-y-3">

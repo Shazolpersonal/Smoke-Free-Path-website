@@ -4,16 +4,17 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
   description:
-    "অর্ডার সফল হলে আপনার ইমেইলে ৩টি অ্যাপ, ইন্টারঅ্যাক্টিভ বই ও অডিওবুকের ডাউনলোড লিংক পাঠানো হবে ৬ ঘণ্টার মধ্যে।",
+    "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে), সাধারণত ৬ ঘণ্টার মধ্যে।",
   alternates: { canonical: "/download/inbox/" },
   openGraph: {
     title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
     description:
-      "অর্ডার সফল হলে আপনার ইমেইলে ডাউনলোড লিংক পাঠানো হবে।",
+      "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।",
     url: "/download/inbox/",
     type: "website",
     locale: "bn_BD",
     siteName: "ধোঁয়া-মুক্ত পথ",
+    images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
   },
   robots: {
     index: false,
@@ -56,10 +57,10 @@ export default function DownloadPage() {
             </svg>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold mb-3 font-hind-siliguri text-ink-on-dark leading-snug">
-            আপনার ইমেইল চেক করুন
+            অর্ডার পৌঁছেছে, আলহামদুলিল্লাহ
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed">
-            ডাউনলোড লিংক আপনার ইমেইল ইনবক্সে পাঠানো হয়েছে।
+            প্রাপ্তির খবর আমি নিজে আপনার WhatsApp-এ জানিয়ে দেব। ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।
           </p>
         </div>
 
@@ -75,8 +76,7 @@ export default function DownloadPage() {
                   ১
                 </span>
                 <span>
-                  অর্ডার পাঠানোর পর আপনি একটি{" "}
-                  <strong>নিশ্চিতকরণ বার্তা</strong> পাবেন।
+                  অর্ডার পৌঁছালে <strong>আমি নিজে আপনার WhatsApp-এ</strong> প্রাপ্তির খবর জানিয়ে দেব।
                 </span>
               </li>
               <li className="flex gap-4">
@@ -84,7 +84,7 @@ export default function DownloadPage() {
                   ২
                 </span>
                   <span>
-                    আমরা আপনার বিকাশ বা নগদ লেনদেন যাচাই করে নিই —{" "}
+                    আমি আপনার বিকাশ বা নগদ লেনদেন যাচাই করে নিই —{" "}
                     <strong>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।</strong>
                   </span>
                 </li>
@@ -93,7 +93,7 @@ export default function DownloadPage() {
                     ৩
                   </span>
                   <span>
-                    যাচাই সম্পন্ন হলে আপনার ইমেইলে ৩টি Android APK এবং ১৩টি অধ্যায়ের সম্পূর্ণ অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA + ৩২টি অডিও + প্রিন্টেবল PDF)-এর{" "}
+                    যাচাই সম্পন্ন হলে আপনার WhatsApp ও ইমেইলে (দিলে) ৩টি Android APK এবং ১৩টি অধ্যায়ের সম্পূর্ণ অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA + ৩২টি অডিও + প্রিন্টেবল PDF)-এর{" "}
                     <strong>Google Drive ডাউনলোড লিংক</strong> পাঠানো হবে।
                   </span>
               </li>
@@ -116,21 +116,21 @@ export default function DownloadPage() {
 
           <div className="rounded-2xl bg-cream-parchment border border-gold-royal/30 p-6">
             <h3 className="font-bold text-lg text-charcoal mb-3 font-hind-siliguri">
-              ⏰ ৬ ঘণ্টা পেরিয়ে গেছে? ইমেইল পাননি?
+              ⏰ ৬ ঘণ্টা পেরিয়ে গেছে? লিংক পাননি?
             </h3>
             <ul className="text-base text-charcoal/90 space-y-2 font-noto-bengali leading-relaxed">
               <li>
-                ১. আপনার ইমেইলের <strong>স্প্যাম বা প্রমোশনস ফোল্ডার</strong> দেখে নিন
+                ১. ইমেইল দিয়ে থাকলে <strong>স্প্যাম বা প্রমোশনস ফোল্ডার</strong> দেখে নিন
               </li>
               <li>
-                ২. অর্ডারের সময় সঠিক ইমেইল ঠিকানা দিয়েছেন কিনা যাচাই করে নিন
+                ২. অর্ডারের সময় সঠিক WhatsApp নম্বর দিয়েছেন কিনা যাচাই করে নিন
               </li>
               <li>
-                ৩. তবুও না পেলে আমাদের{" "}
+                ৩. তবুও না পেলে আমাকে{" "}
                 <Link href="/contact" className="text-emerald-deep font-bold underline hover:text-gold-bronze">
                   WhatsApp বা ইমেইলে
                 </Link>{" "}
-                জানান — দ্রুত সমাধান করে দেব
+                জানান — দ্রুত সমাধান করে দেবো
               </li>
             </ul>
           </div>

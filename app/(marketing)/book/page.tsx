@@ -74,7 +74,7 @@ export default function BookPage() {
                   </span>
                   <span className="inline-flex items-center gap-2 bg-white-pure/10 border border-gold-royal/25 px-3.5 py-2 rounded-xl">
                     <Smartphone className="w-4 h-4 flex-none" aria-hidden="true" />
-                    Android, iPhone ও PC-তে অফলাইনে চলে
+                    বই ও অডিও Android, iPhone ও PC-তে অফলাইনে চলে
                   </span>
                 </div>
               </div>

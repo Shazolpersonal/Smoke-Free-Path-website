@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bn_BD",
     siteName: "ধোঁয়া-মুক্ত পথ",
+    images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
   },
   robots: {
     index: false,

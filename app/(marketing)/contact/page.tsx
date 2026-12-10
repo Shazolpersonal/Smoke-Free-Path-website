@@ -6,11 +6,11 @@ import { ORDER_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/li
 export const metadata: Metadata = {
   title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
   description:
-    "যেকোনো প্রয়োজনে আমাদের সাথে যোগাযোগ করুন। WhatsApp-এ দ্রুত উত্তর পাবেন, ইমেইলে বিস্তারিত কথা বলতে পারবেন।",
+    "যেকোনো প্রয়োজনে আমার সাথে যোগাযোগ করুন। WhatsApp-এ দ্রুত উত্তর পাবেন, ইমেইলে বিস্তারিত কথা বলতে পারবেন।",
   alternates: { canonical: "/contact/" },
   openGraph: {
     title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
-    description: "যেকোনো প্রশ্নে আমাদের WhatsApp বা ইমেইল করুন।",
+    description: "যেকোনো প্রশ্নে আমাকে WhatsApp বা ইমেইল করুন।",
     url: "/contact/",
     type: "website",
     locale: "bn_BD",
@@ -68,7 +68,7 @@ export default function ContactPage() {
             যোগাযোগ
           </h1>
           <p className="text-lg md:text-xl text-ink-muted font-noto-bengali leading-[1.75] max-w-2xl mx-auto">
-            আমরা সাহায্য করতে এখানে আছি। যেকোনো প্রশ্ন বা সমস্যায় নির্দ্বিধায় আমাদের জানান।
+            আমি সাহায্য করতে এখানে আছি। যেকোনো প্রশ্ন বা সমস্যায় নির্দ্বিধায় আমাকে জানান।
             <br />
             সাধারণত ২৪ ঘণ্টার মধ্যেই আমরা উত্তর দিয়ে থাকি।
           </p>
@@ -121,10 +121,10 @@ export default function ContactPage() {
               <Package className="w-8 h-8 text-gold-bronze" aria-hidden="true" />
             </div>
             <h2 className="text-2xl font-bold text-charcoal mb-2 font-hind-siliguri">
-              অর্ডার ট্র্যাকিং
+              অর্ডারের পর যা হবে
             </h2>
             <p className="text-base text-ink-muted font-noto-bengali leading-relaxed">
-              পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে। না পেলে WhatsApp করুন।
+              অর্ডার পৌঁছালে আমি নিজে WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবো। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)। না পেলে WhatsApp করুন।
             </p>
           </div>
         </div>

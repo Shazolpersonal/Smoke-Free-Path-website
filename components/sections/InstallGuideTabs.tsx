@@ -126,9 +126,9 @@ export function InstallGuideTabs() {
                 ধাপ ২: ৩টি APK ফাইল ডাউনলোড করুন
               </h2>
               <p className="text-charcoal/90 mb-6 font-noto-bengali text-base md:text-lg leading-[1.75]">
-                ইমেইলে দেওয়া Google Drive লিংক থেকে ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ) ডাউনলোড করুন এবং প্রতিটি ফাইলে ট্যাপ করুন।
+                WhatsApp ও ইমেইলে (দিলে) পাওয়া Google Drive লিংক থেকে ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ) ডাউনলোড করুন এবং প্রতিটি ফাইলে ট্যাপ করুন।
               </p>
-              <StepPathNote hint="ইমেইলের Google Drive লিংক → ৩টি APK ফাইল">
+              <StepPathNote hint="পাওয়া Google Drive লিংক → ৩টি APK ফাইল">
                 <svg
                   className="w-6 h-6"
                   viewBox="0 0 24 24"

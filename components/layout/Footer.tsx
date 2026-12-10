@@ -16,7 +16,7 @@ export function Footer() {
   ];
 
   const resourcesLinks = [
-    { href: "/faq", label: "FAQ" },
+    { href: "/faq", label: "সাধারণ জিজ্ঞাসা" },
     { href: "/install-guide", label: "ইনস্টল ও ব্যবহার গাইড" },
     { href: "/story", label: "আমার গল্প ও তথ্য" },
     { href: "/contact", label: "যোগাযোগ" },
@@ -65,7 +65,7 @@ export function Footer() {
           {/* Product */}
           <div className="lg:col-span-2">
             <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
-              প্রোডাক্ট
+              কী পাবেন
             </h3>
             <ul className="space-y-1">
               {productLinks.map((link) => (
@@ -88,7 +88,7 @@ export function Footer() {
           {/* Resources */}
           <div className="lg:col-span-2">
             <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
-              রিসোর্স
+              দরকারি লিংক
             </h3>
             <ul className="space-y-1">
               {resourcesLinks.map((link) => (
@@ -111,7 +111,7 @@ export function Footer() {
           {/* Legal */}
           <div className="lg:col-span-2">
             <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
-              পলিসি
+              নিয়মকানুন
             </h3>
             <ul className="space-y-1">
               {legalLinks.map((link) => (
@@ -204,7 +204,7 @@ export function Footer() {
                 aria-hidden="true"
                 className="w-1 h-1 rounded-full bg-gold-royal/60"
               />
-              Built with sincerity and compassion
+              আন্তরিকতা ও মমতা দিয়ে বানানো
               <span
                 aria-hidden="true"
                 className="w-1 h-1 rounded-full bg-gold-royal/60"

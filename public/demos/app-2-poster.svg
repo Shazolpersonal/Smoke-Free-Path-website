@@ -31,7 +31,7 @@
     <circle cx="85" cy="120" r="22" fill="none" stroke="#F6F1E4" stroke-width="2.5"/>
     <path d="M73 120 L97 120 M85 108 L85 132" stroke="#F6F1E4" stroke-width="2.5" stroke-linecap="round"/>
     <text x="130" y="115" fill="#F6F1E4" font-size="30" font-weight="700">ধোঁয়া-মুক্ত পথ</text>
-    <text x="130" y="148" fill="#F6F1E4" opacity="0.85" font-size="22">App 2 of 3</text>
+    <text x="130" y="148" fill="#F6F1E4" opacity="0.85" font-size="22">App 3 of 3</text>
   </g>
 
   <g text-anchor="middle">

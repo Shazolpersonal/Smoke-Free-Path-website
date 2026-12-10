@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "/#hero", label: "হোম", sectionId: "hero", routeMatch: "/" },
   { href: "/book", label: "ফ্রি প্রিভিউ", sectionId: null, routeMatch: "/book" },
   { href: "/story", label: "আমার গল্প ও তথ্য", sectionId: null, routeMatch: "/story" },
-  { href: "/faq", label: "FAQ", sectionId: null, routeMatch: "/faq" },
+  { href: "/faq", label: "সাধারণ জিজ্ঞাসা", sectionId: null, routeMatch: "/faq" },
   { href: "/contact", label: "যোগাযোগ", sectionId: null, routeMatch: "/contact" },
 ] as const;
 
@@ -161,7 +161,7 @@ export function Header() {
           <div className="flex items-center gap-3">
             <div className="hidden md:block">
               <CTAButton href="/checkout" variant="luxe" size="sm" noShimmer>
-                ৳৩৬৯
+                অর্ডার করুন — ৳৩৬৯
               </CTAButton>
             </div>
 

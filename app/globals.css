@@ -5,8 +5,8 @@
   /* =========================================================
    * Primary Brand Colors (preserved exactly)
    * ========================================================= */
-  --color-emerald-deep: #0F5132;
-  --color-gold-royal: #D4A017;
+  --color-emerald-deep: #0B3D2E;
+  --color-gold-royal: #C9A227;
   --color-blue-serenity: #1E6091;
   --color-white-pure: #FAFAF7;
   --color-charcoal: #1A1A1A;
@@ -59,8 +59,8 @@
 
 @theme inline {
   /* Brand Colors (preserved) */
-  --color-emerald-deep: #0F5132;
-  --color-gold-royal: #D4A017;
+  --color-emerald-deep: #0B3D2E;
+  --color-gold-royal: #C9A227;
   --color-blue-serenity: #1E6091;
   --color-white-pure: #FAFAF7;
   --color-charcoal: #1A1A1A;

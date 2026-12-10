@@ -73,10 +73,10 @@ export const A11Y_TEXT = {
   modalSubtitle: "একটি কথা আপনার জীবন বদলাতে পারে",
   memorialLine: "আমার প্রয়াত পিতা আবদুল করিম (রহঃ)",
   memorialDates: "১৯৬৮ — ২০১২ • আল্লাহ তাঁকে ক্ষমা করুন",
-  memorialRibbon: "IN LOVING MEMORY",
-  trustMicro: "🎧 শুনতে শুনতে website browse করতে পারবেন",
+  memorialRibbon: "স্মৃতিতে নিবেদিত",
+  trustMicro: "🎧 শুনতে শুনতে ওয়েবসাইট ঘুরতে পারবেন",
   completionToast: "ধন্যবাদ ভাই। এবার ৳৩৬৯-এ শুরু করুন?",
-  transcriptLoading: "Transcript লোড হচ্ছে…",
+  transcriptLoading: "লেখা লোড হচ্ছে…",
 } as const;
 
 export type A11yKey = keyof typeof A11Y_TEXT;

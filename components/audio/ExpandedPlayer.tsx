@@ -184,7 +184,7 @@ export function ExpandedPlayer() {
                 </div>
               </div>
               <p className="text-xs uppercase tracking-[0.26em] text-gold-glow mb-1 font-inter">
-                SPOKEN MEMOIR
+                শুনুন: আব্বার কথা
               </p>
               <h2 className="text-2xl md:text-3xl font-bold text-[#faf8f1] font-hind-siliguri mb-0.5">
                 {AUDIO_CONFIG.title}

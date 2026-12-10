@@ -17,6 +17,8 @@ const APP_SHOWCASE = [
     icon: Wind,
     border: "border-blue-serenity/30 hover:border-blue-serenity/70",
     chip: "bg-blue-serenity/10 text-blue-serenity",
+    video: "/videos/muhurto-breath.mp4",
+    poster: "/videos/muhurto-breath-poster.jpg",
     image: {
       src: "/images/apps/muhurto-breath-session.svg",
       width: 600,
@@ -29,6 +31,8 @@ const APP_SHOWCASE = [
     icon: Sparkles,
     border: "border-gold-bronze/35 hover:border-gold-royal/80",
     chip: "bg-gold-royal/15 text-gold-bronze",
+    video: "/videos/369.mp4",
+    poster: "/videos/369-poster.jpg",
     image: {
       src: "/images/apps/app-369-home.svg",
       width: 576,
@@ -41,6 +45,8 @@ const APP_SHOWCASE = [
     icon: Footprints,
     border: "border-emerald-deep/30 hover:border-emerald-deep/70",
     chip: "bg-emerald-deep/10 text-emerald-deep",
+    video: "/videos/podokkhep.mp4",
+    poster: "/videos/podokkhep-poster.jpg",
     image: {
       src: "/images/apps/podokkhep-sos.svg",
       width: 600,
@@ -110,33 +116,29 @@ export function WhatYouGet() {
                 variants={staggerItem}
                 className="min-w-[82%] sm:min-w-[46%] md:min-w-0 snap-center"
               >
-                <Link
-                  href={app.href}
+                <div
                   className={[
                     "group flex h-full flex-col overflow-hidden rounded-2xl bg-white-pure border-2 shadow-luxe-sm transition-all duration-300",
-                    "hover:shadow-luxe-md hover:-translate-y-0.5 min-h-[44px]",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal",
+                    "hover:shadow-luxe-md",
                     style.border,
                   ].join(" ")}
                 >
-                  <span className="relative block overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={style.image.src}
-                      alt={style.image.alt}
-                      width={style.image.width}
-                      height={style.image.height}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                      className="aspect-[3/4] w-full select-none object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+                  <span className="relative block overflow-hidden bg-emerald-abyss">
+                    <video
+                      src={style.video}
+                      poster={style.poster}
+                      controls
+                      preload="none"
+                      playsInline
+                      aria-label={`${app.name} — ভিডিও পরিচিতি`}
+                      className="aspect-[9/16] max-h-[520px] w-full object-cover"
                     />
-                    <span className="absolute bottom-3 left-3 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
-                      {style.image.caption}
+                    <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
+                      ▶ ভিডিও দেখুন
                     </span>
                   </span>
 
-                  <span className="flex items-start gap-3.5 p-5">
+                  <Link href={app.href} className="flex items-start gap-3.5 p-5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal">
                     <span
                       className={[
                         "w-10 h-10 rounded-xl flex items-center justify-center shrink-0",
@@ -153,8 +155,8 @@ export function WhatYouGet() {
                         {app.description}
                       </span>
                     </span>
-                  </span>
-                </Link>
+                  </Link>
+                </div>
               </motion.div>
             );
           })}

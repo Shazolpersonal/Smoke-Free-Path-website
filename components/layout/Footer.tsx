@@ -18,7 +18,7 @@ export function Footer() {
   const resourcesLinks = [
     { href: "/faq", label: "FAQ" },
     { href: "/install-guide", label: "ইনস্টল ও ব্যবহার গাইড" },
-    { href: "/story", label: "আমাদের গল্প" },
+    { href: "/story", label: "আমার গল্প ও তথ্য" },
     { href: "/contact", label: "যোগাযোগ" },
   ];
 

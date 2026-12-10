@@ -5,12 +5,12 @@ import { StoryLetter } from "@/components/ui/StoryLetter";
 import { copyBn, STAT_SOURCES, TOP_5_STATS, VERIFIED_STATS } from "@/content";
 
 export const metadata: Metadata = {
-  title: "আমাদের গল্প ও যাচাইকৃত তথ্য — কেন এই বই ও অ্যাপটি বানিয়েছিলাম",
+  title: "আমার গল্প ও তথ্য — কেন এই বই ও অ্যাপটি বানিয়েছিলাম",
   description:
     "আবদুল করিমের স্মৃতিতে — একজন বাবার গল্প, বাংলাদেশের তামাক ও মাদক সংক্রান্ত যাচাইকৃত পরিসংখ্যান এবং সূত্র।",
   alternates: { canonical: "/story/" },
   openGraph: {
-    title: "আমাদের গল্প ও যাচাইকৃত তথ্য — কেন এই বই ও অ্যাপটি বানিয়েছিলাম",
+    title: "আমার গল্প ও তথ্য — কেন এই বই ও অ্যাপটি বানিয়েছিলাম",
     description: "আবদুল করিমের স্মৃতিতে — একজন বাবার গল্প, বাংলাদেশের তামাক ও মাদক সংক্রান্ত যাচাইকৃত পরিসংখ্যান এবং সূত্র।",
     url: "/story/",
     type: "website",

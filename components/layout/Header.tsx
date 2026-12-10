@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { href: "/#hero", label: "হোম", sectionId: "hero", routeMatch: "/" },
   { href: "/book", label: "ফ্রি প্রিভিউ", sectionId: null, routeMatch: "/book" },
-  { href: "/story", label: "গল্প", sectionId: null, routeMatch: "/story" },
+  { href: "/story", label: "আমার গল্প ও তথ্য", sectionId: null, routeMatch: "/story" },
   { href: "/faq", label: "FAQ", sectionId: null, routeMatch: "/faq" },
   { href: "/contact", label: "যোগাযোগ", sectionId: null, routeMatch: "/contact" },
 ] as const;

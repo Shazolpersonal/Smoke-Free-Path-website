@@ -28,7 +28,6 @@ export function PriceBadge({
   tone = "light",
   className,
 }: PriceBadgeProps) {
-  const discountPercent = Math.round((1 - discount / original) * 100);
   const useBnNumerals = currency === "৳";
   const originalText = useBnNumerals
     ? toBnNumberString(original, false)
@@ -36,20 +35,17 @@ export function PriceBadge({
   const discountText = useBnNumerals
     ? toBnNumberString(discount, false)
     : discount;
-  const discountPercentText = useBnNumerals
-    ? toBnNumberString(discountPercent, false)
-    : discountPercent;
 
   const surface =
     tone === "light"
       ? [
           "bg-white-pure/95 backdrop-blur-sm",
-          "border-2 border-gold-royal/30",
+          "border border-gold-royal/25",
           "shadow-gold-glow-soft",
         ].join(" ")
       : [
           "luxe-glass",
-          "border border-gold-royal/40",
+          "border border-gold-royal/25",
           "shadow-[0_8px_24px_rgba(6,24,18,0.5),0_0_32px_rgba(212,160,23,0.18)]",
         ].join(" ");
 
@@ -59,10 +55,6 @@ export function PriceBadge({
     tone === "light" ? "text-charcoal/85" : "text-ink-on-dark/90";
   const priceColor =
     tone === "light" ? "text-gold-bronze" : "text-gold-gradient";
-  const badgeColor =
-    tone === "light"
-      ? "text-red-alert bg-red-alert/12 border-red-alert/30"
-      : "text-[#FECACA] bg-[#2D1014]/95 border-red-coral/45";
 
   return (
     <div
@@ -81,9 +73,6 @@ export function PriceBadge({
         <span className={cn("text-3xl md:text-[2rem] font-bold leading-none font-hind-siliguri tabular-nums", priceColor)}>
           {currency}
           {discountText}
-        </span>
-        <span className={cn("text-xs font-bold px-2.5 py-1 rounded-full border font-hind-siliguri", badgeColor)}>
-          {discountPercentText}% ছাড়
         </span>
       </div>
       {label && (

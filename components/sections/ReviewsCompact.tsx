@@ -40,11 +40,11 @@ export function ReviewsCompact() {
               key={review.id}
               variants={fadeUp}
               transition={{ duration: 0.65, ease: EASE_LUXE }}
-              className="rounded-2xl bg-white-pure border border-gold-royal/25 p-5 shadow-luxe-sm flex flex-col justify-between gap-4"
+              className="rounded-2xl bg-white-pure border border-emerald-deep/10 p-5 shadow-luxe-sm flex flex-col justify-between gap-4"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-emerald-deep bg-emerald-deep/10 px-2.5 py-1 rounded-full font-hind-siliguri">
+                  <span className="text-xs font-semibold text-emerald-deep bg-emerald-deep/10 px-2.5 py-1 rounded-full font-hind-siliguri">
                     {review.toolUsed}
                   </span>
                 </div>
@@ -55,7 +55,7 @@ export function ReviewsCompact() {
               </div>
 
               <div className="pt-3 border-t border-emerald-deep/10 text-sm font-hind-siliguri">
-                <span className="font-bold text-emerald-deep">{review.name}</span>
+                <span className="font-semibold text-emerald-deep">{review.name}</span>
                 <span className="text-ink-muted font-noto-bengali">
                   {" "}
                   • {review.location}

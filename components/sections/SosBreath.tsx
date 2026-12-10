@@ -65,7 +65,7 @@ export function SosBreath() {
 
         <div className="flex items-center justify-center py-4" aria-hidden="true">
           <motion.div
-            className="h-36 w-36 sm:h-44 sm:w-44 rounded-full border-2 border-gold-royal/70 bg-gold-royal/10 flex items-center justify-center"
+            className="h-36 w-36 sm:h-44 sm:w-44 rounded-full border border-gold-royal/40 bg-gold-royal/10 flex items-center justify-center"
             animate={
               running && !reduceMotion
                 ? { scale: current.scale }
@@ -76,7 +76,7 @@ export function SosBreath() {
               ease: EASE_LUXE,
             }}
           >
-            <span className="text-base sm:text-lg font-bold text-gold-royal font-hind-siliguri">
+            <span className="text-base sm:text-lg font-semibold text-gold-royal font-hind-siliguri">
               {running ? current.label : "৪-৪-৫"}
             </span>
           </motion.div>
@@ -108,7 +108,7 @@ export function SosBreath() {
           )}
           <Link
             href="/book#sos"
-            className="min-h-[48px] inline-flex items-center px-6 py-3 rounded-full border border-gold-royal/60 text-ink-on-dark font-bold font-hind-siliguri"
+            className="min-h-[48px] inline-flex items-center px-6 py-3 rounded-full border border-gold-royal/40 text-ink-on-dark font-semibold font-hind-siliguri"
           >
             পূর্ণ SOS গাইড ফ্রি পড়ুন
           </Link>

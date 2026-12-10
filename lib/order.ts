@@ -1,24 +1,33 @@
 /**
  * Order submission logic.
  *
- * Delivery choice (ক্রেতার পছন্দ):
- * - "whatsapp": অর্ডারের বিবরণ সাজিয়ে wa.me লিংকে WhatsApp খোলা হয়।
- *   ইমেইল বাধ্যতামূলক নয়। বার্তাটি পাঠালেই অর্ডার সম্পূর্ণ — তাই
- *   সফল বার্তায় সৎভাবে "শেষ ধাপ: WhatsApp-এ বার্তাটি পাঠান" বলা হয়।
- * - "email" (default):
- *   1. If NEXT_PUBLIC_ORDER_WORKER_URL is set, POST the order as JSON to
- *      the Cloudflare Worker (15s timeout). Worker emails the order to
- *      the operator and returns {ok: true, id} — তখনই কেবল
- *      "অর্ডার গৃহীত হয়েছে" বলা যায়।
- *   2. If the Worker call fails OR no URL is configured, fall back to a
- *      mailto: link pre-filled with the order details. মেইলটি ক্রেতা
- *      নিজে পাঠান, তাই বার্তা হয় "শেষ ধাপ: মেইলটি পাঠান"।
+ * অর্ডার জমা মানেই সার্ভারে পৌঁছানো — ডেলিভারির মাধ্যম যাই হোক
+ * (ইমেইল বা WhatsApp), আগে order Worker-এ POST করা হয়। WhatsApp
+ * শুধু ডাউনলোড লিংক পাওয়ার মাধ্যম, অর্ডার পাঠানোর মাধ্যম নয়;
+ * তাই "শেষ ধাপ: WhatsApp-এ বার্তাটি পাঠান" ধরনের ফাঁদ আর নেই।
+ *
+ * 1. NEXT_PUBLIC_ORDER_WORKER_URL সেট থাকলে সব ডেলিভারি মাধ্যমেই
+ *    Worker-এ JSON POST (15s timeout)। Worker অর্ডারটি অপারেটরের
+ *    ইমেইলে পাঠিয়ে {ok: true, id} ফেরত দিলেই কেবল
+ *    "অর্ডার পৌঁছেছে" বলা হয় — তখনই ফর্ম লক ও খসড়া মোছা যাবে।
+ * 2. Worker না থাকলে/ব্যর্থ হলে অর্ডার গৃহীত হয়নি — সৎভাবে তা
+ *    জানিয়ে দুটি বিকল্প দেওয়া হয়: WhatsApp-এ অর্ডারের বিবরণ
+ *    পাঠানো অথবা সাজানো মেইল পাঠানো। কোনোটাই অটো-খোলা হয় না;
+ *    ক্রেতা নিজে বাটনে চাপ দেন, ফর্ম ও খসড়া অক্ষত থাকে যাতে
+ *    আবার চেষ্টাও করা যায়।
  *
  * দুই পথেই call-link tracking code সংযুক্ত হয় ও reportTrackedOrder
- * ডাকা হয়; ক্রেতা তা দেখেন না।
+ * ডাকা হয়; ক্রেতা তা দেখেন না। ব্যর্থ পথেও report রাখা হয়েছে
+ * যাতে tracking code থাকলে ফোন/TrxID admin-এ থেকে যায় এবং
+ * ক্রেতা বিকল্প পথে না গেলেও অর্ডারটি উদ্ধার করা যায়।
  */
 
-import { WHATSAPP_NUMBER, normalizeBdPhone, toIntlBdPhone } from "@/lib/config";
+import {
+  ORDER_WORKER_URL,
+  WHATSAPP_NUMBER,
+  normalizeBdPhone,
+  toIntlBdPhone,
+} from "@/lib/config";
 import { getTrackingCode, reportTrackedOrder } from "@/lib/tracking";
 
 export type PaymentMethod = "bkash" | "nagad";
@@ -41,18 +50,16 @@ export interface OrderData {
 }
 
 export interface OrderResult {
+  /** True only when the order actually reached the server (Worker). */
   ok: boolean;
-  /** Server-assigned order id, if a Worker was contacted. */
+  /** Server-assigned order id, when the Worker accepted the order. */
   id?: string;
-  /** True when we fell back to mailto because the Worker was unavailable. */
-  mailtoFallback: boolean;
-  /** কোন পথে অর্ডার গেল — UI-র সৎ শিরোনামের জন্য। */
-  channel: "worker" | "mailto" | "whatsapp";
-  /**
-   * mailto/WhatsApp পথে আবার খোলার লিংক (অটো-খোলা আটকে গেলে
-   * ব্যানারের বাটন দিয়ে ক্রেতা নিজে খুলতে পারবেন)।
-   */
-  actionUrl?: string;
+  /** "worker" = সার্ভারে পৌঁছেছে; "fallback" = পৌঁছায়নি, বিকল্প পথ দরকার। */
+  channel: "worker" | "fallback";
+  /** Fallback: সাজানো মেইল খোলার লিংক (ক্রেতা নিজে পাঠাবেন)। */
+  mailtoUrl?: string;
+  /** Fallback: অর্ডারের বিবরণসহ WhatsApp লিংক (ক্রেতা নিজে পাঠাবেন)। */
+  whatsappUrl?: string;
   /** Human-readable status in Bengali for UI display. */
   message: string;
 }
@@ -103,11 +110,12 @@ function buildMailtoUrl(data: OrderData): string {
 
 function buildWhatsAppMessage(data: OrderData): string {
   const lines: string[] = [
-    "আসসালামু আলাইকুম। ধোঁয়া-মুক্ত পথ অর্ডার করতে চাই।",
+    "আসসালামু আলাইকুম। ওয়েবসাইট থেকে ধোঁয়া-মুক্ত পথের অর্ডার জমা দিতে সমস্যা হয়েছে, তাই অর্ডারের বিবরণ এখানে পাঠাচ্ছি।",
     "",
     `নাম: ${data.name}`,
     `মোবাইল: ${data.phone}`,
     `উদ্দেশ্য: ${data.purpose === "gift" ? "উপহার হিসেবে" : "নিজের জন্য"}`,
+    `ডেলিভারি মাধ্যম: ${data.deliveryMethod === "whatsapp" ? "WhatsApp" : "ইমেইল"}`,
     `পরিমাণ: ৳৩৬৯`,
     `পেমেন্ট মাধ্যম: ${paymentMethodLabel(data.paymentMethod)}`,
     `TrxID: ${data.trxId}`,
@@ -122,7 +130,7 @@ function buildWhatsAppMessage(data: OrderData): string {
   if (data.trackingCode) lines.push(`Tracking Code: ${data.trackingCode}`);
   lines.push(
     "",
-    "পেমেন্ট যাচাই করে এই WhatsApp নম্বরেই ডাউনলোড লিংক পাঠাবেন, অনুগ্রহ করে।"
+    "পেমেন্ট যাচাই করে ডাউনলোড লিংক পাঠাবেন, অনুগ্রহ করে।"
   );
   return lines.join("\n");
 }
@@ -130,6 +138,20 @@ function buildWhatsAppMessage(data: OrderData): string {
 function buildWhatsAppUrl(data: OrderData): string {
   const intl = toIntlBdPhone(WHATSAPP_NUMBER);
   return `https://wa.me/${intl}?text=${encodeURIComponent(buildWhatsAppMessage(data))}`;
+}
+
+/** সার্ভারে পৌঁছানোর পরের সৎ বার্তা — প্রাপ্তির খবর + যাচাইয়ের পর ডেলিভারি। */
+function successMessage(data: OrderData): string {
+  const receipt =
+    "সজল নিজে আপনার WhatsApp-এ অর্ডারের প্রাপ্তির খবর জানিয়ে দেবেন।";
+  if (data.purpose === "gift") {
+    return data.deliveryMethod === "whatsapp"
+      ? `ধন্যবাদ! উপহারের অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে আপনার WhatsApp-এ ডাউনলোড লিংক পাবেন — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন।`
+      : `ধন্যবাদ! উপহারের অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে প্রাপকের ইমেইলে ডাউনলোড লিংক যাবে।`;
+  }
+  return data.deliveryMethod === "whatsapp"
+    ? `ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে এই WhatsApp নম্বরেই ডাউনলোড লিংক পাবেন।`
+    : `ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ইমেইলে ডাউনলোড লিংক পাবেন — ইনবক্সে না পেলে স্প্যাম ফোল্ডার দেখে নেবেন।`;
 }
 
 export async function submitOrder(input: OrderData): Promise<OrderResult> {
@@ -141,79 +163,59 @@ export async function submitOrder(input: OrderData): Promise<OrderResult> {
     email: input.email?.trim() || undefined,
     recipientEmail: input.recipientEmail?.trim() || undefined,
     trxId: input.trxId.trim().toUpperCase(),
-    deliveryMethod: input.deliveryMethod ?? "email",
+    deliveryMethod: input.deliveryMethod ?? "whatsapp",
     trackingCode: getTrackingCode(),
   };
 
-  // Path W: WhatsApp ডেলিভারি — সাজানো বার্তা নিয়ে WhatsApp খোলা হয়।
-  // ক্রেতা বার্তাটি পাঠালেই অর্ডার সম্পূর্ণ, তাই বার্তায় তা সৎভাবে বলা হয়।
-  if (data.deliveryMethod === "whatsapp") {
-    const actionUrl = buildWhatsAppUrl(data);
-    // ক্লিকের user-activation থাকতেই নতুন ট্যাবে খোলার চেষ্টা;
-    // আটকে গেলে ব্যানারের বাটন (actionUrl) দিয়ে খোলা যাবে।
-    window.open(actionUrl, "_blank", "noopener,noreferrer");
-    void reportTrackedOrder(data);
-    return {
-      ok: true,
-      mailtoFallback: false,
-      channel: "whatsapp",
-      actionUrl,
-      message:
-        "শেষ ধাপ: WhatsApp-এ সাজানো বার্তাটি পাঠান। WhatsApp না খুললে নিচের বাটনে চাপ দিন। বার্তা পাঠালেই অর্ডার সম্পূর্ণ হবে — পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে এই WhatsApp নম্বরেই ডাউনলোড লিংক পাবেন।",
-    };
-  }
-
-  const workerUrl = process.env.NEXT_PUBLIC_ORDER_WORKER_URL;
-
-  // Path A: Worker is configured — POST JSON (15 সেকেন্ড timeout সহ)।
-  if (workerUrl) {
+  // Path A: Worker configured — ডেলিভারির মাধ্যম যাই হোক, আগে
+  // সার্ভারে জমা (15 সেকেন্ড timeout সহ)।
+  if (ORDER_WORKER_URL) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), WORKER_TIMEOUT_MS);
     try {
-      const res = await fetch(`${workerUrl.replace(/\/$/, "")}/orders`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(data),
-        signal: controller.signal,
-      });
-
-      if (res.ok) {
+      const res = await fetch(
+        `${ORDER_WORKER_URL.replace(/\/$/, "")}/orders`,
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(data),
+          signal: controller.signal,
+        }
+      );
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        id?: string;
+      };
+      if (res.ok && json.ok !== false) {
         void reportTrackedOrder(data);
-        const json = (await res.json().catch(() => ({}))) as {
-          ok?: boolean;
-          id?: string;
-        };
         return {
           ok: true,
           id: json.id,
-          mailtoFallback: false,
           channel: "worker",
-          message:
-            "ধন্যবাদ! আপনার অর্ডার গৃহীত হয়েছে। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ইমেইলে ডাউনলোড লিংক পাবেন।",
+          message: successMessage(data),
         };
       }
-      // Non-2xx → fall through to mailto fallback, but log for diagnostics.
-      console.warn("[order] worker responded non-ok, falling back to mailto", {
+      // Non-2xx / ok:false → honest fallback below, log for diagnostics.
+      console.warn("[order] worker did not accept order, offering fallback", {
         status: res.status,
       });
     } catch (err) {
-      console.warn("[order] worker fetch failed, falling back to mailto", err);
+      console.warn("[order] worker fetch failed, offering fallback", err);
     } finally {
       clearTimeout(timer);
     }
   }
 
-  // Path B: no Worker configured OR Worker failed — mailto fallback.
-  // মেইলটি ক্রেতা নিজে পাঠান; পাঠানোর আগে অর্ডার গৃহীত হয়নি।
-  const actionUrl = buildMailtoUrl(data);
-  window.location.href = actionUrl;
+  // Path B: no Worker configured OR Worker failed — অর্ডার এখনো
+  // পৌঁছায়নি। অটো-খোলা নয়; দুটি বিকল্প বাটন দেখানো হয় এবং
+  // ফর্ম/খসড়া অক্ষত থাকে, যাতে অর্ডার হারিয়ে না যায়।
   void reportTrackedOrder(data);
   return {
-    ok: true,
-    mailtoFallback: true,
-    channel: "mailto",
-    actionUrl,
+    ok: false,
+    channel: "fallback",
+    mailtoUrl: buildMailtoUrl(data),
+    whatsappUrl: buildWhatsAppUrl(data),
     message:
-      "শেষ ধাপ: মেইলটি পাঠান। মেইল অ্যাপে সাজানো মেইলটি খুলেছে — “Send/পাঠান” চাপলেই অর্ডার সম্পূর্ণ হবে। মেইল অ্যাপ না খুললে নিচের বাটনে চাপ দিন। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ইমেইলে ডাউনলোড লিংক পাবেন।",
+      "দুঃখিত, অর্ডারটি সার্ভারে পৌঁছায়নি — আপনার লেখা তথ্য এই পেজেই সংরক্ষিত আছে, হারায়নি। অর্ডার হারিয়ে না যেতে নিচের যেকোনো একটি বাটনে অর্ডারের বিবরণ পাঠান (WhatsApp বা মেইল)। বিবরণ পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন, আর পেমেন্ট যাচাইয়ের পর ডাউনলোড লিংক যাবে।",
   };
 }

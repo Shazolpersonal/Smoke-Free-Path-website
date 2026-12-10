@@ -15,8 +15,9 @@ export default function Home() {
       <WhatYouGet />
       <HowItWorks />
       <SosBreath />
-      <PriceAndPromise />
+      {/* মতামত দামের আগে — আগে মানুষের কথা, তারপর দাম */}
       <ReviewsCompact />
+      <PriceAndPromise />
       <FinalCTA />
     </main>
   );

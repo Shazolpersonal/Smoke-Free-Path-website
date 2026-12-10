@@ -81,7 +81,7 @@ export function WhatYouGet() {
     <SectionWrapper
       id="what-you-get"
       bgVariant="transparent"
-      background={<LuxeBackground variant="parchment" withNoise />}
+      background={<LuxeBackground variant="price-dark" withNoise />}
       className="relative overflow-hidden !py-12 md:!py-16"
     >
       <motion.div
@@ -91,12 +91,13 @@ export function WhatYouGet() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.65, ease: EASE_LUXE }}
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-deep text-center font-hind-siliguri leading-[1.28]">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white-pure text-center font-hind-siliguri leading-[1.28]">
           {whatYouGet.heading}
         </h2>
 
-        <p className="md:hidden text-sm text-ink-muted text-center font-noto-bengali -mt-3">
-          আঙুল সরিয়ে বাকি অ্যাপগুলো দেখুন
+        {/* fallback লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে */}
+        <p className="md:hidden text-sm text-ink-on-dark-muted text-center font-noto-bengali -mt-3">
+          পাশে আরও দুটি অ্যাপ আছে
         </p>
 
         {/* ৩টি অ্যাপ কার্ড — মোবাইলে swipe, ডেস্কটপে গ্রিড */}
@@ -118,7 +119,7 @@ export function WhatYouGet() {
               >
                 <div
                   className={[
-                    "group flex h-full flex-col overflow-hidden rounded-2xl bg-white-pure border-2 shadow-luxe-sm transition-all duration-300",
+                    "group flex h-full flex-col overflow-hidden rounded-2xl bg-white-pure border shadow-luxe-sm transition-all duration-300",
                     "hover:shadow-luxe-md",
                     style.border,
                   ].join(" ")}
@@ -163,7 +164,7 @@ export function WhatYouGet() {
         </motion.div>
 
         {/* 1-line Book + Audio + PDF + CTA & 1-line Platform Notice */}
-        <div className="rounded-2xl bg-white-pure/95 border border-gold-royal/30 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-luxe-sm">
+        <div className="rounded-2xl bg-white-pure/95 border border-white-pure/10 p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-luxe-sm">
           <div className="flex items-center gap-3 text-center sm:text-left">
             <span className="hidden sm:inline-flex w-10 h-10 rounded-xl bg-emerald-deep/10 text-emerald-deep items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5" aria-hidden="true" />

@@ -107,24 +107,19 @@ function getVariantLayers(variant: NonNullable<LuxeBackgroundProps["variant"]>):
           {
             drift: "luxe-aurora-breathe",
             position: "top-[-12%] left-[-10%] w-[440px] h-[440px]",
-            tint: "bg-emerald-deep/45",
-          },
-          {
-            drift: "luxe-orb-drift-b",
-            position: "top-[18%] left-[32%] w-[360px] h-[360px] opacity-40",
-            tint: "bg-blue-serenity/30",
+            tint: "bg-emerald-deep/30",
           },
           {
             drift: "luxe-aurora-breathe",
             position: "bottom-[-16%] right-[-10%] w-[460px] h-[460px]",
-            tint: "bg-gold-royal/25",
+            tint: "bg-gold-royal/15",
           },
         ],
         radial:
           "radial-gradient(65% 55% at 72% 28%, rgba(245, 201, 71, 0.14) 0%, rgba(30, 96, 145, 0.10) 45%, transparent 75%)",
         pattern:
           "radial-gradient(circle at 2px 2px, rgba(245,201,71,0.10) 1px, transparent 0)",
-        patternClass: "opacity-[0.35]",
+        patternClass: "opacity-[0.18]",
         patternSize: "28px 28px",
       };
 
@@ -164,15 +159,7 @@ function getVariantLayers(variant: NonNullable<LuxeBackgroundProps["variant"]>):
             position: "top-[5%] left-[-6%] w-[320px] h-[320px] opacity-40",
             tint: "bg-gold-soft/15",
           },
-          {
-            drift: "luxe-orb-drift-a",
-            position:
-              "bottom-[10%] right-[-8%] w-[360px] h-[360px] opacity-40",
-            tint: "bg-emerald-bright/18",
-          },
         ],
-        radial:
-          "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgba(212,160,23,0.04) 70deg, transparent 140deg, rgba(245,201,71,0.03) 210deg, transparent 280deg)",
       };
 
     case "pain":
@@ -205,12 +192,6 @@ function getVariantLayers(variant: NonNullable<LuxeBackgroundProps["variant"]>):
             position:
               "top-[-15%] left-[-10%] w-[320px] h-[320px] opacity-50",
             tint: "bg-gold-royal/10",
-          },
-          {
-            drift: "luxe-orb-drift-b",
-            position:
-              "bottom-[-18%] right-[-10%] w-[360px] h-[360px] opacity-40",
-            tint: "bg-emerald-bright/10",
           },
         ],
       };

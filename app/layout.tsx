@@ -27,8 +27,12 @@ export const metadata: Metadata = {
     "৩-৬-৯ নিয়ম",
   ],
   authors: [{ name: "সজল ইসলাম" }],
+  icons: {
+    icon: "/brand/logomark.svg",
+    apple: "/brand/apple-touch-icon.png",
+  },
   alternates: { canonical: "/" },
-  // `app/opengraph-image.tsx` and `app/twitter-image.tsx` (if present)
+  // `app/og/og-1200x630.jpg.tsx` and `app/twitter-image.tsx` (if present)
   // are auto-picked up by Next.js file-based metadata — we don't need
   // to specify `openGraph.images` here explicitly. We keep the other
   // openGraph fields for clean social previews.
@@ -40,14 +44,14 @@ export const metadata: Metadata = {
     locale: "bn_BD",
     url: "/",
     siteName: "ধোঁয়া-মুক্ত পথ",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম",
     description:
       "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।",
-    images: ["/opengraph-image"],
+    images: ["/og/og-1200x630.jpg"],
   },
   robots: {
     index: true,
@@ -92,7 +96,7 @@ export default function RootLayout({
         name: "ধোঁয়া-মুক্ত পথ - সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
         description:
           "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB বাংলা অডিওবুক ও প্রিন্টেবল PDF। বইয়ের নিজের ৩-৬-৯ নিয়ম, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
-        image: `${SITE_URL}/og/hero-og.svg`,
+        image: `${SITE_URL}/og/og-1200x630.jpg`,
         offers: {
           "@type": "Offer",
           price: String(BUNDLE_PRICE),

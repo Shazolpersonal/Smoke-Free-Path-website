@@ -114,20 +114,12 @@ export function Header() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/logomark.svg"
-              alt=""
-              width={36}
-              height={36}
-              className="h-9 w-9 md:h-10 md:w-10 drop-shadow-sm transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105"
+              src="/brand/header-lockup.svg"
+              alt="ধোঁয়া-মুক্ত পথ"
+              width={955}
+              height={260}
+              className="h-10 md:h-12 w-auto transition-transform duration-500 group-hover:scale-[1.02]"
             />
-            <span className="flex flex-col leading-tight">
-              <span className="text-lg md:text-xl font-bold font-hind-siliguri relative inline-block text-emerald-deep">
-                ধোঁয়া-মুক্ত পথ
-              </span>
-              <span className="hidden md:inline text-xs font-semibold tracking-[0.22em] text-ink-muted font-inter">
-                SMOKE · FREE · PATH
-              </span>
-            </span>
           </Link>
 
           {/* Desktop Navigation with layoutId sliding indicator */}

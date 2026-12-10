@@ -1,22 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 64 64" width="64" height="64"
-     role="img" aria-label="ধোঁয়া-মুক্ত পথ">
-  <defs>
-    <linearGradient id="mk-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E7C878"/>
-      <stop offset="55%" stop-color="#C9A96E"/>
-      <stop offset="100%" stop-color="#A6894F"/>
-    </linearGradient>
-    <linearGradient id="mk-emerald" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0F5132"/>
-      <stop offset="100%" stop-color="#0A3B25"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#mk-emerald)"/>
-  <!-- Gold outline ring -->
-  <circle cx="32" cy="32" r="22" fill="none" stroke="url(#mk-gold)" stroke-opacity="0.55" stroke-width="1.4"/>
-  <!-- Gold plus -->
-  <rect x="18" y="30.25" width="28" height="3.5" rx="1.7" fill="url(#mk-gold)"/>
-  <rect x="30.25" y="18" width="3.5" height="28" rx="1.7" fill="url(#mk-gold)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>ধোঁয়া-মুক্ত পথ — ছোট চিহ্ন (ধ + সোনালি চন্দ্রবিন্দু)</title>
+  <g transform="translate(119.36 434.49) scale(0.44293 -0.44293)"><path d="M475 -28 397 16Q341 87 258.5 125.5Q176 164 79 172L15 332Q45 351 78.0 369.5Q111 388 146 404Q111 416 82.5 444.0Q54 472 54 521Q54 576 93.0 610.0Q132 644 198 644Q257 644 285.0 616.0Q313 588 313 550Q313 518 292.5 498.5Q272 479 241 479Q213 479 192.5 495.5Q172 512 172 542Q172 545 172 546Q148 533 148 499Q148 478 165.0 460.0Q182 442 212 434Q293 468 381 494V622H556L602 542H485V-26ZM198 265Q250 246 300.0 211.0Q350 176 381 132V346Q336 332 288.0 310.5Q240 289 198 265Z" fill="#0B3D2E"/></g>
+  <g transform="translate(261.75 355.53) scale(0.30284 -0.30284)"><path d="M-20 835Q-48 835 -66.0 851.5Q-84 868 -84 898Q-84 926 -66.5 942.5Q-49 959 -20 959Q9 959 26.0 942.0Q43 925 43 898Q43 868 26.0 851.5Q9 835 -20 835ZM-18 701Q-91 701 -137.5 748.0Q-184 795 -195 893L-150 908Q-136 854 -102.0 826.5Q-68 799 -18 799Q84 799 110 908L157 893Q145 794 99.0 747.5Q53 701 -18 701Z" fill="#C9A227"/></g>
 </svg>

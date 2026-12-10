@@ -17,7 +17,7 @@ export const AUDIO_CONFIG = {
   durationLabel: "৩:২৭",
 
   title: "আব্বার কথা",
-  subtitle: "আবদুল করিম (রহঃ) — স্মৃতিতে",
+  subtitle: "আব্দুল করিম (রহঃ) — স্মৃতিতে",
 
   // UX timings (ms)
   modalDelayMs: 1500,
@@ -71,7 +71,7 @@ export const A11Y_TEXT = {
   listenFirst: "আব্বার কথা শুনুন",
   modalTitle: "৩ মিনিট ২৭ সেকেন্ড দিন, ভাই",
   modalSubtitle: "একটি কথা আপনার জীবন বদলাতে পারে",
-  memorialLine: "আমার প্রয়াত পিতা আবদুল করিম (রহঃ)",
+  memorialLine: "আমার প্রয়াত পিতা আব্দুল করিম (রহঃ)",
   memorialDates: "১৯৬৮ — ২০১২ • আল্লাহ তাঁকে ক্ষমা করুন",
   memorialRibbon: "স্মৃতিতে নিবেদিত",
   trustMicro: "🎧 শুনতে শুনতে ওয়েবসাইট ঘুরতে পারবেন",

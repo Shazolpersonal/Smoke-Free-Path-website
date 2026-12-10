@@ -160,7 +160,7 @@ export function WhatYouGet() {
                     label={`${app.name} — ভিডিও পরিচিতি`}
                     badge="▶ ভিডিও দেখুন"
                     wrapperClassName="relative block overflow-hidden bg-emerald-abyss"
-                    videoClassName="aspect-[9/16] max-h-[420px] md:max-h-[520px] w-full object-cover"
+                    videoClassName="aspect-[9/16] w-full max-w-[270px] mx-auto object-cover"
                   />
 
                   <Link href={app.href} className="flex items-start gap-3.5 p-5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal">

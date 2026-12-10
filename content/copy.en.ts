@@ -261,7 +261,7 @@ export const copyEn = {
     heading: "Why I Built This Book & Apps — My Father's Story",
     paragraphs: [
       "My father's name was Abdul Karim.",
-      "He drove a car on the streets of Dhaka for 30 years.",
+      "He drove a car on the streets of Dhaka for years.",
       "He picked up his first cigarette at fourteen — trying to stay warm on cold winter nights.",
       "He quit a hundred times.\nA hundred times he went back.",
       "The last words in his diary were:",

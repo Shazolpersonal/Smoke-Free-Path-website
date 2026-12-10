@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/#hero", label: "হোম", sectionId: "hero", routeMatch: "/" },
-  { href: "/book", label: "বই ও অডিও (ফ্রি)", sectionId: null, routeMatch: "/book" },
+  { href: "/book", label: "ফ্রি প্রিভিউ", sectionId: null, routeMatch: "/book" },
   { href: "/story", label: "গল্প", sectionId: null, routeMatch: "/story" },
   { href: "/faq", label: "FAQ", sectionId: null, routeMatch: "/faq" },
   { href: "/contact", label: "যোগাযোগ", sectionId: null, routeMatch: "/contact" },
@@ -124,7 +124,7 @@ export function Header() {
               <span className="text-lg md:text-xl font-bold font-hind-siliguri relative inline-block text-emerald-deep">
                 ধোঁয়া-মুক্ত পথ
               </span>
-              <span className="hidden md:inline text-xs font-semibold tracking-[0.22em] text-gold-bronze font-inter">
+              <span className="hidden md:inline text-xs font-semibold tracking-[0.22em] text-ink-muted font-inter">
                 SMOKE · FREE · PATH
               </span>
             </span>
@@ -168,7 +168,7 @@ export function Header() {
           {/* Right Side */}
           <div className="flex items-center gap-3">
             <div className="hidden md:block">
-              <CTAButton href="/checkout" variant="luxe" size="sm">
+              <CTAButton href="/checkout" variant="luxe" size="sm" noShimmer>
                 ৳৩৬৯
               </CTAButton>
             </div>
@@ -248,7 +248,7 @@ export function Header() {
                   );
                 })}
                 <div className="pt-3">
-                  <CTAButton href="/checkout" variant="luxe" fullWidth>
+                  <CTAButton href="/checkout" variant="luxe" fullWidth noShimmer>
                     ৳৩৬৯ — এখনই শুরু করুন
                   </CTAButton>
                 </div>

@@ -15,7 +15,7 @@ import { EASE_LUXE } from "@/lib/motion";
 
 const PHASES = [
   { label: "শ্বাস নিন", seconds: 4, scale: 1.25 },
-  { label: "ধরে রাখুন", seconds: 4, scale: 1.28 },
+  { label: "ধরে রাখুন", seconds: 4, scale: 1.25 },
   { label: "শ্বাস ছাড়ুন", seconds: 5, scale: 0.92 },
 ] as const;
 
@@ -52,10 +52,10 @@ export function SosBreath() {
     <SectionWrapper
       id="sos-breath"
       bgVariant="transparent"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,var(--color-emerald-deep)_0%,#123B2E_100%)] !py-12 md:!py-16"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,var(--color-emerald-deep)_0%,#123B2E_100%)] !py-10 md:!py-16 scroll-mt-20"
     >
       <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white-pure font-hind-siliguri leading-[1.28]">
+        <h2 className="text-[1.75rem] sm:text-3xl md:text-4xl font-bold text-white-pure font-hind-siliguri leading-[1.4] sm:leading-[1.28]">
           টান উঠলে প্রথমে শ্বাস
         </h2>
         <p className="text-base sm:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.65]">
@@ -73,10 +73,11 @@ export function SosBreath() {
             }
             transition={{
               duration: running ? current.seconds : 0.6,
-              ease: EASE_LUXE,
+              // শ্বাসের তালে easeInOut — শুরু-শেষ দুই দিকেই নরম
+              ease: running ? "easeInOut" : EASE_LUXE,
             }}
           >
-            <span className="text-base sm:text-lg font-semibold text-gold-royal font-hind-siliguri">
+            <span className="text-base sm:text-lg font-semibold text-gold-glow font-hind-siliguri">
               {running ? current.label : "৪-৪-৫"}
             </span>
           </motion.div>
@@ -117,6 +118,15 @@ export function SosBreath() {
         <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-relaxed">
           এটি চিকিৎসা নয় — টানের মুহূর্তে শান্ত হওয়ার অনুশীলন। পূর্ণ SOS
           ব্যবস্থা পদক্ষেপ ধোঁয়া-মুক্ত পথ অ্যাপে আছে।
+        </p>
+
+        <p>
+          <Link
+            href="/checkout/"
+            className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-ink-on-dark-muted hover:text-gold-glow underline underline-offset-4 decoration-ink-on-dark-muted/40 transition-colors font-hind-siliguri"
+          >
+            পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →
+          </Link>
         </p>
       </div>
     </SectionWrapper>

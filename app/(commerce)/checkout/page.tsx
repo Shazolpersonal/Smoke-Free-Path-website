@@ -28,7 +28,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const checkoutSchema = z
   .object({
     name: z.string().trim().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
-    // WhatsApp ডেলিভারিতে ইমেইল ঐচ্ছিক — superRefine-এ যাচাই হয়।
+    // ডেলিভারি WhatsApp ও ইমেইল দুটোতেই — ইমেইল ঐচ্ছিক, দিলে ফরম্যাট যাচাই হয়।
     email: z.string().trim(),
     phone: z
       .string()
@@ -47,13 +47,8 @@ const checkoutSchema = z
       .transform((v) => v.toUpperCase()),
   })
   .superRefine((data, ctx) => {
-    if (data.deliveryMethod === "email" && !EMAIL_RE.test(data.email)) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["email"],
-        message: "সঠিক ইমেইল ঠিকানা দিন",
-      });
-    } else if (data.email && !EMAIL_RE.test(data.email)) {
+    // ইমেইল না দিলে আটকাবে না — লিংক WhatsApp-এ যাবেই; দিলে সঠিক হতে হবে।
+    if (data.email && !EMAIL_RE.test(data.email)) {
       ctx.addIssue({
         code: "custom",
         path: ["email"],
@@ -123,12 +118,6 @@ export default function CheckoutPage() {
     defaultValue: "self",
   });
 
-  const deliveryMethod = useWatch({
-    control,
-    name: "deliveryMethod",
-    defaultValue: "whatsapp",
-  });
-
   const onSubmit = async (data: CheckoutFormValues) => {
     // Guard against double-submission while a request is in flight.
     if (status.kind === "submitting" || status.kind === "success") return;
@@ -137,6 +126,9 @@ export default function CheckoutPage() {
     try {
       const res = await submitOrder({
         ...data,
+        // ডেলিভারি দুটো মাধ্যমেই; পুরোনো খসড়ায় "email" থাকলেও
+        // WhatsApp-ই প্রধান মাধ্যম, ইমেইল থাকলে সেখানেও যাবে।
+        deliveryMethod: "whatsapp",
         email: data.email || undefined,
         paymentMethod,
       });
@@ -196,6 +188,11 @@ export default function CheckoutPage() {
               <li>✅ প্রিন্টেবল PDF + ৪১ দিনের ৩-৬-৯ ডায়েরি ও ওয়ার্কবুক</li>
             </ul>
           </div>
+          <p className="mb-8 rounded-xl border border-emerald-deep/15 bg-emerald-deep/5 px-4 py-3 text-center text-sm sm:text-base font-noto-bengali text-charcoal/90 leading-relaxed">
+            মোট <strong className="text-emerald-deep">৳৩৬৯</strong> · অ্যাকাউন্টের নাম:{" "}
+            <strong>{PAYMENT_ACCOUNT_NAME}</strong> · সেন্ড মানি চার্জ প্রযোজ্য হতে পারে
+          </p>
+
           {/* Global status banners (appear above the form) */}
           {status.kind === "success" && (
             <div
@@ -228,7 +225,7 @@ export default function CheckoutPage() {
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
                 <Link
                   href="/thank-you"
-                  className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   পরবর্তী ধাপ দেখুন →
                 </Link>
@@ -281,7 +278,7 @@ export default function CheckoutPage() {
                     href={status.whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5"
+                    className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5 active:scale-[0.98]"
                   >
                     WhatsApp-এ অর্ডারের বিবরণ পাঠান
                   </a>
@@ -323,13 +320,14 @@ export default function CheckoutPage() {
                     disabled={busy}
                     aria-invalid={errors.name ? "true" : "false"}
                     aria-describedby={errors.name ? "name-error" : undefined}
-                    className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
+                    className={`w-full scroll-mt-24 px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                       errors.name
                         ? "border-red-alert bg-red-alert/5"
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all disabled:cursor-not-allowed`}
                     placeholder="আপনার পুরো নাম"
                     autoComplete="name"
+                    enterKeyHint="next"
                   />
                   {errors.name && (
                     <p id="name-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.name.message}</p>
@@ -346,7 +344,7 @@ export default function CheckoutPage() {
                     disabled={busy}
                     aria-invalid={errors.phone ? "true" : "false"}
                     aria-describedby={errors.phone ? "phone-error phone-help" : "phone-help"}
-                    className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
+                    className={`w-full scroll-mt-24 px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                       errors.phone
                         ? "border-red-alert bg-red-alert/5"
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
@@ -355,9 +353,10 @@ export default function CheckoutPage() {
                     type="tel"
                     autoComplete="tel"
                     inputMode="tel"
+                    enterKeyHint="next"
                   />
                   <p id="phone-help" className="text-sm text-ink-muted mt-1.5 font-noto-bengali leading-relaxed">
-                    অর্ডারের প্রাপ্তির খবর এই নম্বরের WhatsApp-এই যাবে।
+                    এই নম্বরে শুধু প্রাপ্তির খবর ও ডেলিভারি যাবে।
                   </p>
                   {errors.phone && (
                     <p id="phone-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.phone.message}</p>
@@ -365,7 +364,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="md:col-span-2">
                   <label htmlFor="email" className="block text-base font-semibold text-charcoal mb-2 font-hind-siliguri">
-                    ইমেইল ঠিকানা{deliveryMethod === "whatsapp" ? " (ঐচ্ছিক)" : " (ইমেইল ডেলিভারির জন্য দরকার)"}
+                    ইমেইল ঠিকানা (ঐচ্ছিক — ইমেইলেও পেতে চাইলে লিখুন)
                   </label>
                   <input
                     id="email"
@@ -373,7 +372,7 @@ export default function CheckoutPage() {
                     disabled={busy}
                     aria-invalid={errors.email ? "true" : "false"}
                     aria-describedby={errors.email ? "email-error" : undefined}
-                    className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
+                    className={`w-full scroll-mt-24 px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                       errors.email
                         ? "border-red-alert bg-red-alert/5"
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
@@ -382,6 +381,7 @@ export default function CheckoutPage() {
                     type="email"
                     autoComplete="email"
                     inputMode="email"
+                    enterKeyHint="next"
                   />
                   {errors.email && (
                     <p id="email-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.email.message}</p>
@@ -424,51 +424,30 @@ export default function CheckoutPage() {
 
 
               <div className="mt-4 p-5 bg-cream-parchment/55 rounded-2xl border border-emerald-deep/12">
-                <fieldset>
-                  <legend className="block text-base font-semibold text-charcoal mb-3 font-hind-siliguri">
-                    ডাউনলোড লিংক কোথায় পাবেন?
-                  </legend>
-                  <div className="flex flex-wrap gap-6">
-                    <label htmlFor="delivery-whatsapp" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
-                      <input
-                        id="delivery-whatsapp"
-                        type="radio"
-                        value="whatsapp"
-                        {...register("deliveryMethod")}
-                        disabled={busy}
-                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
-                      />
-                      <span>WhatsApp-এ</span>
-                    </label>
-                    <label htmlFor="delivery-email" className="flex items-center gap-2.5 min-h-[44px] cursor-pointer text-base font-noto-bengali text-charcoal">
-                      <input
-                        id="delivery-email"
-                        type="radio"
-                        value="email"
-                        {...register("deliveryMethod")}
-                        disabled={busy}
-                        className="w-5 h-5 accent-emerald-deep text-emerald-deep focus:ring-emerald-deep"
-                      />
-                      <span>ইমেইলে</span>
-                    </label>
-                  </div>
-                  <p className="mt-2 text-sm text-ink-muted font-noto-bengali leading-relaxed">
-                    WhatsApp বাছলে ইমেইল না দিলেও চলবে। অর্ডার এই পেজ থেকেই জমা হবে — WhatsApp শুধু ডাউনলোড লিংক পাওয়ার মাধ্যম। ইমেইল বাছলে ইমেইল ঠিকানা দিতে হবে।
-                  </p>
-                </fieldset>
+                <p className="text-base font-semibold text-charcoal mb-1.5 font-hind-siliguri">
+                  ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে
+                </p>
+                <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
+                  বেছে নিতে হবে না — অর্ডার এই পেজ থেকেই জমা হবে, লিংক আপনার WhatsApp নম্বরে যাবেই; ওপরে ইমেইল দিলে ইমেইলেও যাবে। ইমেইল না দিলেও অর্ডার আটকাবে না।
+                </p>
               </div>
 
               {isGift && (
                 <div className="mt-4 p-5 bg-gold-royal/10 rounded-2xl border border-gold-royal/35">
                   <p className="text-base text-charcoal/90 font-noto-bengali leading-relaxed">
                     প্রিয়জনকে উপহার পাঠাতে অনুগ্রহ করে{" "}
-                    <Link href="/gift" className="text-emerald-deep font-bold underline hover:text-gold-bronze">
+                    <Link href="/gift" className="inline-block px-1 -mx-1 py-3 -my-3 text-emerald-deep font-bold underline hover:text-gold-bronze">
                       উপহার পেজে
                     </Link>{" "}
                     যান — সেখানে প্রাপকের নাম, ইমেইল ও শুভেচ্ছা বার্তা যুক্ত করতে পারবেন। <strong>এখানে পেমেন্ট করবেন না</strong> — উপহার পেজেই পেমেন্টের ধাপ আছে।
                   </p>
                 </div>
               )}
+            </div>
+
+            {/* পেমেন্টের আগে আস্থার বাক্স — রিফান্ড, প্রাপ্তির খবর, ডেলিভারি একসাথে */}
+            <div className="rounded-2xl border border-emerald-deep/20 bg-emerald-deep/5 px-5 py-4 text-base text-charcoal/90 font-noto-bengali leading-[1.75]">
+              নিশ্চিন্তে পেমেন্ট করুন: অর্ডার পৌঁছালে <strong>সজল নিজে WhatsApp-এ প্রাপ্তির খবর দেবেন</strong>; পেমেন্ট যাচাইয়ের পর <strong>সাধারণত ৬ ঘণ্টায় ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে</strong> (ইমেইল দিলে); আর <strong>৪১ দিন মেনে চলেও কাজ না হলে ৩টি কারণ লিখলেই টাকা ফেরত</strong>।
             </div>
 
             {/* 2. Payment — উপহার বাছলে এখানে পেমেন্ট বন্ধ, উপহার পেজে যেতে হবে */}
@@ -595,7 +574,7 @@ export default function CheckoutPage() {
                   disabled={busy}
                   aria-invalid={errors.trxId ? "true" : "false"}
                   aria-describedby={errors.trxId ? "trxId-error trxId-help" : "trxId-help"}
-                  className={`w-full px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
+                  className={`w-full scroll-mt-24 px-4 py-3 text-base text-charcoal font-noto-bengali rounded-xl border ${
                     errors.trxId
                       ? "border-red-alert bg-red-alert/5"
                       : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
@@ -603,6 +582,8 @@ export default function CheckoutPage() {
                   placeholder="যেমন: 9E5BXXXXXXXX"
                   autoComplete="off"
                   autoCapitalize="characters"
+                  inputMode="text"
+                  enterKeyHint="done"
                   spellCheck={false}
                 />
                 <p id="trxId-help" className="text-sm text-ink-muted mt-1.5 font-noto-bengali leading-relaxed">
@@ -611,7 +592,7 @@ export default function CheckoutPage() {
                     href={whatsappHelpUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-bold font-hind-siliguri text-emerald-deep underline hover:text-emerald-bright"
+                    className="inline-block px-1 -mx-1 py-3 -my-3 font-bold font-hind-siliguri text-emerald-deep underline hover:text-emerald-bright"
                   >
                     WhatsApp-এ জানালেই
                   </a>{" "}
@@ -635,30 +616,21 @@ export default function CheckoutPage() {
               </div>
 
               <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
-                অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন।{" "}
-                {deliveryMethod === "whatsapp" ? (
-                  "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে WhatsApp-এই ডাউনলোড লিংক পাবেন।"
-                ) : (
-                  <>
-                    পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ইমেইলে ডাউনলোড লিংক যাবে।
-                    <br />
-                    ইমেইলের ইনবক্সে না পেলে অনুগ্রহ করে স্প্যাম ফোল্ডার দেখে নেবেন।
-                  </>
-                )}
+                অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিলে — ইনবক্সে না পেলে স্প্যাম ফোল্ডার দেখে নেবেন)।
               </p>
 
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
                 অর্ডার করার আগে{" "}
                 <Link
                   href="/policy/terms"
-                  className="text-emerald-deep font-bold underline hover:text-gold-bronze"
+                  className="inline-block px-1 -mx-1 py-3 -my-3 text-emerald-deep font-bold underline hover:text-gold-bronze"
                 >
                   শর্তাবলী
                 </Link>{" "}
                 ও{" "}
                 <Link
                   href="/policy/refund"
-                  className="text-emerald-deep font-bold underline hover:text-gold-bronze"
+                  className="inline-block px-1 -mx-1 py-3 -my-3 text-emerald-deep font-bold underline hover:text-gold-bronze"
                 >
                   রিফান্ড পলিসি
                 </Link>{" "}
@@ -668,7 +640,7 @@ export default function CheckoutPage() {
                 type="submit"
                 disabled={busy || isGift || locked}
                 aria-busy={busy}
-                className={`w-full min-h-[52px] py-4 rounded-xl font-bold text-lg font-hind-siliguri transition-all ${
+                className={`w-full min-h-[52px] py-4 rounded-xl font-bold text-lg font-hind-siliguri transition-all active:scale-[0.98] ${
                   busy || isGift || locked
                     ? "bg-cream-deep text-ink-muted border border-emerald-deep/15 cursor-not-allowed"
                     : "bg-emerald-deep text-white-pure shadow-luxe-md hover:bg-emerald-bright hover:shadow-luxe-lg hover:-translate-y-0.5"
@@ -700,7 +672,7 @@ export default function CheckoutPage() {
                     অর্ডার পাঠানো হচ্ছে...
                   </span>
                 ) : (
-                  "অর্ডার নিশ্চিত করুন"
+                  "৳৩৬৯ পেমেন্টসহ অর্ডার নিশ্চিত করুন"
                 )}
               </button>
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">

@@ -140,6 +140,15 @@ export default function ContactPage() {
             </Link>{" "}
             দেখে নিতে পারেন।
           </p>
+          <div className="mt-8">
+            <Link
+              href="/checkout"
+              className="inline-flex items-center justify-center gap-2 min-h-[52px] bg-emerald-deep text-white-pure font-bold px-8 py-4 rounded-xl shadow-luxe-md hover:bg-emerald-bright hover:shadow-luxe-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
+            >
+              সব ঠিক থাকলে ৳৩৬৯-এ অর্ডার করুন
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </div>
     </div>

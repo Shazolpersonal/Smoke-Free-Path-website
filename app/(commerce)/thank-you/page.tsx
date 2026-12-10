@@ -1,6 +1,9 @@
-import Link from "next/link";
 import { ShareBar } from "@/components/ui/ShareBar";
-import { SITE_URL } from "@/lib/config";
+import { SITE_URL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
+
+const whatsappHelpUrl = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
+  "আসসালামু আলাইকুম, অর্ডার করেছি কিন্তু ডাউনলোড লিংক এখনো পাইনি। একটু দেখবেন?"
+)}`;
 
 export const metadata = {
   title: "ধন্যবাদ | ধোঁয়া-মুক্ত পথ",
@@ -46,12 +49,16 @@ export default function ThankYouPage() {
               <span>আপনার অর্ডার ও পেমেন্ট তথ্য গৃহীত হয়েছে</span>
             </li>
             <li className="flex items-start gap-3">
+              <span className="shrink-0" aria-hidden="true">💬</span>
+              <span>অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন</span>
+            </li>
+            <li className="flex items-start gap-3">
               <span className="text-gold-bronze shrink-0" aria-hidden="true">⏳</span>
-              <span>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।</span>
+              <span>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে; না দিলে WhatsApp-এই পাবেন)</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📧</span>
-              <span>ইমেইলে ৩টি অ্যাপ + ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই, ৩২টি অডিও ও PDF-এর ডাউনলোড লিংক পাঠানো হবে</span>
+              <span>লিংকে পাবেন ৩টি অ্যাপ + ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই, ৩২টি অডিও ও PDF</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📱</span>
@@ -70,14 +77,17 @@ export default function ThankYouPage() {
               message="আমি একটি অসাধারণ পূর্ণাঙ্গ সিস্টেম (৩টি অ্যাপ + ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও অডিওবুক) খুঁজে পেয়েছি যা সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা ছাড়তে সাহায্য করে। যদি আপনি বা আপনার পরিচিত কেউ মুক্তি চান, এটি দেখুন:"
             />
           </div>
-          <div className="text-ink-muted text-base font-noto-bengali space-y-2 leading-relaxed">
-            <p>
-              সাহায্য প্রয়োজন?{" "}
-              <Link href="/contact" className="text-emerald-deep font-bold hover:underline inline-flex items-center min-h-[44px] py-1">
-                যোগাযোগ পেজে মেসেজ দিন
-              </Link>
-            </p>
-            <p>ইমেইল খুঁজে পাচ্ছেন না? অনুগ্রহ করে স্প্যাম বা প্রমোশনস ফোল্ডার দেখে নিন।</p>
+          <div className="text-ink-muted text-base font-noto-bengali space-y-4 leading-relaxed">
+            <p>৬ ঘণ্টা পার হলেও লিংক না পেলে, বা যেকোনো সাহায্য লাগলে, সরাসরি WhatsApp-এ জানান:</p>
+            <a
+              href={whatsappHelpUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5 active:scale-[0.98]"
+            >
+              WhatsApp-এ জানান
+            </a>
+            <p>ইমেইল খুঁজে পাচ্ছেন না? অনুগ্রহ করে স্প্যাম বা প্রমোশনস ফোল্ডার দেখে নিন — লিংক WhatsApp-এও যাবে।</p>
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ export function FinalCTA() {
       id="final-cta"
       bgVariant="transparent"
       background={<LuxeBackground variant="parchment" />}
-      className="relative overflow-hidden !py-12 md:!py-16"
+      className="relative overflow-hidden !py-10 md:!py-16 scroll-mt-20"
     >
       <motion.div
         className="relative z-10 max-w-3xl mx-auto text-center space-y-5"
@@ -26,11 +26,11 @@ export function FinalCTA() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.65, ease: EASE_LUXE }}
       >
-        <p className="text-base sm:text-lg text-gold-bronze font-hind-siliguri font-semibold leading-[1.6]">
+        <p className="text-base sm:text-lg text-[#6D4E04] font-hind-siliguri font-semibold leading-[1.6]">
           {RHYTHM_LINE}
         </p>
 
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-hind-siliguri leading-[1.25] text-emerald-deep">
+        <h2 className="text-[1.75rem] md:text-4xl lg:text-5xl font-bold font-hind-siliguri leading-[1.4] md:leading-[1.25] text-emerald-deep">
           {finalCta.heading}
         </h2>
 

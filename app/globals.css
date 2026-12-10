@@ -288,7 +288,8 @@
 
 /* Periodic gentle light sweep for primary CTA buttons */
 .luxe-cta-auto-shimmer::before {
-  animation: luxeAutoShimmer 5.5s ease-in-out infinite;
+  /* একবারই ঝিলিক — অসীম পুনরাবৃত্তি নয় */
+  animation: luxeAutoShimmer 5.5s ease-in-out 1;
 }
 @keyframes luxeAutoShimmer {
   0%, 65% { background-position: 180% 0; }
@@ -311,7 +312,8 @@
   content: "";
   position: absolute;
   inset: -100%;
-  animation: borderBeamSpin 6.5s linear infinite;
+  /* একবার ঘুরেই থামে — অসীম নয় */
+  animation: borderBeamSpin 6.5s linear 1;
 }
 .border-beam-gold::before {
   background: conic-gradient(
@@ -375,7 +377,8 @@
   border-radius: inherit;
   box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
   pointer-events: none;
-  animation: luxePulseRing 2600ms ease-out infinite;
+  /* একবারের pulse — অসীম নয় */
+  animation: luxePulseRing 2600ms ease-out 1;
 }
 @keyframes luxePulseRing {
   0%   { box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55); }
@@ -555,6 +558,14 @@
  * second line of defence for CSS-driven motion.
  * ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  /* সাধারণ নিয়ম: সব transition প্রায় বন্ধ */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
   .sfp-audio-completion-highlight,
   .sfp-audio-toast-in,
   .luxe-orb-drift-a,

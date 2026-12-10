@@ -2,12 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  SectionWrapper,
-  CTAButton,
-  LuxeBackground,
-  BlurTextReveal,
-} from "@/components/ui";
+import { SectionWrapper, CTAButton, LuxeBackground } from "@/components/ui";
+import { PromoVideo } from "@/components/ui/PromoVideo";
 import { HOME_SECTIONS } from "@/content";
 import { WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
 import { EASE_LUXE } from "@/lib/motion";
@@ -35,7 +31,7 @@ export function Hero() {
       id="hero"
       bgVariant="luxe-dark"
       background={<LuxeBackground variant="hero" />}
-      className="relative flex items-center overflow-hidden !py-0"
+      className="relative flex items-center overflow-hidden !py-0 scroll-mt-20"
     >
       <div className="relative z-10 w-full pt-20 md:pt-28 pb-10 md:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
@@ -46,14 +42,20 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: EASE_LUXE }}
           >
-            <BlurTextReveal
-              text={hero.headline}
-              as="h1"
-              className="text-[2.375rem] sm:text-5xl lg:text-[3.25rem] font-bold text-white-pure mb-4 lg:mb-5 leading-[1.25] font-hind-siliguri"
-            />
+            <h1 className="text-[2.375rem] sm:text-5xl lg:text-[3.25rem] font-bold text-white-pure mb-4 lg:mb-5 leading-[1.25] font-hind-siliguri">
+              {hero.headline.split("\n").map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </h1>
 
-            <p className="text-base sm:text-xl md:text-2xl text-ink-on-dark mb-6 lg:mb-8 font-noto-bengali leading-[1.65] lg:leading-[1.7] max-w-[50ch] mx-auto lg:mx-0">
+            <p className="text-lg sm:text-xl md:text-2xl text-ink-on-dark mb-6 lg:mb-8 font-noto-bengali leading-[1.65] lg:leading-[1.7] max-w-[50ch] mx-auto lg:mx-0">
               {hero.subheadline}
+            </p>
+
+            <p className="mb-3 text-sm text-ink-on-dark-muted font-noto-bengali">
+              আমি সজল ইসলাম — বই + ৩২টি অডিও + ৩টি অ্যাপ
             </p>
 
             <div className="flex justify-center lg:justify-start">
@@ -85,7 +87,7 @@ export function Hero() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-gold-glow hover:text-white-pure underline underline-offset-4 transition-colors font-hind-siliguri"
+                className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-ink-on-dark-muted hover:text-white-pure underline underline-offset-4 decoration-ink-on-dark-muted/40 transition-colors font-hind-siliguri"
               >
                 {WHATSAPP_LINK_LABEL}
               </a>
@@ -99,20 +101,14 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.25, ease: EASE_LUXE }}
           >
-            <div className="relative mx-auto overflow-hidden aspect-video rounded-2xl sm:rounded-3xl border border-white-pure/10 bg-emerald-abyss shadow-[0_24px_48px_rgba(6,24,18,0.45)]">
-              <video
-                src="/videos/homepage.mp4"
-                poster="/videos/homepage-poster.jpg"
-                controls
-                preload="none"
-                playsInline
-                aria-label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
-                className="w-full h-full object-cover"
-              />
-              <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
-                ▶ ২ মিনিটে পুরো পথটা দেখুন
-              </span>
-            </div>
+            <PromoVideo
+              src="/videos/homepage.mp4"
+              poster="/videos/homepage-poster.jpg"
+              label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
+              badge="▶ ২ মিনিটে পুরো পথটা দেখুন"
+              wrapperClassName="relative block mx-auto overflow-hidden aspect-video rounded-2xl sm:rounded-3xl border border-white-pure/10 bg-emerald-abyss shadow-[0_24px_48px_rgba(6,24,18,0.45)]"
+              videoClassName="w-full h-full object-cover"
+            />
           </motion.div>
         </div>
       </div>

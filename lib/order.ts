@@ -35,7 +35,7 @@ export type DeliveryMethod = "email" | "whatsapp";
 
 export interface OrderData {
   name: string;
-  /** WhatsApp ডেলিভারি বাছলে ইমেইল ঐচ্ছিক। */
+  /** ইমেইল ঐচ্ছিক — ডেলিভারি WhatsApp ও ইমেইল দুটোতেই (ইমেইল দিলে)। */
   email?: string;
   phone: string;
   purpose: "self" | "gift";
@@ -82,7 +82,9 @@ function buildEmailBody(data: OrderData): string {
   body += `Phone: ${data.phone}\n`;
   body += `Purpose: ${data.purpose}\n`;
   body += `Payment Method: ${paymentMethodLabel(data.paymentMethod)}\n`;
-  body += `Delivery Method: ${data.deliveryMethod ?? "email"}\n`;
+  body += `Delivery: WhatsApp${data.email ? " + buyer email" : ""}${
+    data.purpose === "gift" && data.recipientEmail ? " + recipient email" : ""
+  } (send to all listed)\n`;
   body += `Transaction ID: ${data.trxId}\n`;
   if (data.trackingCode) body += `Tracking Code: ${data.trackingCode}\n`;
   body += `\n`;
@@ -115,7 +117,9 @@ function buildWhatsAppMessage(data: OrderData): string {
     `নাম: ${data.name}`,
     `মোবাইল: ${data.phone}`,
     `উদ্দেশ্য: ${data.purpose === "gift" ? "উপহার হিসেবে" : "নিজের জন্য"}`,
-    `ডেলিভারি মাধ্যম: ${data.deliveryMethod === "whatsapp" ? "WhatsApp" : "ইমেইল"}`,
+    data.purpose === "gift"
+      ? `ডেলিভারি: আমার WhatsApp-এ${data.recipientEmail ? " ও প্রাপকের ইমেইলে" : ""}${data.email ? " ও আমার ইমেইলে" : ""}`
+      : `ডেলিভারি: WhatsApp${data.email ? " ও ইমেইল দুটোতেই" : "-এ"}`,
     `পরিমাণ: ৳৩৬৯`,
     `পেমেন্ট মাধ্যম: ${paymentMethodLabel(data.paymentMethod)}`,
     `TrxID: ${data.trxId}`,
@@ -145,13 +149,17 @@ function successMessage(data: OrderData): string {
   const receipt =
     "সজল নিজে আপনার WhatsApp-এ অর্ডারের প্রাপ্তির খবর জানিয়ে দেবেন।";
   if (data.purpose === "gift") {
-    return data.deliveryMethod === "whatsapp"
-      ? `ধন্যবাদ! উপহারের অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে আপনার WhatsApp-এ ডাউনলোড লিংক পাবেন — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন।`
-      : `ধন্যবাদ! উপহারের অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে প্রাপকের ইমেইলে ডাউনলোড লিংক যাবে।`;
+    const extra = data.recipientEmail
+      ? " প্রাপকের ইমেইলেও সরাসরি যাবে।"
+      : data.email
+        ? " আপনার ইমেইলেও যাবে।"
+        : "";
+    return `ধন্যবাদ! উপহারের অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে আপনার WhatsApp-এ ডাউনলোড লিংক পাবেন — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন।${extra}`;
   }
-  return data.deliveryMethod === "whatsapp"
-    ? `ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে এই WhatsApp নম্বরেই ডাউনলোড লিংক পাবেন।`
-    : `ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ইমেইলে ডাউনলোড লিংক পাবেন — ইনবক্সে না পেলে স্প্যাম ফোল্ডার দেখে নেবেন।`;
+  const extra = data.email
+    ? " ইমেইলেও যাবে — ইনবক্সে না পেলে স্প্যাম ফোল্ডার দেখে নেবেন।"
+    : "";
+  return `ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। ${receipt} পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে এই WhatsApp নম্বরে ডাউনলোড লিংক পাবেন।${extra}`;
 }
 
 export async function submitOrder(input: OrderData): Promise<OrderResult> {

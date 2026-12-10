@@ -44,17 +44,17 @@ export const HOME_SECTIONS_EN = {
       {
         name: "Muhurto Breath",
         description: "Sleepless at night, chest restless — breathing rhythm slowly calms the mind. This is the breathing app.",
-        href: "/book#sos",
+        href: "/book",
       },
       {
         name: "369 Smoke-Free Path",
         description: "Wake up and write by hand why you want to quit today — the day stays tied to that line.",
-        href: "/install-guide",
+        href: "/book",
       },
       {
         name: "Podokkhep Smoke-Free Path",
         description: "A sudden strong craving? SOS emergency help lives here, with your daily progress.",
-        href: "/checkout",
+        href: "/book#sos",
       },
     ],
     bookLine: "A 13-chapter book, 32 audio tracks and a PDF — read it or listen.",
@@ -77,9 +77,12 @@ export const HOME_SECTIONS_EN = {
   priceAndPromise: {
     heading: "Price & Promise",
     priceLine: "৳963 → ৳369. For the first 1,800 people.",
-    annualCostLine: "Then the yearly math: 1 pack a day (20 sticks) is over ৳45,000 a year.",
+    // Order: one day's hidden cost first, then month/year, then one-time ৳369.
+    // (The component renders annualCostLine before hiddenCostLine, so text follows that order.)
+    annualCostLine:
+      "First, one day: repeated shop trips for ৳50 of cigarettes, tea and adda each time — about ৳100 by day's end. On a day you don't smoke, the money stays whole.",
     hiddenCostLine:
-      "First, one day: repeated shop trips for ৳50 of cigarettes, tea and adda each time — ৳100 by day's end.",
+      "Then the bigger math: ৳100 a day is about ৳3,000 a month and ৳36,500 a year; 1 pack a day (20 sticks) is over ৳45,000 a year. Against that, this path is ৳369, once.",
     hiddenCostSteps: [
       "Buying ৳50 of cigarettes means going to the shop again and again.",
       "Each trip adds tea, snacks and adda — the day ends at ৳100 spent.",
@@ -219,8 +222,8 @@ export const copyEn = {
           "Works 100% offline",
         ],
         useCase: "Restless, sleepless, needing calm",
-        demoLink: "View Breathing Guide",
-        demoAnchor: "/book#sos",
+        demoLink: "See Free Preview →",
+        demoAnchor: "/book",
         screenshotSrc: "/demos/app-1-poster.svg",
         theme: "blue",
       },
@@ -236,8 +239,8 @@ export const copyEn = {
           "Daily writing that slowly changes mind and habit"
         ],
         useCase: "Deep mindset & habit shift",
-        demoLink: "View Install Guide",
-        demoAnchor: "/install-guide",
+        demoLink: "See Free Preview →",
+        demoAnchor: "/book",
         screenshotSrc: "/demos/app-3-poster.svg",
         theme: "gold",
       },
@@ -253,8 +256,8 @@ export const copyEn = {
           "Trigger & victory diary",
         ],
         useCase: "Daily tracking & craving rescue",
-        demoLink: "Order & Start",
-        demoAnchor: "/checkout",
+        demoLink: "See Free Preview →",
+        demoAnchor: "/book#sos",
         screenshotSrc: "/demos/app-2-poster.svg",
         theme: "emerald",
       },

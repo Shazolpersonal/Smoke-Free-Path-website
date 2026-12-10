@@ -102,7 +102,7 @@ function getVariantLayers(variant: NonNullable<LuxeBackgroundProps["variant"]>):
     case "hero":
       return {
         base:
-          "bg-[linear-gradient(140deg,var(--color-emerald-abyss)_0%,var(--color-emerald-night)_38%,var(--color-emerald-deep)_68%,rgba(30,96,145,0.45)_85%,rgba(212,160,23,0.22)_100%)]",
+          "bg-[linear-gradient(140deg,var(--color-emerald-abyss)_0%,var(--color-emerald-night)_38%,var(--color-emerald-deep)_68%,rgba(18,59,46,0.55)_85%,rgba(212,160,23,0.28)_100%)]",
         orbs: [
           {
             drift: "luxe-aurora-breathe",
@@ -116,7 +116,7 @@ function getVariantLayers(variant: NonNullable<LuxeBackgroundProps["variant"]>):
           },
         ],
         radial:
-          "radial-gradient(65% 55% at 72% 28%, rgba(245, 201, 71, 0.14) 0%, rgba(30, 96, 145, 0.10) 45%, transparent 75%)",
+          "radial-gradient(65% 55% at 72% 28%, rgba(245, 201, 71, 0.14) 0%, rgba(212, 160, 23, 0.08) 45%, transparent 75%)",
         pattern:
           "radial-gradient(circle at 2px 2px, rgba(245,201,71,0.10) 1px, transparent 0)",
         patternClass: "opacity-[0.18]",

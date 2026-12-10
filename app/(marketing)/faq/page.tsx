@@ -146,15 +146,23 @@ export default function FAQPage() {
               আপনার প্রশ্নের উত্তর খুঁজে পাননি?
             </h2>
             <p className="text-ink-on-dark-muted mb-7 font-noto-bengali text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-              নিশ্চিন্তে আমাদের সাথে WhatsApp বা ইমেইলে যোগাযোগ করুন। আমরা সাধারণত ২৪ ঘণ্টার মধ্যেই উত্তর দিই।
+              নিশ্চিন্তে WhatsApp-এ যোগাযোগ করুন। আমরা সাধারণত ২৪ ঘণ্টার মধ্যেই উত্তর দিই।
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-gold-royal text-charcoal font-bold px-8 py-4 rounded-xl shadow-gold-glow-soft hover:bg-gold-soft hover:-translate-y-0.5 transition-all duration-300 font-hind-siliguri text-base md:text-lg"
-            >
-              যোগাযোগ করুন
-              <span aria-hidden="true">→</span>
-            </Link>
+            <div className="flex flex-col sm:flex-row justify-center gap-3">
+              <Link
+                href="/checkout"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] bg-gold-royal text-charcoal font-bold px-8 py-4 rounded-xl shadow-gold-glow-soft hover:bg-gold-soft hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
+              >
+                ৳৩৬৯-এ এখনই অর্ডার করুন
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] border-2 border-ink-on-dark/30 text-ink-on-dark font-bold px-8 py-4 rounded-xl hover:border-ink-on-dark/60 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
+              >
+                যোগাযোগ করুন
+              </Link>
+            </div>
           </div>
         </div>
       </div>

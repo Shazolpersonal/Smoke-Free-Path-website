@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { pricing } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
 
@@ -10,6 +11,7 @@ import { EASE_LUXE } from "@/lib/motion";
  * StickyMobileCTA — মোবাইলে নিচে আটকে থাকা শান্ত অর্ডার বার।
  *
  * - শুধু মোবাইলে (lg-এর নিচে); ডেস্কটপে সম্পূর্ণ লুকানো।
+ * - হিরো পার হওয়ার পরেই দেখা যায়; দাম/শেষ CTA অংশ পর্দায় এলে লুকিয়ে যায়।
  * - countdown বা চাপের ভাষা নেই — শুধু দাম আর অর্ডার বাটন।
  * - /checkout/ ও /gift/ পেজে নিজে থেকেই লুকিয়ে যায়।
  * - safe-area padding আছে, reduced-motion সম্মান করে।
@@ -29,6 +31,67 @@ function toBn(value: number, withComma = false): string {
 export function StickyMobileCTA() {
   const pathname = usePathname() ?? "";
   const shouldReduceMotion = useReducedMotion();
+  // হিরো আছে এমন পেজে (হোম) শুরুতে লুকানো; হিরো ছাড়া পেজে সরাসরি দেখা যায়।
+  // pathname-সহ রাখা, যাতে পেজ বদলালে আগের পেজের অবস্থা না টেকে।
+  const [barState, setBarState] = useState<{
+    path: string;
+    pastHero: boolean;
+    hideZoneVisible: boolean;
+  }>({ path: "", pastHero: false, hideZoneVisible: false });
+
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // হিরো পর্দার ওপরে চলে গেলেই বার আসবে; হিরোতে ফিরলে লুকাবে।
+          const past = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          setBarState((prev) => ({
+            path: pathname,
+            pastHero: past,
+            hideZoneVisible: prev.path === pathname ? prev.hideZoneVisible : false,
+          }));
+        }
+      },
+      { threshold: 0 },
+    );
+    heroObserver.observe(hero);
+
+    // দাম / শেষ CTA অংশ দেখা গেলে বার লুকানো — সেখানে নিজের বাটনই আছে।
+    const hideZones = ["price-comparison", "final-cta"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const visibleZones = new Set<string>();
+    const zoneObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visibleZones.add(entry.target.id);
+          else visibleZones.delete(entry.target.id);
+        }
+        const hide = visibleZones.size > 0;
+        setBarState((prev) => ({
+          path: pathname,
+          pastHero: prev.path === pathname ? prev.pastHero : false,
+          hideZoneVisible: hide,
+        }));
+      },
+      { threshold: 0.1 },
+    );
+    hideZones.forEach((el) => zoneObserver.observe(el));
+
+    return () => {
+      heroObserver.disconnect();
+      zoneObserver.disconnect();
+    };
+  }, [pathname]);
+
+  const isHome = (pathname.replace(/\/+$/, "") || "/") === "/";
+  const current = barState.path === pathname ? barState : null;
+  const visible =
+    (!isHome || (current?.pastHero ?? false)) &&
+    !(current?.hideZoneVisible ?? false);
 
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   if (
@@ -48,22 +111,26 @@ export function StickyMobileCTA() {
       {/* পেজের শেষে জায়গা রাখা, যাতে বার ফুটারের লেখা ঢেকে না ফেলে */}
       <div aria-hidden="true" className="h-[92px] lg:hidden" />
 
+      <AnimatePresence>
+        {visible && (
       <motion.div
+        key="sticky-cta"
         role="region"
         aria-label="অর্ডার করুন"
         className="fixed inset-x-0 bottom-0 z-30 lg:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
+        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
         transition={
           shouldReduceMotion
             ? { duration: 0 }
-            : { duration: 0.55, delay: 0.35, ease: EASE_LUXE }
+            : { duration: 0.45, ease: EASE_LUXE }
         }
       >
         <div className="mx-3 mb-3 flex items-center justify-between gap-3 rounded-2xl border border-gold-royal/35 bg-emerald-abyss/95 px-4 py-3 shadow-[0_16px_40px_rgba(6,24,18,0.55)] backdrop-blur-md">
           <div className="min-w-0 leading-tight">
-            <p className="font-hind-siliguri text-2xl font-bold tabular-nums text-gold-gradient">
+            <p className="font-hind-siliguri text-xl font-bold tabular-nums text-gold-gradient">
               {priceText}
             </p>
             <p className="truncate font-noto-bengali text-xs text-ink-on-dark-muted">
@@ -80,6 +147,8 @@ export function StickyMobileCTA() {
           </Link>
         </div>
       </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

@@ -32,7 +32,7 @@ export function Footer() {
   const whatsappDisplay = formatBdPhoneDisplay(WHATSAPP_NUMBER);
 
   return (
-    <footer className="relative bg-[linear-gradient(180deg,var(--color-charcoal)_0%,var(--color-emerald-abyss)_100%)] text-white-pure overflow-hidden">
+    <footer className="relative bg-[linear-gradient(180deg,var(--color-emerald-night)_0%,var(--color-emerald-abyss)_100%)] text-white-pure overflow-hidden">
       {/* Top gold hairline */}
       <span
         aria-hidden="true"
@@ -46,9 +46,9 @@ export function Footer() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-8 mb-12">
           {/* Brand */}
-          <div className="md:col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <Link
               href="/"
               className="text-2xl font-bold inline-flex items-center min-h-[44px] mb-2 font-hind-siliguri text-gold-glow hover:text-white-pure transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
@@ -63,7 +63,7 @@ export function Footer() {
 
           {/* Product */}
           <div className="lg:col-span-2">
-            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
               প্রোডাক্ট
             </h3>
             <ul className="space-y-1">
@@ -86,7 +86,7 @@ export function Footer() {
 
           {/* Resources */}
           <div className="lg:col-span-2">
-            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
               রিসোর্স
             </h3>
             <ul className="space-y-1">
@@ -109,7 +109,7 @@ export function Footer() {
 
           {/* Legal */}
           <div className="lg:col-span-2">
-            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
               পলিসি
             </h3>
             <ul className="space-y-1">
@@ -132,7 +132,7 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-2">
-            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-gold-glow tracking-normal">
+            <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
               যোগাযোগ
             </h3>
             <ul className="space-y-1">

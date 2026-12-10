@@ -104,7 +104,7 @@ This section must be visually softer than the rest. Use serif typography, ample 
 
 তিনি পারেননি।
 
-৫২ বছর বয়সে — Stage 4 Lung Cancer।
+৪৪ বছর বয়সে — Stage 4 Lung Cancer।
 
 তিনি চলে গেলেন আমার ছোট বোনের বিয়ের তিন মাস আগে।
 
@@ -139,11 +139,6 @@ This section must be visually softer than the rest. Use serif typography, ample 
 শুধু একজন সন্তানকে তার বাবার ডায়েরির শেষ কথা পড়তে না হয় —
 তাহলেই আমার বাবার আত্মা শান্তি পাবে।
 
-— তানভির হাসান
+— সজল ইসলাম
 ('ধোঁয়া-মুক্ত পথ' নির্মাতা)
-```
-
-**Small italic note below:**
-```
-তানভির এই ব্র্যান্ডের নির্মাতার কলমনাম। প্রাইভেসির জন্য পরিবারের আসল নাম পরিবর্তিত।
 ```

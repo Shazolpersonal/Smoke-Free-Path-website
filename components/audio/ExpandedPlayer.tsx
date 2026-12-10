@@ -128,7 +128,7 @@ export function ExpandedPlayer() {
           className="fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xl"
           role="dialog"
           aria-modal="true"
-          aria-label="আব্বার কথা — সম্পূর্ণ অডিও প্লেয়ার"
+          aria-label="আব্বার কথা — সম্পূর্ণ অডিও প্লেয়ার"
           onClick={(e) => {
             if (e.target === e.currentTarget) collapse();
           }}
@@ -194,7 +194,7 @@ export function ExpandedPlayer() {
               </p>
               {currentChapter && (
                 <p className="mt-3 inline-block text-xs px-3 py-1 rounded-full bg-[#10b981]/18 text-[#34D399] font-hind-siliguri font-medium">
-                  অধ্যায়: {currentChapter.title}
+                  অধ্যায়: {currentChapter.title}
                 </p>
               )}
             </div>

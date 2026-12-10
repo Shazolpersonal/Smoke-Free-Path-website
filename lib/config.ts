@@ -20,7 +20,7 @@ export const NAGAD_NUMBER: string =
 export const WHATSAPP_NUMBER: string =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "01977752579";
 
-/** বিকাশ/নগদ অ্যাকাউন্টের নাম — পেমেন্টের আগে ক্রেতা মিলিয়ে নেবেন। */
+/** বিকাশ/নগদ অ্যাকাউন্টের নাম — পেমেন্টের আগে ক্রেতা মিলিয়ে নেবেন। */
 export const PAYMENT_ACCOUNT_NAME: string = "সজল ইসলাম";
 
 export const SUPPORT_EMAIL: string =
@@ -36,10 +36,10 @@ export const SITE_URL: string = (
 ).replace(/\/$/, "");
 
 /**
- * দামও env থেকে পড়া হয় না (CUSTOMER_LIMIT-এর মতোই): পুরনো env মান
+ * দামও env থেকে পড়া হয় না (CUSTOMER_LIMIT-এর মতোই): পুরনো env মান
  * থাকলে সাইট নীরবে ভুল দাম দেখাত। দাম বদলাতে হলে কোড বদলাতে হবে —
  * সেটাই নিরাপদ। এটাই দামের একমাত্র উৎস; content/pricing.ts এখান
- * থেকেই নেয়।
+ * থেকেই নেয়।
  */
 export const BUNDLE_PRICE: number = 369;
 export const ORIGINAL_PRICE: number = 963;
@@ -67,9 +67,9 @@ export const ORDER_WORKER_URL: string | undefined =
 
 /**
  * মোবাইল নম্বরকে 01… রূপে আনা — validation-এর আগে ব্যবহার করুন।
- * বাংলা অঙ্ক (০১৭…), +880/880/00880 দিয়ে লেখা নম্বর ও ফাঁক/ড্যাশ
- * সবই ঠিক হয়ে 11 অঙ্কের 01… রূপে আসে। মেলাতে না পারলে শুধু
- * অঙ্কগুলো ফেরত যায়, যাতে validation সঠিক বার্তা দেখাতে পারে।
+ * বাংলা অঙ্ক (০১৭…), +880/880/00880 দিয়ে লেখা নম্বর ও ফাঁক/ড্যাশ
+ * সবই ঠিক হয়ে 11 অঙ্কের 01… রূপে আসে। মেলাতে না পারলে শুধু
+ * অঙ্কগুলো ফেরত যায়, যাতে validation সঠিক বার্তা দেখাতে পারে।
  */
 export function normalizeBdPhone(input: string | undefined | null): string {
   if (!input) return "";

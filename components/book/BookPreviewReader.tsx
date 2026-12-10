@@ -597,7 +597,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                         href="/gift"
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-gold-royal/50 text-gold-glow font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
                       >
-                        <span>প্রিয়জনকে উপহার দিন</span>
+                        <span>প্রিয়জনকে উপহার দিন</span>
                       </Link>
                     </div>
                   </div>

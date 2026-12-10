@@ -38,8 +38,8 @@ export default function ThankYouPage() {
           </h1>
           <p className="text-lg md:text-xl text-charcoal/90 font-noto-bengali leading-relaxed">
             {isGift
-              ? "প্রিয়জনের জন্য আপনার এই ভালোবাসাই হয়তো তাঁর মুক্তির শুরু। আল্লাহ কবুল করুন।"
-              : "আপনার মুক্তির যাত্রা শুরু হয়ে গেছে।"}
+              ? "প্রিয়জনের জন্য আপনার এই ভালোবাসাই হয়তো তাঁর মুক্তির শুরু। আল্লাহ কবুল করুন।"
+              : "আপনার মুক্তির যাত্রা শুরু হয়ে গেছে।"}
           </p>
         </div>
 
@@ -50,15 +50,15 @@ export default function ThankYouPage() {
           <ul className="space-y-4 font-noto-bengali text-base md:text-lg leading-[1.75] text-charcoal/90">
             <li className="flex items-start gap-3">
               <span className="text-emerald-deep shrink-0" aria-hidden="true">✅</span>
-              <span>আপনার অর্ডার ও পেমেন্ট তথ্য গৃহীত হয়েছে</span>
+              <span>আপনার অর্ডার ও পেমেন্ট তথ্য গৃহীত হয়েছে</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">💬</span>
-              <span>অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন</span>
+              <span>অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="text-gold-bronze shrink-0" aria-hidden="true">⏳</span>
-              <span>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে; না দিলে WhatsApp-এই পাবেন)</span>
+              <span>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে; না দিলে WhatsApp-এই পাবেন)</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📧</span>
@@ -66,19 +66,19 @@ export default function ThankYouPage() {
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📱</span>
-              <span>{isGift ? "লিংকটি প্রিয়জনকে পৌঁছে দিন, আর পাশে থাকুন — প্রথম দিনগুলোতে আপনার সঙ্গই সবচেয়ে বড় সাহায্য" : "ফোন বা কম্পিউটারে সেটআপ করে ৪১ দিনের মুক্তির যাত্রা শুরু করুন"}</span>
+              <span>{isGift ? "লিংকটি প্রিয়জনকে পৌঁছে দিন, আর পাশে থাকুন — প্রথম দিনগুলোতে আপনার সঙ্গই সবচেয়ে বড় সাহায্য" : "ফোন বা কম্পিউটারে সেটআপ করে ৪১ দিনের মুক্তির যাত্রা শুরু করুন"}</span>
             </li>
           </ul>
         </div>
 
         <div className="text-center border-t border-emerald-deep/12 pt-8">
           <h3 className="text-xl font-bold text-charcoal mb-6 font-hind-siliguri">
-            প্রিয়জন বা বন্ধুদের জানিয়ে দিন
+            প্রিয়জন বা বন্ধুদের জানিয়ে দিন
           </h3>
           <div className="flex justify-center mb-8">
             <ShareBar
               url={SITE_URL}
-              message="আমি একটি অসাধারণ পূর্ণাঙ্গ সিস্টেম (৩টি অ্যাপ + ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও অডিওবুক) খুঁজে পেয়েছি যা সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা ছাড়তে সাহায্য করে। যদি আপনি বা আপনার পরিচিত কেউ মুক্তি চান, এটি দেখুন:"
+              message="আমি একটি অসাধারণ পূর্ণাঙ্গ সিস্টেম (৩টি অ্যাপ + ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও অডিওবুক) খুঁজে পেয়েছি যা সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা ছাড়তে সাহায্য করে। যদি আপনি বা আপনার পরিচিত কেউ মুক্তি চান, এটি দেখুন:"
             />
           </div>
           <div className="text-ink-muted text-base font-noto-bengali space-y-4 leading-relaxed">

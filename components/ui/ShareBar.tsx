@@ -50,7 +50,7 @@ export function ShareBar({
     <div
       className={cn("flex items-center gap-3 flex-wrap", className)}
       role="group"
-      aria-label="শেয়ার করুন"
+      aria-label="শেয়ার করুন"
     >
       <span
         className={cn(
@@ -58,7 +58,7 @@ export function ShareBar({
           tone === "dark" ? "text-ink-on-dark-muted" : "text-ink-muted",
         )}
       >
-        শেয়ার করুন:
+        শেয়ার করুন:
       </span>
 
       {platforms.includes("whatsapp") && (
@@ -73,7 +73,7 @@ export function ShareBar({
           )}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          aria-label="WhatsApp এ শেয়ার করুন"
+          aria-label="WhatsApp এ শেয়ার করুন"
         >
           <svg
             className="w-5 h-5"
@@ -99,7 +99,7 @@ export function ShareBar({
           )}
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          aria-label="Facebook এ শেয়ার করুন"
+          aria-label="Facebook এ শেয়ার করুন"
         >
           <svg
             className="w-5 h-5"
@@ -143,7 +143,7 @@ export function ShareBar({
                   d="M5 13l4 4L19 7"
                 />
               </svg>
-              কপি হয়েছে!
+              কপি হয়েছে!
             </>
           ) : (
             <>

@@ -22,14 +22,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
   const descriptions: Record<string, string> = {
     refund:
-      "কেনার পর পুরো ৪১ দিন মেনে চলেও যদি আপনার কাজ না হয়, তাহলে নিজের ৩টি কারণ লিখলেই টাকা ফেরত — রিফান্ড পলিসি।",
+      "কেনার পর পুরো ৪১ দিন মেনে চলেও যদি আপনার কাজ না হয়, তাহলে নিজের ৩টি কারণ লিখলেই টাকা ফেরত — রিফান্ড পলিসি।",
     privacy:
-      "অর্ডারে নাম, ইমেইল, মোবাইল ও TrxID এবং কল-লিংকের ৩০ দিনের কুকি — আপনার তথ্য কীভাবে ব্যবহৃত হয় তার সৎ বিবরণ।",
-    terms: "ধোঁয়া-মুক্ত পথ বই + ৩টি অ্যাপ + অডিওবুক ও PDF বান্ডেল ব্যবহারের সহজ শর্তাবলী।",
+      "অর্ডারে নাম, ইমেইল, মোবাইল ও TrxID এবং কল-লিংকের ৩০ দিনের কুকি — আপনার তথ্য কীভাবে ব্যবহৃত হয় তার সৎ বিবরণ।",
+    terms: "ধোঁয়া-মুক্ত পথ বই + ৩টি অ্যাপ + অডিওবুক ও PDF বান্ডেল ব্যবহারের সহজ শর্তাবলী।",
   };
-  const title = titles[resolvedParams.slug] || "পলিসি | ধোঁয়া-মুক্ত পথ";
+  const title = titles[resolvedParams.slug] || "পলিসি | ধোঁয়া-মুক্ত পথ";
   const description =
-    descriptions[resolvedParams.slug] || "ধোঁয়া-মুক্ত পথের পলিসি।";
+    descriptions[resolvedParams.slug] || "ধোঁয়া-মুক্ত পথের পলিসি।";
   const url = `/policy/${resolvedParams.slug}/`;
   return {
     title,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       type: "website",
       locale: "bn_BD",
-      siteName: "ধোঁয়া-মুক্ত পথ",
+      siteName: "ধোঁয়া-মুক্ত পথ",
     images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
     },
   };

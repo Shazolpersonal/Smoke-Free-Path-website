@@ -4,38 +4,38 @@ import Link from "next/link";
 import { ORDER_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
+  title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
   description:
-    "যেকোনো প্রয়োজনে আমার সাথে যোগাযোগ করুন। WhatsApp-এ দ্রুত উত্তর পাবেন, ইমেইলে বিস্তারিত কথা বলতে পারবেন।",
+    "যেকোনো প্রয়োজনে আমার সাথে যোগাযোগ করুন। WhatsApp-এ দ্রুত উত্তর পাবেন, ইমেইলে বিস্তারিত কথা বলতে পারবেন।",
   alternates: { canonical: "/contact/" },
   openGraph: {
-    title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
+    title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
     description: "যেকোনো প্রশ্নে আমাকে WhatsApp বা ইমেইল করুন।",
     url: "/contact/",
     type: "website",
     locale: "bn_BD",
-    siteName: "ধোঁয়া-মুক্ত পথ",
+    siteName: "ধোঁয়া-মুক্ত পথ",
     images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
   },
 };
 
 
 export default function ContactPage() {
-  // একমাত্র উৎস lib/config.ts — নম্বর/ইমেইল বদলালে সব জায়গায় বদলাবে।
+  // একমাত্র উৎস lib/config.ts — নম্বর/ইমেইল বদলালে সব জায়গায় বদলাবে।
   const whatsapp = toIntlBdPhone(WHATSAPP_NUMBER);
   const supportEmail = SUPPORT_EMAIL;
   const orderEmail = ORDER_EMAIL;
 
   // Pre-filled WhatsApp greeting in Bengali (URL-encoded)
   const whatsappGreeting = encodeURIComponent(
-    "আসসালামু আলাইকুম। আমার একটা প্রশ্ন রয়েছে ধোঁয়া-মুক্ত পথ অ্যাপ সম্পর্কে।"
+    "আসসালামু আলাইকুম। আমার একটা প্রশ্ন রয়েছে ধোঁয়া-মুক্ত পথ অ্যাপ সম্পর্কে।"
   );
   const waHref = `https://wa.me/${whatsapp}?text=${whatsappGreeting}`;
 
   const ldJson = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
+    name: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
     contactOption: [
       {
         "@type": "ContactPoint",
@@ -68,9 +68,9 @@ export default function ContactPage() {
             যোগাযোগ
           </h1>
           <p className="text-lg md:text-xl text-ink-muted font-noto-bengali leading-[1.75] max-w-2xl mx-auto">
-            আমি সাহায্য করতে এখানে আছি। যেকোনো প্রশ্ন বা সমস্যায় নির্দ্বিধায় আমাকে জানান।
+            আমি সাহায্য করতে এখানে আছি। যেকোনো প্রশ্ন বা সমস্যায় নির্দ্বিধায় আমাকে জানান।
             <br />
-            সাধারণত ২৪ ঘণ্টার মধ্যেই আমি উত্তর দিয়ে থাকি।
+            সাধারণত ২৪ ঘণ্টার মধ্যেই আমি উত্তর দিয়ে থাকি।
           </p>
         </div>
 
@@ -124,7 +124,7 @@ export default function ContactPage() {
               অর্ডারের পর যা হবে
             </h2>
             <p className="text-base text-ink-muted font-noto-bengali leading-relaxed">
-              অর্ডার পৌঁছালে আমি নিজে WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবো। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)। না পেলে WhatsApp করুন।
+              অর্ডার পৌঁছালে আমি নিজে WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবো। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)। না পেলে WhatsApp করুন।
             </p>
           </div>
         </div>

@@ -1,7 +1,7 @@
 /**
  * Pricing — মানের একমাত্র উৎস lib/config.ts।
- * এখানে শুধু পুরনো import পথের জন্য সাজিয়ে দেওয়া হয়, যাতে
- * হোমে এক দাম আর checkout-এ আরেক দাম কখনো না দেখায়।
+ * এখানে শুধু পুরনো import পথের জন্য সাজিয়ে দেওয়া হয়, যাতে
+ * হোমে এক দাম আর checkout-এ আরেক দাম কখনো না দেখায়।
  */
 
 import { BUNDLE_PRICE, CUSTOMER_LIMIT, ORIGINAL_PRICE } from "@/lib/config";

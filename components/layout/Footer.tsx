@@ -54,10 +54,10 @@ export function Footer() {
               className="text-2xl font-bold inline-flex items-center min-h-[44px] mb-2 font-hind-siliguri text-gold-glow hover:text-white-pure transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/header-lockup-cream.svg" alt="ধোঁয়া-মুক্ত পথ" width={955} height={260} className="h-12 w-auto" />
+              <img src="/brand/header-lockup-cream.svg" alt="ধোঁয়া-মুক্ত পথ" width={955} height={260} className="h-12 w-auto" />
             </Link>
             <p className="text-ink-on-dark/90 font-noto-bengali leading-relaxed text-base max-w-sm">
-              সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ইসলামিক ও বিজ্ঞানভিত্তিক
+              সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ইসলামিক ও বিজ্ঞানভিত্তিক
               পূর্ণাঙ্গ সিস্টেম — ৩টি অ্যাপ + ইন্টারঅ্যাক্টিভ বই ও অডিওবুক।
             </p>
           </div>
@@ -111,7 +111,7 @@ export function Footer() {
           {/* Legal */}
           <div className="lg:col-span-2">
             <h3 className="font-bold text-base mb-5 font-hind-siliguri text-cream-parchment tracking-normal">
-              নিয়মকানুন
+              নিয়মকানুন
             </h3>
             <ul className="space-y-1">
               {legalLinks.map((link) => (
@@ -197,14 +197,14 @@ export function Footer() {
         <div className="pt-8 border-t border-gold-royal/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-base text-ink-on-dark-muted">
             <p className="text-center md:text-left">
-              © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | বাবার স্মৃতিতে নিবেদিত
+              © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | বাবার স্মৃতিতে নিবেদিত
             </p>
             <p className="italic flex items-center gap-3 font-playfair">
               <span
                 aria-hidden="true"
                 className="w-1 h-1 rounded-full bg-gold-royal/60"
               />
-              আন্তরিকতা ও মমতা দিয়ে বানানো
+              আন্তরিকতা ও মমতা দিয়ে বানানো
               <span
                 aria-hidden="true"
                 className="w-1 h-1 rounded-full bg-gold-royal/60"

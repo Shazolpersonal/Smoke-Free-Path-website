@@ -12,7 +12,7 @@ import { EASE_LUXE } from "@/lib/motion";
 /**
  * অ্যাপ showcase — প্রতিটি কার্ডে অ্যাপের আসল স্ক্রিনশট (public/images/apps/)।
  * ছবিগুলো আসল স্ক্রিনের মাঝের অংশের ক্রপ, webp-তে ছোট করা।
- * পদক্ষেপের হোম স্ক্রিনে পুরনো ইন-অ্যাপ নাম দেখা যায় বলে SOS স্ক্রিন নেওয়া হয়েছে।
+ * পদক্ষেপের হোম স্ক্রিনে পুরনো ইন-অ্যাপ নাম দেখা যায় বলে SOS স্ক্রিন নেওয়া হয়েছে।
  */
 const APP_SHOWCASE = [
   {
@@ -81,7 +81,7 @@ export function WhatYouGet() {
   const swipeRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState(0);
 
-  // swipe সারিতে কোন কার্ড মাঝখানে আছে — dot তার অনুযায়ী
+  // swipe সারিতে কোন কার্ড মাঝখানে আছে — dot তার অনুযায়ী
   const handleSwipeScroll = () => {
     const row = swipeRef.current;
     if (!row || row.children.length === 0) return;
@@ -187,7 +187,7 @@ export function WhatYouGet() {
           })}
         </motion.div>
 
-        {/* swipe ইঙ্গিত — ৩টি dot, সক্রিয়টা scroll অনুযায়ী (শুধু মোবাইল) */}
+        {/* swipe ইঙ্গিত — ৩টি dot, সক্রিয়টা scroll অনুযায়ী (শুধু মোবাইল) */}
         <div className="flex items-center justify-center gap-1 md:hidden" role="tablist" aria-label="অ্যাপ কার্ড">
           {whatYouGet.apps.map((app, index) => (
             <button

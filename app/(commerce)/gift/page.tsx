@@ -24,7 +24,7 @@ import {
 } from "@/lib/config";
 
 const whatsappHelpUrl = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
-  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ উপহার অর্ডার নিয়ে একটু সাহায্য দরকার।"
+  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ উপহার অর্ডার নিয়ে একটু সাহায্য দরকার।"
 )}`;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,7 +33,7 @@ import { toBnNumberString } from "@/components/ui/MotionPrimitives";
 const giftSchema = z
   .object({
     name: z.string().trim().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
-    // ডেলিভারি WhatsApp ও ইমেইল দুটোতেই — দুটি ইমেইলই ঐচ্ছিক, দিলে ফরম্যাট যাচাই হয়।
+    // ডেলিভারি WhatsApp ও ইমেইল দুটোতেই — দুটি ইমেইলই ঐচ্ছিক, দিলে ফরম্যাট যাচাই হয়।
     email: z.string().trim(),
     phone: z
       .string()
@@ -93,7 +93,7 @@ export default function GiftPage() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const statusRef = useRef<HTMLDivElement>(null);
 
-  // ফলাফলের বার্তা এলে সেখানে স্ক্রল করে নিয়ে যাওয়া।
+  // ফলাফলের বার্তা এলে সেখানে স্ক্রল করে নিয়ে যাওয়া।
   useEffect(() => {
     if (status.kind !== "idle" && status.kind !== "submitting") {
       statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -136,8 +136,8 @@ export default function GiftPage() {
     purpose: "gift" as const,
   });
 
-  // checkout থেকে এলে লেখা তথ্য সঙ্গে আনা: শুধু খালি ঘর পূরণ হয়,
-  // উপহার পেজের নিজের খসড়ায় লেখা থাকলে তা ছোঁয়া হয় না।
+  // checkout থেকে এলে লেখা তথ্য সঙ্গে আনা: শুধু খালি ঘর পূরণ হয়,
+  // উপহার পেজের নিজের খসড়ায় লেখা থাকলে তা ছোঁয়া হয় না।
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("sfp_checkout_draft");
@@ -173,7 +173,7 @@ export default function GiftPage() {
     try {
       const res = await submitOrder({
         ...data,
-        // ডেলিভারি দুটো মাধ্যমেই; পুরোনো খসড়ায় "email" থাকলেও
+        // ডেলিভারি দুটো মাধ্যমেই; পুরোনো খসড়ায় "email" থাকলেও
         // লিংক ক্রেতার WhatsApp-এ যাবেই, ইমেইল থাকলে সেখানেও।
         deliveryMethod: "whatsapp",
         email: data.email || undefined,
@@ -186,8 +186,8 @@ export default function GiftPage() {
         reset({ purpose: "gift", deliveryMethod: "whatsapp" });
         clearFormDraft("sfp_gift_draft");
       } else {
-        // সার্ভারে পৌঁছায়নি: ফর্ম ও খসড়া অক্ষত, WhatsApp/মেইলে
-        // বিবরণ পাঠানোর বিকল্প দেখানো হয় যাতে অর্ডার হারিয়ে না যায়।
+        // সার্ভারে পৌঁছায়নি: ফর্ম ও খসড়া অক্ষত, WhatsApp/মেইলে
+        // বিবরণ পাঠানোর বিকল্প দেখানো হয় যাতে অর্ডার হারিয়ে না যায়।
         setStatus({
           kind: "fallback",
           message: res.message,
@@ -200,13 +200,13 @@ export default function GiftPage() {
       setStatus({
         kind: "error",
         message:
-          "নেটওয়ার্ক সমস্যা হয়েছে। আপনার ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।",
+          "নেটওয়ার্ক সমস্যা হয়েছে। আপনার ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।",
       });
     }
   };
 
   const recipientName = watchedRecipientName || "[প্রাপকের নাম]";
-  const customMessage = watchedMessage || "ধূমপান ছাড়ার এই যাত্রায় আমি তোমার পাশে আছি।";
+  const customMessage = watchedMessage || "ধূমপান ছাড়ার এই যাত্রায় আমি তোমার পাশে আছি।";
   const activeNumber = paymentMethod === "bkash" ? BKASH_NUMBER : NAGAD_NUMBER;
   const busy = status.kind === "submitting" || isSubmitting;
   const locked = status.kind === "success";
@@ -216,10 +216,10 @@ export default function GiftPage() {
       <div className="max-w-3xl mx-auto bg-white-pure rounded-3xl shadow-luxe-lg overflow-hidden border border-gold-royal/30">
         <div className="bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_55%,var(--color-gold-soft)_100%)] text-charcoal p-8 md:p-12 text-center relative border-b border-gold-royal/30">
           <h1 className="text-3xl md:text-4xl font-bold mb-3 font-hind-siliguri relative z-10 leading-snug">
-            প্রিয়জনকে উপহার দিন 🎁
+            প্রিয়জনকে উপহার দিন 🎁
           </h1>
           <p className="text-base md:text-lg text-charcoal/90 font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
-            আপনার এই উপহার হতে পারে সদকায়ে জারিয়া — ৩টি অ্যাপ, ১৩টি অধ্যায়ের ৪১ দিনের বই, ৩২টি অডিও ও PDF সহ{" "}
+            আপনার এই উপহার হতে পারে সদকায়ে জারিয়া — ৩টি অ্যাপ, ১৩টি অধ্যায়ের ৪১ দিনের বই, ৩২টি অডিও ও PDF সহ{" "}
             <span className="line-through opacity-75">৳{toBnNumberString(ORIGINAL_PRICE, false)}</span>{" "}
             <strong>৳{toBnNumberString(BUNDLE_PRICE, false)}</strong> (প্রথম {toBnNumberString(CUSTOMER_LIMIT)} জনের জন্য)।
           </p>
@@ -227,7 +227,7 @@ export default function GiftPage() {
 
         <div className="p-6 sm:p-8 md:p-12">
           <p className="mb-8 rounded-xl border border-gold-royal/30 bg-gold-royal/10 px-4 py-3 text-center text-sm sm:text-base font-noto-bengali text-charcoal/90 leading-relaxed">
-            ডাউনলোড লিংক <strong>WhatsApp-এ আপনার কাছে</strong> আসবে — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন; প্রাপকের ইমেইল দিলে <strong>তাঁর ইমেইলেও সরাসরি</strong> যাবে।
+            ডাউনলোড লিংক <strong>WhatsApp-এ আপনার কাছে</strong> আসবে — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন; প্রাপকের ইমেইল দিলে <strong>তাঁর ইমেইলেও সরাসরি</strong> যাবে।
           </p>
 
           {/* Status banners */}
@@ -304,7 +304,7 @@ export default function GiftPage() {
               className="mb-8 rounded-2xl border-2 border-gold-royal bg-gold-royal/10 p-6 text-center"
             >
               <h2 className="mb-2 text-2xl font-bold text-charcoal font-hind-siliguri">
-                উপহারের অর্ডারটি এখনো পৌঁছায়নি
+                উপহারের অর্ডারটি এখনো পৌঁছায়নি
               </h2>
               <p className="mb-4 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
                 {status.message}
@@ -330,7 +330,7 @@ export default function GiftPage() {
                 )}
               </div>
               <p className="mt-4 text-sm text-ink-muted font-noto-bengali leading-relaxed">
-                অথবা নিচের ফর্ম থেকেই আবার “উপহার পাঠান” চাপ দিয়ে চেষ্টা করুন — আপনার লেখা তথ্য রয়ে গেছে।
+                অথবা নিচের ফর্ম থেকেই আবার “উপহার পাঠান” চাপ দিয়ে চেষ্টা করুন — আপনার লেখা তথ্য রয়ে গেছে।
               </p>
             </div>
           )}
@@ -428,7 +428,7 @@ export default function GiftPage() {
                   ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে
                 </p>
                 <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
-                  বেছে নিতে হবে না — অর্ডার এই পেজ থেকেই জমা হবে, লিংক আপনার WhatsApp-এ আসবেই (সেখান থেকে প্রিয়জনকে পাঠাবেন); আপনার বা প্রাপকের ইমেইল দিলে সেখানেও যাবে। ইমেইল না দিলেও অর্ডার আটকাবে না।
+                  বেছে নিতে হবে না — অর্ডার এই পেজ থেকেই জমা হবে, লিংক আপনার WhatsApp-এ আসবেই (সেখান থেকে প্রিয়জনকে পাঠাবেন); আপনার বা প্রাপকের ইমেইল দিলে সেখানেও যাবে। ইমেইল না দিলেও অর্ডার আটকাবে না।
                 </p>
               </div>
             </div>
@@ -502,7 +502,7 @@ export default function GiftPage() {
                         ? "border-red-alert bg-red-alert/5"
                         : "border-emerald-deep/20 bg-cream-parchment/45 focus:bg-white-pure"
                     } placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-emerald-deep transition-all min-h-[110px] disabled:cursor-not-allowed`}
-                    placeholder="প্রিয়জনকে উৎসাহ দিতে কিছু লিখুন..."
+                    placeholder="প্রিয়জনকে উৎসাহ দিতে কিছু লিখুন..."
                   />
                   {errors.message && (
                     <p id="message-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.message.message}</p>
@@ -517,7 +517,7 @@ export default function GiftPage() {
                 উপহার বার্তার প্রিভিউ
               </h3>
               <div className="bg-white-pure p-6 rounded-xl border border-emerald-deep/12 shadow-luxe-sm">
-                <p className="text-lg font-bold text-charcoal mb-4 font-hind-siliguri">প্রিয় {recipientName},</p>
+                <p className="text-lg font-bold text-charcoal mb-4 font-hind-siliguri">প্রিয় {recipientName},</p>
                 <p className="text-base text-charcoal/90 mb-4 italic border-l-4 border-gold-royal pl-4 font-noto-bengali leading-relaxed">
                   {customMessage}
                 </p>
@@ -529,7 +529,7 @@ export default function GiftPage() {
 
             {/* পেমেন্টের আগে আস্থার বাক্স — রিফান্ড, প্রাপ্তির খবর, ডেলিভারি */}
             <div className="rounded-2xl border border-emerald-deep/20 bg-emerald-deep/5 px-5 py-4 text-base text-charcoal/90 font-noto-bengali leading-[1.75]">
-              নিশ্চিন্তে পেমেন্ট করুন: অর্ডার পৌঁছালে <strong>সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর দেবেন</strong>; যাচাইয়ের পর <strong>সাধারণত ৬ ঘণ্টায় লিংক আপনার WhatsApp-এ যাবে</strong> (ইমেইল দিলে সেখানেও); আর <strong>৪১ দিন মেনে চলেও কাজ না হলে ৩টি কারণ লিখলেই টাকা ফেরত</strong>।
+              নিশ্চিন্তে পেমেন্ট করুন: অর্ডার পৌঁছালে <strong>সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর দেবেন</strong>; যাচাইয়ের পর <strong>সাধারণত ৬ ঘণ্টায় লিংক আপনার WhatsApp-এ যাবে</strong> (ইমেইল দিলে সেখানেও); আর <strong>৪১ দিন মেনে চলেও কাজ না হলে ৩টি কারণ লিখলেই টাকা ফেরত</strong>।
             </div>
 
             {/* 3. Payment */}
@@ -610,7 +610,7 @@ export default function GiftPage() {
                       </div>
 
                       <p className="text-base font-noto-bengali text-charcoal/90">
-                        অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong> — পাঠানোর আগে অ্যাপে এই নামটি মিলিয়ে নিন।
+                        অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong> — পাঠানোর আগে অ্যাপে এই নামটি মিলিয়ে নিন।
                       </p>
                       <span>
                         এই <strong>পার্সোনাল</strong> নম্বরে <strong>সেন্ড মানি (Send Money)</strong> করুন (ক্যাশ আউট নয়)।
@@ -619,7 +619,7 @@ export default function GiftPage() {
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-gold-bronze shrink-0">৩.</span>
-                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳{toBnNumberString(BUNDLE_PRICE, false)}</strong> — সেন্ড মানিতে অপারেটর অনুযায়ী আলাদা চার্জ কাটতে পারে, অ্যাপে মোট কত কাটবে দেখে নিন।</span>
+                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳{toBnNumberString(BUNDLE_PRICE, false)}</strong> — সেন্ড মানিতে অপারেটর অনুযায়ী আলাদা চার্জ কাটতে পারে, অ্যাপে মোট কত কাটবে দেখে নিন।</span>
                   </li>
                 </ol>
               </div>
@@ -655,7 +655,7 @@ export default function GiftPage() {
                   >
                     WhatsApp-এ জানালেই
                   </a>{" "}
-                  ঠিক করে নেওয়া যাবে।
+                  ঠিক করে নেওয়া যাবে।
                 </p>
                 {errors.trxId && (
                   <p id="trxId-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.trxId.message}</p>
@@ -666,7 +666,7 @@ export default function GiftPage() {
             {/* 4. Submit */}
             <div className="pt-8 border-t border-emerald-deep/12 text-center space-y-4">
               <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
-                অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক আপনার WhatsApp-এ পাবেন — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন; প্রাপকের ইমেইল দিলে তাঁর কাছেও সরাসরি যাবে।
+                অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক আপনার WhatsApp-এ পাবেন — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন; প্রাপকের ইমেইল দিলে তাঁর কাছেও সরাসরি যাবে।
               </p>
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">
                 অর্ডার করার আগে{" "}

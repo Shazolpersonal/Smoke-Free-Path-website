@@ -2,8 +2,8 @@
 
 /**
  * SOS ৪-৪-৫ শ্বাসের ছোট অভিজ্ঞতা — হোমপেজে, নিজে চাপ দিলে শুরু।
- * অটো-শুরু নয়, অডিও নেই। পূর্ণ SOS গাইড পদক্ষেপ ধোঁয়া-মুক্ত পথ
- * অ্যাপে ও বইয়ের ফ্রি প্রিভিউতে। এটি চিকিৎসা নয়, শান্ত হওয়ার
+ * অটো-শুরু নয়, অডিও নেই। পূর্ণ SOS গাইড পদক্ষেপ ধোঁয়া-মুক্ত পথ
+ * অ্যাপে ও বইয়ের ফ্রি প্রিভিউতে। এটি চিকিৎসা নয়, শান্ত হওয়ার
  * একটি সাধারণ শ্বাসের অনুশীলন।
  */
 
@@ -60,7 +60,7 @@ export function SosBreath() {
         </h2>
         <p className="text-base sm:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.65]">
           ৪ সেকেন্ড শ্বাস নিন, ৪ সেকেন্ড ধরে রাখুন, ৫ সেকেন্ডে ছাড়ুন।
-          বৃত্তের সঙ্গে তাল মিলিয়ে কয়েকবার করুন — এটাই বইয়ের SOS শ্বাস (৪-৪-৫)।
+          বৃত্তের সঙ্গে তাল মিলিয়ে কয়েকবার করুন — এটাই বইয়ের SOS শ্বাস (৪-৪-৫)।
         </p>
 
         <div className="flex items-center justify-center py-4" aria-hidden="true">
@@ -116,8 +116,8 @@ export function SosBreath() {
         </div>
 
         <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-relaxed">
-          এটি চিকিৎসা নয় — টানের মুহূর্তে শান্ত হওয়ার অনুশীলন। পূর্ণ SOS
-          ব্যবস্থা পদক্ষেপ ধোঁয়া-মুক্ত পথ অ্যাপে আছে।
+          এটি চিকিৎসা নয় — টানের মুহূর্তে শান্ত হওয়ার অনুশীলন। পূর্ণ SOS
+          ব্যবস্থা পদক্ষেপ ধোঁয়া-মুক্ত পথ অ্যাপে আছে।
         </p>
 
         <p>
@@ -125,7 +125,7 @@ export function SosBreath() {
             href="/checkout/"
             className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-ink-on-dark-muted hover:text-gold-glow underline underline-offset-4 decoration-ink-on-dark-muted/40 transition-colors font-hind-siliguri"
           >
-            পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →
+            পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →
           </Link>
         </p>
       </div>

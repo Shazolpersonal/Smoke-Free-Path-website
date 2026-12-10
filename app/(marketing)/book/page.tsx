@@ -12,17 +12,17 @@ function formatBnNumber(value: number): string {
 }
 
 export const metadata: Metadata = {
-  title: "বই ও অডিওবুক (ফ্রি প্রিভিউ) | ধোঁয়া-মুক্ত পথ",
+  title: "বই ও অডিওবুক (ফ্রি প্রিভিউ) | ধোঁয়া-মুক্ত পথ",
   description:
-    "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক — বই পরিচিতি, অধ্যায় ১–৩ এবং SOS ৩ মিনিট গাইড এখনই ফ্রি পড়ুন ও শুনুন।",
+    "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক — বই পরিচিতি, অধ্যায় ১–৩ এবং SOS ৩ মিনিট গাইড এখনই ফ্রি পড়ুন ও শুনুন।",
   alternates: { canonical: "/book/" },
   openGraph: {
-    title: "বই ও অডিওবুক (ফ্রি প্রিভিউ) | ধোঁয়া-মুক্ত পথ",
-    description: "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের বই — পরিচিতি, অধ্যায় ১–৩ ও SOS গাইড ফ্রি পড়ুন ও শুনুন।",
+    title: "বই ও অডিওবুক (ফ্রি প্রিভিউ) | ধোঁয়া-মুক্ত পথ",
+    description: "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের বই — পরিচিতি, অধ্যায় ১–৩ ও SOS গাইড ফ্রি পড়ুন ও শুনুন।",
     url: "/book/",
     type: "website",
     locale: "bn_BD",
-    siteName: "ধোঁয়া-মুক্ত পথ",
+    siteName: "ধোঁয়া-মুক্ত পথ",
     images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
   },
 };
@@ -90,7 +90,7 @@ export default function BookPage() {
                   href="/gift"
                   className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl border border-gold-royal/55 text-gold-glow font-bold text-center text-sm sm:text-base font-noto-bengali hover:bg-white-pure/10 transition-colors"
                 >
-                  প্রিয়জনকে উপহার দিন
+                  প্রিয়জনকে উপহার দিন
                 </Link>
               </div>
             </div>

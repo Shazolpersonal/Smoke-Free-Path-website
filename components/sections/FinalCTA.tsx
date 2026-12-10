@@ -6,7 +6,7 @@ import { SectionWrapper, CTAButton, LuxeBackground } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
 
-// fallback ছন্দময় লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে
+// fallback ছন্দময় লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে
 const RHYTHM_LINE = "আজ একটা সিদ্ধান্ত। কাল থেকে নতুন সকাল।";
 
 export function FinalCTA() {
@@ -44,7 +44,7 @@ export function FinalCTA() {
             href={finalCta.primaryCta.href}
             size="lg"
             noShimmer
-            ariaLabel="৳৩৬৯ দিয়ে সম্পূর্ণ সিস্টেম কিনুন"
+            ariaLabel="৳৩৬৯ দিয়ে সম্পূর্ণ সিস্টেম কিনুন"
           >
             <span>{finalCta.primaryCta.label}</span>
           </CTAButton>

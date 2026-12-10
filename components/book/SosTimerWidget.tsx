@@ -495,7 +495,7 @@ export function SosTimerWidget({ theme = "light" }: SosTimerWidgetProps) {
         </ul>
         <p className="text-sm sm:text-base font-noto-bengali leading-[1.75] border-t border-current/15 pt-3.5">
           জরুরি শারীরিক বা মানসিক বিপদে (বুক ব্যথা, খিঁচুনি, অকারণ আতঙ্ক বা নিজের ক্ষতির চিন্তা):
-          জাতীয় জরুরি সেবা <strong>৯৯৯</strong> বা হেল্পলাইন{" "}
+          জাতীয় জরুরি সেবা <strong>৯৯৯</strong> বা হেল্পলাইন{" "}
           <strong>০৯৬১২-১১৯৯১১</strong> (প্রতিদিন বিকেল ৩টা–রাত ৩টা)-এ যোগাযোগ করুন এবং ডাক্তারের পরামর্শ নিন।
         </p>
       </div>

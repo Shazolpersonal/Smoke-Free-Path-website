@@ -288,7 +288,7 @@
 
 /* Periodic gentle light sweep for primary CTA buttons */
 .luxe-cta-auto-shimmer::before {
-  /* একবারই ঝিলিক — অসীম পুনরাবৃত্তি নয় */
+  /* একবারই ঝিলিক — অসীম পুনরাবৃত্তি নয় */
   animation: luxeAutoShimmer 5.5s ease-in-out 1;
 }
 @keyframes luxeAutoShimmer {
@@ -312,7 +312,7 @@
   content: "";
   position: absolute;
   inset: -100%;
-  /* একবার ঘুরেই থামে — অসীম নয় */
+  /* একবার ঘুরেই থামে — অসীম নয় */
   animation: borderBeamSpin 6.5s linear 1;
 }
 .border-beam-gold::before {
@@ -377,7 +377,7 @@
   border-radius: inherit;
   box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.55);
   pointer-events: none;
-  /* একবারের pulse — অসীম নয় */
+  /* একবারের pulse — অসীম নয় */
   animation: luxePulseRing 2600ms ease-out 1;
 }
 @keyframes luxePulseRing {
@@ -558,7 +558,7 @@
  * second line of defence for CSS-driven motion.
  * ===================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  /* সাধারণ নিয়ম: সব transition প্রায় বন্ধ */
+  /* সাধারণ নিয়ম: সব transition প্রায় বন্ধ */
   *,
   *::before,
   *::after {
@@ -634,7 +634,7 @@
   display: none;
 }
 
-/* হালকা সৌন্দর্য — শুধু CSS, কোনো বাড়তি ফাইল বা ওজন নয় */
+/* হালকা সৌন্দর্য — শুধু CSS, কোনো বাড়তি ফাইল বা ওজন নয় */
 ::selection {
   background: rgba(212, 160, 23, 0.35);
   color: inherit;

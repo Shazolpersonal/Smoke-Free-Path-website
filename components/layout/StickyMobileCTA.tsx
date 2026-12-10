@@ -11,13 +11,13 @@ import { EASE_LUXE } from "@/lib/motion";
  * StickyMobileCTA — মোবাইলে নিচে আটকে থাকা শান্ত অর্ডার বার।
  *
  * - শুধু মোবাইলে (lg-এর নিচে); ডেস্কটপে সম্পূর্ণ লুকানো।
- * - হিরো পার হওয়ার পরেই দেখা যায়; দাম/শেষ CTA অংশ পর্দায় এলে লুকিয়ে যায়।
+ * - হিরো পার হওয়ার পরেই দেখা যায়; দাম/শেষ CTA অংশ পর্দায় এলে লুকিয়ে যায়।
  * - countdown বা চাপের ভাষা নেই — শুধু দাম আর অর্ডার বাটন।
- * - /checkout/ ও /gift/ পেজে নিজে থেকেই লুকিয়ে যায়।
+ * - /checkout/ ও /gift/ পেজে নিজে থেকেই লুকিয়ে যায়।
  * - safe-area padding আছে, reduced-motion সম্মান করে।
  * - z-30: অডিও MiniPlayer (z-40) চালু থাকলে সেটাই উপরে থাকবে।
  *
- * সমন্বয়কের জন্য: app/layout.tsx-এ Footer-এর পরে বসালে নিচের
+ * সমন্বয়কের জন্য: app/layout.tsx-এ Footer-এর পরে বসালে নিচের
  * spacer-টা ফুটারের শেষ অংশ ঢাকা পড়া থেকে বাঁচাবে।
  */
 
@@ -31,7 +31,7 @@ function toBn(value: number, withComma = false): string {
 export function StickyMobileCTA() {
   const pathname = usePathname() ?? "";
   const shouldReduceMotion = useReducedMotion();
-  // হিরো আছে এমন পেজে (হোম) শুরুতে লুকানো; হিরো ছাড়া পেজে সরাসরি দেখা যায়।
+  // হিরো আছে এমন পেজে (হোম) শুরুতে লুকানো; হিরো ছাড়া পেজে সরাসরি দেখা যায়।
   // pathname-সহ রাখা, যাতে পেজ বদলালে আগের পেজের অবস্থা না টেকে।
   const [barState, setBarState] = useState<{
     path: string;
@@ -108,7 +108,7 @@ export function StickyMobileCTA() {
 
   return (
     <>
-      {/* পেজের শেষে জায়গা রাখা, যাতে বার ফুটারের লেখা ঢেকে না ফেলে */}
+      {/* পেজের শেষে জায়গা রাখা, যাতে বার ফুটারের লেখা ঢেকে না ফেলে */}
       <div aria-hidden="true" className="h-[92px] lg:hidden" />
 
       <AnimatePresence>
@@ -140,7 +140,7 @@ export function StickyMobileCTA() {
 
           <Link
             href="/checkout/"
-            aria-label={`${priceText} দিয়ে অর্ডার করুন`}
+            aria-label={`${priceText} দিয়ে অর্ডার করুন`}
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-gold-royal/60 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_55%,var(--color-gold-soft)_100%)] px-6 py-3 font-hind-siliguri text-base font-bold text-charcoal shadow-gold-glow-soft transition-transform duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
           >
             অর্ডার করুন

@@ -10,7 +10,7 @@ import { EASE_LUXE } from "@/lib/motion";
 
 /**
  * হিরো — এক পর্দা, এক বার্তা।
- * দাম মোবাইলের প্রথম পর্দায় একবারই: প্রধান বাটনের লেবেলে
+ * দাম মোবাইলের প্রথম পর্দায় একবারই: প্রধান বাটনের লেবেলে
  * (content থেকে আসে)। আলাদা দামের ব্যাজ আর নেই।
  * মূল প্রোমো ভিডিও ডান কলামে বসানো (পোস্টার আগে, ক্লিকে চলা)।
  */
@@ -23,7 +23,7 @@ const WHATSAPP_LINK_LABEL = "কেনার আগে WhatsApp-এ কথা �
 export function Hero() {
   const { hero } = HOME_SECTIONS;
   const whatsappHref = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
-    "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।",
+    "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।",
   )}`;
 
   return (
@@ -75,7 +75,7 @@ export function Hero() {
               {TRUST_LINE}
             </p>
 
-            {/* শান্ত পাশের পথ — ফ্রি প্রিভিউ ও WhatsApp, বাটন নয় */}
+            {/* শান্ত পাশের পথ — ফ্রি প্রিভিউ ও WhatsApp, বাটন নয় */}
             <div className="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1">
               <Link
                 href={hero.secondaryCta.href}
@@ -104,7 +104,7 @@ export function Hero() {
             <PromoVideo
               src="/videos/homepage.mp4"
               poster="/videos/homepage-poster.jpg"
-              label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
+              label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
               badge="▶ ২ মিনিটে পুরো পথটা দেখুন"
               wrapperClassName="relative block mx-auto overflow-hidden aspect-video rounded-2xl sm:rounded-3xl border border-white-pure/10 bg-emerald-abyss shadow-[0_24px_48px_rgba(6,24,18,0.45)]"
               videoClassName="w-full h-full object-cover"

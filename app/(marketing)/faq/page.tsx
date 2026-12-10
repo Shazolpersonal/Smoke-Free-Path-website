@@ -5,16 +5,16 @@ import { faqItems } from "@/content";
 import { WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "সাধারণ জিজ্ঞাসা (FAQ) | ধোঁয়া-মুক্ত পথ",
+  title: "সাধারণ জিজ্ঞাসা (FAQ) | ধোঁয়া-মুক্ত পথ",
   description:
-    "অ্যাপ ইনস্টল, পেমেন্ট, প্রাইভেসি, ৪১-দিন প্রতিশ্রুতি, iPhone সাপোর্ট — সবচেয়ে গুরুত্বপূর্ণ প্রশ্নগুলোর উত্তর এক জায়গায়।",
+    "অ্যাপ ইনস্টল, পেমেন্ট, প্রাইভেসি, ৪১-দিন প্রতিশ্রুতি, iPhone সাপোর্ট — সবচেয়ে গুরুত্বপূর্ণ প্রশ্নগুলোর উত্তর এক জায়গায়।",
   alternates: { canonical: "/faq/" },
   openGraph: {
-    title: "সাধারণ জিজ্ঞাসা | ধোঁয়া-মুক্ত পথ",
+    title: "সাধারণ জিজ্ঞাসা | ধোঁয়া-মুক্ত পথ",
     description:
       "অ্যাপ, পেমেন্ট, ৪১-দিন প্রতিশ্রুতি — সব প্রশ্নের উত্তর।",
     url: "/faq/",
-    siteName: "ধোঁয়া-মুক্ত পথ",
+    siteName: "ধোঁয়া-মুক্ত পথ",
     images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
     type: "website",
     locale: "bn_BD",
@@ -39,11 +39,11 @@ const CATEGORY_META: Record<
 > = {
   pricing: { label: "মূল্য ও পেমেন্ট", emoji: "💰" },
   delivery: { label: "ডেলিভারি", emoji: "📦" },
-  technical: { label: "টেকনিক্যাল সহায়তা", emoji: "📱" },
-  privacy: { label: "গোপনীয়তা", emoji: "🔒" },
+  technical: { label: "টেকনিক্যাল সহায়তা", emoji: "📱" },
+  privacy: { label: "গোপনীয়তা", emoji: "🔒" },
   refund: { label: "৪১-দিন প্রতিশ্রুতি", emoji: "⚖️" },
   gift: { label: "উপহার", emoji: "🎁" },
-  trust: { label: "বিশ্বাস ও পরিচয়", emoji: "🤝" },
+  trust: { label: "বিশ্বাস ও পরিচয়", emoji: "🤝" },
   general: { label: "সাধারণ", emoji: "💬" },
 };
 
@@ -89,7 +89,7 @@ export default function FAQPage() {
             সাধারণ জিজ্ঞাসা
           </h1>
           <p className="text-lg md:text-xl text-ink-muted font-noto-bengali leading-[1.75] max-w-2xl mx-auto">
-            অ্যাপ, পেমেন্ট ও প্রাইভেসি নিয়ে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর স্পষ্ট, সরল উত্তর।
+            অ্যাপ, পেমেন্ট ও প্রাইভেসি নিয়ে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর স্পষ্ট, সরল উত্তর।
             আপনার প্রশ্ন এখানে না পেলে নিশ্চিন্তে আমার সাথে যোগাযোগ করুন।
           </p>
         </div>

@@ -110,12 +110,12 @@ export function Header() {
           <Link
             href="/"
             className="group flex items-center gap-2 md:gap-3 min-h-[44px] transition-opacity hover:opacity-95 font-hind-siliguri focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-4 rounded-lg"
-            aria-label="ধোঁয়া-মুক্ত পথ হোম"
+            aria-label="ধোঁয়া-মুক্ত পথ হোম"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/header-lockup.svg"
-              alt="ধোঁয়া-মুক্ত পথ"
+              alt="ধোঁয়া-মুক্ত পথ"
               width={955}
               height={260}
               className="h-10 md:h-12 w-auto transition-transform duration-500 group-hover:scale-[1.02]"

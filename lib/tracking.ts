@@ -94,7 +94,7 @@ export async function reportTrackedOrder(data: {
     await fetch(`${TRACKING_WORKER_URL}/order`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      // শুধু দরকারি তিনটি তথ্য — নাম/ইমেইল পাঠানো হয় না।
+      // শুধু দরকারি তিনটি তথ্য — নাম/ইমেইল পাঠানো হয় না।
       body: JSON.stringify({
         code,
         phone: data.phone,

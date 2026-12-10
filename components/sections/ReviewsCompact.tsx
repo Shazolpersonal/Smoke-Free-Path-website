@@ -81,7 +81,7 @@ export function ReviewsCompact() {
             href="/checkout/"
             className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-emerald-deep/80 hover:text-gold-bronze underline underline-offset-4 decoration-emerald-deep/30 transition-colors font-hind-siliguri"
           >
-            পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →
+            পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →
           </Link>
         </p>
       </motion.div>

@@ -3,9 +3,9 @@
 /**
  * PromoVideo — পোস্টার আগে, ক্লিকে চলা (preload="none")।
  *
- * - চলা শুরু হলে "ভিডিও দেখুন" ব্যাজ লুকিয়ে যায়।
- * - একটি ভিডিও চালু হলে পেজের বাকি সব video pause হয়ে যায়।
- * - পর্দার বাইরে গেলে (IntersectionObserver) নিজে pause হয়।
+ * - চলা শুরু হলে "ভিডিও দেখুন" ব্যাজ লুকিয়ে যায়।
+ * - একটি ভিডিও চালু হলে পেজের বাকি সব video pause হয়ে যায়।
+ * - পর্দার বাইরে গেলে (IntersectionObserver) নিজে pause হয়।
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -15,7 +15,7 @@ interface PromoVideoProps {
   poster: string;
   /** স্ক্রিন রিডারের জন্য ভিডিওর পরিচিতি। */
   label: string;
-  /** পোস্টারের ওপরের ছোট ব্যাজ; চলা শুরু হলে লুকিয়ে যায়। */
+  /** পোস্টারের ওপরের ছোট ব্যাজ; চলা শুরু হলে লুকিয়ে যায়। */
   badge?: string;
   /** বাইরের মোড়কের ক্লাস (আকার/বর্ডার ইত্যাদি)। */
   wrapperClassName?: string;
@@ -34,7 +34,7 @@ export function PromoVideo({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
-  // পর্দার বাইরে গেলে pause — শব্দ যেন অদৃশ্য জায়গা থেকে না আসে।
+  // পর্দার বাইরে গেলে pause — শব্দ যেন অদৃশ্য জায়গা থেকে না আসে।
   useEffect(() => {
     const video = videoRef.current;
     if (!video || typeof IntersectionObserver === "undefined") return;
@@ -54,7 +54,7 @@ export function PromoVideo({
 
   const handlePlay = () => {
     setStarted(true);
-    // একসঙ্গে দুটি ভিডিওর শব্দ নয় — বাকি সব pause।
+    // একসঙ্গে দুটি ভিডিওর শব্দ নয় — বাকি সব pause।
     document.querySelectorAll("video").forEach((other) => {
       if (other !== videoRef.current && !other.paused) {
         other.pause();

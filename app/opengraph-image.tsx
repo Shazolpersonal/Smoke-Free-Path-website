@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export const contentType = "image/png";
 export const size = { width: 1200, height: 630 };
 export const alt =
-  "ধোঁয়া-মুক্ত পথ - ৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।";
+  "ধোঁয়া-মুক্ত পথ - ৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।";
 
 async function loadGoogleFont(url: string): Promise<ArrayBuffer | null> {
   try {
@@ -156,7 +156,7 @@ export default async function Image() {
                 letterSpacing: "0.02em",
               }}
             >
-              ধোঁয়া-মুক্ত পথ
+              ধোঁয়া-মুক্ত পথ
             </span>
             <span
               style={{

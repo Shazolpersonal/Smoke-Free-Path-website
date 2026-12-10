@@ -15,13 +15,13 @@ const fadeUpSmall = {
 
 // fallback লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে
 const AUTHOR_BRIDGE_LINE =
-  "আমি সজল ইসলাম। বাবাকে বাঁচাতে পারিনি — তাই এই পথটা বানিয়েছি।";
+  "আমি সজল ইসলাম। বাবাকে বাঁচাতে পারিনি — তাই এই পথটা বানিয়েছি।";
 const WHATSAPP_LINK_LABEL = "কেনার আগে WhatsApp-এ কথা বলুন";
 
 export function YouAreNotAlone() {
   const { youAreNotAlone } = HOME_SECTIONS;
   const whatsappHref = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
-    "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।",
+    "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।",
   )}`;
 
   return (

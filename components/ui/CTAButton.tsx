@@ -112,7 +112,7 @@ export function CTAButton({
   const baseClasses = cn(
     "inline-flex items-center justify-center gap-2",
     "rounded-xl font-semibold font-hind-siliguri",
-    // transform framer-motion সামলায় — CSS transition-এ রাখলে দ্বৈত হয়
+    // transform framer-motion সামলায় — CSS transition-এ রাখলে দ্বৈত হয়
     "transition-[box-shadow,background-color,border-color,color] duration-300 ease-out",
     (variant === "primary" || variant === "luxe") && "active:scale-[0.98]",
     "focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-2",

@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
+  title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
   description:
-    "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে), সাধারণত ৬ ঘণ্টার মধ্যে।",
+    "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে), সাধারণত ৬ ঘণ্টার মধ্যে।",
   alternates: { canonical: "/download/inbox/" },
   openGraph: {
-    title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
+    title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
     description:
-      "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।",
+      "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।",
     url: "/download/inbox/",
     type: "website",
     locale: "bn_BD",
-    siteName: "ধোঁয়া-মুক্ত পথ",
+    siteName: "ধোঁয়া-মুক্ত পথ",
     images: [{ url: "/og/og-1200x630.jpg", width: 1200, height: 630 }],
   },
   robots: {
@@ -60,7 +60,7 @@ export default function DownloadPage() {
             অর্ডার পৌঁছেছে, আলহামদুলিল্লাহ
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed">
-            প্রাপ্তির খবর আমি নিজে আপনার WhatsApp-এ জানিয়ে দেব। ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।
+            প্রাপ্তির খবর আমি নিজে আপনার WhatsApp-এ জানিয়ে দেব। ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export default function DownloadPage() {
                   ১
                 </span>
                 <span>
-                  অর্ডার পৌঁছালে <strong>আমি নিজে আপনার WhatsApp-এ</strong> প্রাপ্তির খবর জানিয়ে দেব।
+                  অর্ডার পৌঁছালে <strong>আমি নিজে আপনার WhatsApp-এ</strong> প্রাপ্তির খবর জানিয়ে দেব।
                 </span>
               </li>
               <li className="flex gap-4">
@@ -116,11 +116,11 @@ export default function DownloadPage() {
 
           <div className="rounded-2xl bg-cream-parchment border border-gold-royal/30 p-6">
             <h3 className="font-bold text-lg text-charcoal mb-3 font-hind-siliguri">
-              ⏰ ৬ ঘণ্টা পেরিয়ে গেছে? লিংক পাননি?
+              ⏰ ৬ ঘণ্টা পেরিয়ে গেছে? লিংক পাননি?
             </h3>
             <ul className="text-base text-charcoal/90 space-y-2 font-noto-bengali leading-relaxed">
               <li>
-                ১. ইমেইল দিয়ে থাকলে <strong>স্প্যাম বা প্রমোশনস ফোল্ডার</strong> দেখে নিন
+                ১. ইমেইল দিয়ে থাকলে <strong>স্প্যাম বা প্রমোশনস ফোল্ডার</strong> দেখে নিন
               </li>
               <li>
                 ২. অর্ডারের সময় সঠিক WhatsApp নম্বর দিয়েছেন কিনা যাচাই করে নিন

@@ -20,7 +20,7 @@ import {
 } from "@/lib/config";
 
 const whatsappHelpUrl = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
-  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ অর্ডার নিয়ে একটু সাহায্য দরকার।"
+  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ অর্ডার নিয়ে একটু সাহায্য দরকার।"
 )}`;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -28,7 +28,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const checkoutSchema = z
   .object({
     name: z.string().trim().min(2, "নাম অন্তত ২ অক্ষরের হতে হবে"),
-    // ডেলিভারি WhatsApp ও ইমেইল দুটোতেই — ইমেইল ঐচ্ছিক, দিলে ফরম্যাট যাচাই হয়।
+    // ডেলিভারি WhatsApp ও ইমেইল দুটোতেই — ইমেইল ঐচ্ছিক, দিলে ফরম্যাট যাচাই হয়।
     email: z.string().trim(),
     phone: z
       .string()
@@ -77,7 +77,7 @@ export default function CheckoutPage() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const statusRef = useRef<HTMLDivElement>(null);
 
-  // ফলাফলের বার্তা এলে সেখানে স্ক্রল করে নিয়ে যাওয়া।
+  // ফলাফলের বার্তা এলে সেখানে স্ক্রল করে নিয়ে যাওয়া।
   useEffect(() => {
     if (status.kind !== "idle" && status.kind !== "submitting") {
       statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -126,7 +126,7 @@ export default function CheckoutPage() {
     try {
       const res = await submitOrder({
         ...data,
-        // ডেলিভারি দুটো মাধ্যমেই; পুরোনো খসড়ায় "email" থাকলেও
+        // ডেলিভারি দুটো মাধ্যমেই; পুরোনো খসড়ায় "email" থাকলেও
         // WhatsApp-ই প্রধান মাধ্যম, ইমেইল থাকলে সেখানেও যাবে।
         deliveryMethod: "whatsapp",
         email: data.email || undefined,
@@ -138,8 +138,8 @@ export default function CheckoutPage() {
         reset();
         clearFormDraft("sfp_checkout_draft");
       } else {
-        // সার্ভারে পৌঁছায়নি: ফর্ম ও খসড়া অক্ষত, WhatsApp/মেইলে
-        // বিবরণ পাঠানোর বিকল্প দেখানো হয় যাতে অর্ডার হারিয়ে না যায়।
+        // সার্ভারে পৌঁছায়নি: ফর্ম ও খসড়া অক্ষত, WhatsApp/মেইলে
+        // বিবরণ পাঠানোর বিকল্প দেখানো হয় যাতে অর্ডার হারিয়ে না যায়।
         setStatus({
           kind: "fallback",
           message: res.message,
@@ -152,7 +152,7 @@ export default function CheckoutPage() {
       setStatus({
         kind: "error",
         message:
-          "নেটওয়ার্ক সমস্যা হয়েছে। আপনার ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।",
+          "নেটওয়ার্ক সমস্যা হয়েছে। আপনার ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।",
       });
     }
   };
@@ -171,7 +171,7 @@ export default function CheckoutPage() {
             নিরাপদ চেকআউট
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
-            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF — একত্রে মাত্র ৳৩৬৯ (নিয়মিত দাম ৳৯৬৩, প্রথম ১,৮০০ জনের জন্য)।
+            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF — একত্রে মাত্র ৳৩৬৯ (নিয়মিত দাম ৳৯৬৩, প্রথম ১,৮০০ জনের জন্য)।
           </p>
         </div>
 
@@ -267,7 +267,7 @@ export default function CheckoutPage() {
               className="mb-8 rounded-2xl border-2 border-gold-royal bg-gold-royal/10 p-6 text-center"
             >
               <h2 className="mb-2 text-2xl font-bold text-charcoal font-hind-siliguri">
-                অর্ডারটি এখনো পৌঁছায়নি
+                অর্ডারটি এখনো পৌঁছায়নি
               </h2>
               <p className="mb-4 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
                 {status.message}
@@ -293,7 +293,7 @@ export default function CheckoutPage() {
                 )}
               </div>
               <p className="mt-4 text-sm text-ink-muted font-noto-bengali leading-relaxed">
-                অথবা নিচের ফর্ম থেকেই আবার “অর্ডার নিশ্চিত করুন” চাপ দিয়ে চেষ্টা করুন — আপনার লেখা তথ্য রয়ে গেছে।
+                অথবা নিচের ফর্ম থেকেই আবার “অর্ডার নিশ্চিত করুন” চাপ দিয়ে চেষ্টা করুন — আপনার লেখা তথ্য রয়ে গেছে।
               </p>
             </div>
           )}
@@ -447,7 +447,7 @@ export default function CheckoutPage() {
 
             {/* পেমেন্টের আগে আস্থার বাক্স — রিফান্ড, প্রাপ্তির খবর, ডেলিভারি একসাথে */}
             <div className="rounded-2xl border border-emerald-deep/20 bg-emerald-deep/5 px-5 py-4 text-base text-charcoal/90 font-noto-bengali leading-[1.75]">
-              নিশ্চিন্তে পেমেন্ট করুন: অর্ডার পৌঁছালে <strong>সজল নিজে WhatsApp-এ প্রাপ্তির খবর দেবেন</strong>; পেমেন্ট যাচাইয়ের পর <strong>সাধারণত ৬ ঘণ্টায় ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে</strong> (ইমেইল দিলে); আর <strong>৪১ দিন মেনে চলেও কাজ না হলে ৩টি কারণ লিখলেই টাকা ফেরত</strong>।
+              নিশ্চিন্তে পেমেন্ট করুন: অর্ডার পৌঁছালে <strong>সজল নিজে WhatsApp-এ প্রাপ্তির খবর দেবেন</strong>; পেমেন্ট যাচাইয়ের পর <strong>সাধারণত ৬ ঘণ্টায় ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে</strong> (ইমেইল দিলে); আর <strong>৪১ দিন মেনে চলেও কাজ না হলে ৩টি কারণ লিখলেই টাকা ফেরত</strong>।
             </div>
 
             {/* 2. Payment — উপহার বাছলে এখানে পেমেন্ট বন্ধ, উপহার পেজে যেতে হবে */}
@@ -542,7 +542,7 @@ export default function CheckoutPage() {
                       </div>
 
                       <p className="text-base font-noto-bengali text-charcoal/90">
-                        অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong> — পাঠানোর আগে অ্যাপে এই নামটি মিলিয়ে নিন।
+                        অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong> — পাঠানোর আগে অ্যাপে এই নামটি মিলিয়ে নিন।
                       </p>
                       <span>
                         এই <strong>পার্সোনাল</strong> নম্বরে <strong>সেন্ড মানি (Send Money)</strong> করুন।
@@ -551,7 +551,7 @@ export default function CheckoutPage() {
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৩.</span>
-                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳৩৬৯</strong> — সেন্ড মানিতে অপারেটর অনুযায়ী আলাদা চার্জ কাটতে পারে, অ্যাপে মোট কত কাটবে দেখে নিন।</span>
+                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳৩৬৯</strong> — সেন্ড মানিতে অপারেটর অনুযায়ী আলাদা চার্জ কাটতে পারে, অ্যাপে মোট কত কাটবে দেখে নিন।</span>
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৪.</span>
@@ -596,7 +596,7 @@ export default function CheckoutPage() {
                   >
                     WhatsApp-এ জানালেই
                   </a>{" "}
-                  ঠিক করে নেওয়া যাবে।
+                  ঠিক করে নেওয়া যাবে।
                 </p>
                 {errors.trxId && (
                   <p id="trxId-error" className="text-red-alert text-sm mt-1.5 font-noto-bengali">{errors.trxId.message}</p>
@@ -611,12 +611,12 @@ export default function CheckoutPage() {
                   ৪১-দিন প্রতিশ্রুতি (রিফান্ড পলিসি)
                 </p>
                 <p>
-                  কেনার পর পুরো ৪১ দিন মেনে চলেও যদি আপনার ক্ষেত্রে কাজ না হয়, নিজের ৩টি কারণ লিখে পাঠালেই টাকা ফেরত পাবেন। এর বাইরে আর কোনো প্রশ্ন নয়।
+                  কেনার পর পুরো ৪১ দিন মেনে চলেও যদি আপনার ক্ষেত্রে কাজ না হয়, নিজের ৩টি কারণ লিখে পাঠালেই টাকা ফেরত পাবেন। এর বাইরে আর কোনো প্রশ্ন নয়।
                 </p>
               </div>
 
               <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
-                অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিলে — ইনবক্সে না পেলে স্প্যাম ফোল্ডার দেখে নেবেন)।
+                অর্ডার পৌঁছালে সজল নিজে আপনার WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবেন। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিলে — ইনবক্সে না পেলে স্প্যাম ফোল্ডার দেখে নেবেন)।
               </p>
 
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">

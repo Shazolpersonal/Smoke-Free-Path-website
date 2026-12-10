@@ -16,8 +16,7 @@ import { EASE_LUXE } from "@/lib/motion";
  * হিরো — এক পর্দা, এক বার্তা।
  * দাম মোবাইলের প্রথম পর্দায় একবারই: প্রধান বাটনের লেবেলে
  * (content থেকে আসে)। আলাদা দামের ব্যাজ আর নেই।
- * মূল প্রোমো ভিডিও এলে ডান কলামের ছবির জায়গাতেই বসবে
- * (পোস্টার আগে, ক্লিকে চলা) — এখন ছবিটাই আছে।
+ * মূল প্রোমো ভিডিও ডান কলামে বসানো (পোস্টার আগে, ক্লিকে চলা)।
  */
 
 // fallback লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে
@@ -93,25 +92,26 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* ডান কলাম — মূল প্রোমো ভিডিওর জায়গা; এখন ছবি, সাজ হালকা */}
+          {/* ডান কলাম — মূল প্রোমো ভিডিও */}
           <motion.div
-            className="order-2 w-full mx-auto max-w-[260px] sm:max-w-sm lg:max-w-[440px]"
+            className="order-2 w-full mx-auto max-w-[560px] lg:max-w-none"
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.25, ease: EASE_LUXE }}
           >
-            <div className="relative mx-auto overflow-hidden aspect-square rounded-2xl sm:rounded-3xl border border-white-pure/10 shadow-[0_24px_48px_rgba(6,24,18,0.45)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand/hero-sunrise.svg"
-                alt="ধোঁয়া-মুক্ত পথ — ৩টি অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ) ও ৪১ দিনের ইন্টারঅ্যাক্টিভ বই"
-                width={1000}
-                height={1000}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-contain select-none"
-                draggable={false}
+            <div className="relative mx-auto overflow-hidden aspect-video rounded-2xl sm:rounded-3xl border border-white-pure/10 bg-emerald-abyss shadow-[0_24px_48px_rgba(6,24,18,0.45)]">
+              <video
+                src="/videos/homepage.mp4"
+                poster="/videos/homepage-poster.jpg"
+                controls
+                preload="none"
+                playsInline
+                aria-label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
+                className="w-full h-full object-cover"
               />
+              <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
+                ▶ ২ মিনিটে পুরো পথটা দেখুন
+              </span>
             </div>
           </motion.div>
         </div>

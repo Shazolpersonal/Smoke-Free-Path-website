@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Package } from "lucide-react";
 import Link from "next/link";
+import { ORDER_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
@@ -14,30 +15,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "bn_BD",
     siteName: "ধোঁয়া-মুক্ত পথ",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
 };
 
-// বাংলাদেশি 01XXXXXXXXX → international format 880XXXXXXXXXX
-// "01977752579" → "8801977752579"
-function toIntlBdPhone(n: string | undefined): string {
-  if (!n) return "";
-  const digits = n.replace(/\D/g, "");
-  if (digits.startsWith("880")) return digits;
-  if (digits.startsWith("0")) return "880" + digits.slice(1);
-  return digits;
-}
 
 export default function ContactPage() {
-  // Fallback values mirror what's currently hard-coded in the Footer so the
-  // site stays usable even if an env var is accidentally unset.
-  const whatsapp =
-    toIntlBdPhone(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER) || "8801977752579";
-  const supportEmail =
-    process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "niyyah369app@gmail.com";
-  const orderEmail =
-    process.env.NEXT_PUBLIC_ORDER_EMAIL ||
-    process.env.NEXT_PUBLIC_SUPPORT_EMAIL ||
-    "niyyah369app@gmail.com";
+  // একমাত্র উৎস lib/config.ts — নম্বর/ইমেইল বদলালে সব জায়গায় বদলাবে।
+  const whatsapp = toIntlBdPhone(WHATSAPP_NUMBER);
+  const supportEmail = SUPPORT_EMAIL;
+  const orderEmail = ORDER_EMAIL;
 
   // Pre-filled WhatsApp greeting in Bengali (URL-encoded)
   const whatsappGreeting = encodeURIComponent(

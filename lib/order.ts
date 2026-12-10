@@ -108,6 +108,7 @@ function buildWhatsAppMessage(data: OrderData): string {
     `নাম: ${data.name}`,
     `মোবাইল: ${data.phone}`,
     `উদ্দেশ্য: ${data.purpose === "gift" ? "উপহার হিসেবে" : "নিজের জন্য"}`,
+    `পরিমাণ: ৳৩৬৯`,
     `পেমেন্ট মাধ্যম: ${paymentMethodLabel(data.paymentMethod)}`,
     `TrxID: ${data.trxId}`,
   ];
@@ -151,7 +152,7 @@ export async function submitOrder(input: OrderData): Promise<OrderResult> {
     // ক্লিকের user-activation থাকতেই নতুন ট্যাবে খোলার চেষ্টা;
     // আটকে গেলে ব্যানারের বাটন (actionUrl) দিয়ে খোলা যাবে।
     window.open(actionUrl, "_blank", "noopener,noreferrer");
-    await reportTrackedOrder(data);
+    void reportTrackedOrder(data);
     return {
       ok: true,
       mailtoFallback: false,
@@ -177,7 +178,7 @@ export async function submitOrder(input: OrderData): Promise<OrderResult> {
       });
 
       if (res.ok) {
-        await reportTrackedOrder(data);
+        void reportTrackedOrder(data);
         const json = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
           id?: string;
@@ -204,9 +205,9 @@ export async function submitOrder(input: OrderData): Promise<OrderResult> {
 
   // Path B: no Worker configured OR Worker failed — mailto fallback.
   // মেইলটি ক্রেতা নিজে পাঠান; পাঠানোর আগে অর্ডার গৃহীত হয়নি।
-  await reportTrackedOrder(data);
   const actionUrl = buildMailtoUrl(data);
   window.location.href = actionUrl;
+  void reportTrackedOrder(data);
   return {
     ok: true,
     mailtoFallback: true,

@@ -1,12 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { SectionWrapper } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE, fadeUp, staggerContainer } from "@/lib/motion";
 
+const MILESTONES = [
+  { day: "দিন ১", label: "শুরু" },
+  { day: "দিন ৭", label: "প্রথম সপ্তাহ" },
+  { day: "দিন ২১", label: "অভ্যাস বদল" },
+  { day: "দিন ৪১", label: "পথ শেষ, মুক্তি শুরু" },
+] as const;
+
 export function HowItWorks() {
   const { howItWorks } = HOME_SECTIONS;
+  const lineRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: lineRef,
+    offset: ["start 85%", "end 45%"],
+  });
+  const fill = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
 
   return (
     <SectionWrapper
@@ -50,6 +65,29 @@ export function HowItWorks() {
             </motion.div>
           ))}
         </motion.div>
+
+        {/* ৪১ দিনের সোনালি রেখা — স্ক্রলে ভরে ওঠে, pin/hijack ছাড়া */}
+        <div ref={lineRef} className="pt-4" aria-label="৪১ দিনের যাত্রার ধাপ">
+          <div className="relative h-1.5 rounded-full bg-white-pure/15 overflow-hidden">
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-0 origin-left rounded-full bg-gradient-to-r from-gold-bronze via-gold-royal to-gold-royal"
+              style={{ scaleX: reduceMotion ? 1 : fill }}
+            />
+          </div>
+          <ol className="mt-3 grid grid-cols-4 text-center">
+            {MILESTONES.map((m) => (
+              <li key={m.day} className="space-y-0.5 px-1">
+                <span className="block text-sm sm:text-base font-bold text-gold-royal font-hind-siliguri">
+                  {m.day}
+                </span>
+                <span className="block text-xs sm:text-sm text-ink-on-dark-muted font-noto-bengali leading-snug">
+                  {m.label}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </motion.div>
     </SectionWrapper>
   );

@@ -40,12 +40,14 @@ export const metadata: Metadata = {
     locale: "bn_BD",
     url: "/",
     siteName: "ধোঁয়া-মুক্ত পথ",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম",
     description:
       "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -96,7 +98,6 @@ export default function RootLayout({
           price: String(BUNDLE_PRICE),
           priceCurrency: "BDT",
           availability: "https://schema.org/InStock",
-          priceValidUntil: "2027-12-31",
           url: `${SITE_URL}/checkout/`,
         },
       },

@@ -26,7 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     process.env.NEXT_PUBLIC_SITE_URL || "https://smoke-free-path.pages.dev"
   ).replace(/\/$/, "");
 
-  const now = new Date();
+  // স্থির তারিখ: প্রতিটি deploy-এ সব পেজ 'সদ্য বদলেছে' দেখানো ভুল সংকেত।
+  const now = new Date("2026-12-10");
 
   return [
     {

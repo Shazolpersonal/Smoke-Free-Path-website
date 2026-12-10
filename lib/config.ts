@@ -35,12 +35,14 @@ export const SITE_URL: string = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://smoke-free-path.pages.dev"
 ).replace(/\/$/, "");
 
-export const BUNDLE_PRICE: number = Number(
-  process.env.NEXT_PUBLIC_BUNDLE_PRICE || 369
-);
-export const ORIGINAL_PRICE: number = Number(
-  process.env.NEXT_PUBLIC_ORIGINAL_PRICE || 963
-);
+/**
+ * দামও env থেকে পড়া হয় না (CUSTOMER_LIMIT-এর মতোই): পুরনো env মান
+ * থাকলে সাইট নীরবে ভুল দাম দেখাত। দাম বদলাতে হলে কোড বদলাতে হবে —
+ * সেটাই নিরাপদ। এটাই দামের একমাত্র উৎস; content/pricing.ts এখান
+ * থেকেই নেয়।
+ */
+export const BUNDLE_PRICE: number = 369;
+export const ORIGINAL_PRICE: number = 963;
 /**
  * First-customer offer limit: first 1,800 people.
  * Deliberately NOT read from NEXT_PUBLIC_CUSTOMER_LIMIT: the production

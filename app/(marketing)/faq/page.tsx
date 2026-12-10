@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       "অ্যাপ, পেমেন্ট, ৪১-দিন প্রতিশ্রুতি — সব প্রশ্নের উত্তর।",
     url: "/faq/",
     siteName: "ধোঁয়া-মুক্ত পথ",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     type: "website",
     locale: "bn_BD",
   },

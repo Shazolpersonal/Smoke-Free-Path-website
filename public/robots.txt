@@ -7,3 +7,5 @@ Sitemap: https://smoke-free-path.pages.dev/sitemap.xml
 
 # Disallow admin/test routes
 Disallow: /test-components/
+Disallow: /thank-you/
+Disallow: /download/

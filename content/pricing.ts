@@ -1,25 +1,17 @@
 /**
- * Pricing Configuration
- * Launch pricing: ৳369 (regular ৳963) for the first 1,800 customers.
+ * Pricing — মানের একমাত্র উৎস lib/config.ts।
+ * এখানে শুধু পুরনো import পথের জন্য সাজিয়ে দেওয়া হয়, যাতে
+ * হোমে এক দাম আর checkout-এ আরেক দাম কখনো না দেখায়।
  */
 
+import { BUNDLE_PRICE, CUSTOMER_LIMIT, ORIGINAL_PRICE } from "@/lib/config";
+
 export const pricing = {
-  // Original price (before discount)
-  original: 963,
-
-  // Launch price (discounted)
-  launch: 369,
-
-  // Customer limit for launch pricing
-  customerLimit: 1800,
-
-  // Currency symbol
+  original: ORIGINAL_PRICE,
+  launch: BUNDLE_PRICE,
+  customerLimit: CUSTOMER_LIMIT,
   currency: "৳",
-
-  // Discount percentage (calculated)
-  discount: Math.round((1 - 369 / 963) * 100), // 62%
-
-  // Days in the promise period
+  discount: Math.round((1 - BUNDLE_PRICE / ORIGINAL_PRICE) * 100),
   promiseDays: 41,
 } as const;
 

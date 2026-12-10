@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "website",
       locale: "bn_BD",
       siteName: "ধোঁয়া-মুক্ত পথ",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
   };
 }

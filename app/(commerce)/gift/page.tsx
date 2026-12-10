@@ -9,6 +9,7 @@ import * as z from "zod";
 import { CopyNumberButton, IslamicQuote } from "@/components/ui";
 import { copyBn } from "@/content";
 import { submitOrder } from "@/lib/order";
+import { clearFormDraft, useFormDraft } from "@/lib/form-draft";
 import {
   BKASH_NUMBER,
   NAGAD_NUMBER,
@@ -104,6 +105,7 @@ export default function GiftPage() {
     handleSubmit,
     control,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<GiftFormInput, unknown, GiftFormValues>({
     resolver: zodResolver(giftSchema),
@@ -118,6 +120,18 @@ export default function GiftPage() {
       trxId: "",
       purpose: "gift",
     },
+  });
+
+  useFormDraft("sfp_gift_draft", watch, reset, {
+    name: "",
+    email: "",
+    phone: "",
+    recipientName: "",
+    recipientEmail: "",
+    message: "",
+    deliveryMethod: "email" as const,
+    trxId: "",
+    purpose: "gift" as const,
   });
 
   const watchedRecipientName = useWatch({
@@ -155,6 +169,7 @@ export default function GiftPage() {
           actionUrl: res.actionUrl,
           orderId: res.id,
         });
+        clearFormDraft("sfp_gift_draft");
         reset({ purpose: "gift", deliveryMethod: "email" });
       } else {
         setStatus({
@@ -392,7 +407,7 @@ export default function GiftPage() {
                     </label>
                   </div>
                   <p className="mt-2 text-sm text-ink-muted font-noto-bengali leading-relaxed">
-                    WhatsApp বাছলে ইমেইল না দিলেও চলবে — অর্ডারের বিবরণ সাজানো WhatsApp বার্তায় যাবে, বার্তাটি পাঠালেই অর্ডার সম্পূর্ণ হবে।
+                    WhatsApp বাছলে ইমেইল না দিলেও চলবে — অর্ডারের বিবরণ সাজানো WhatsApp বার্তায় যাবে, বার্তাটি পাঠালেই অর্ডার সম্পূর্ণ হবে। ডাউনলোড লিংক আপনার WhatsApp-এই আসবে, সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন। ইমেইল বাছলে আপনার ও প্রাপকের — দুটি ইমেইলই লাগবে, লিংক সরাসরি প্রাপকের ইমেইলে যাবে।
                   </p>
                 </fieldset>
               </div>
@@ -603,7 +618,7 @@ export default function GiftPage() {
             <div className="pt-8 border-t border-emerald-deep/12 text-center space-y-4">
               <p className="text-base text-ink-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
                 {deliveryMethod === "whatsapp"
-                  ? "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে WhatsApp-এই ডাউনলোড লিংক পাবেন — প্রাপকের তথ্যসহ অর্ডারের বিবরণ WhatsApp বার্তায় যাবে।"
+                  ? "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে আপনার WhatsApp-এ ডাউনলোড লিংক পাবেন — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন।"
                   : "পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।"}
               </p>
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">

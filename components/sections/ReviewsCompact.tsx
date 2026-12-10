@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui";
-import { HOME_REVIEWS, HOME_SECTIONS } from "@/content";
+import { HOME_REVIEWS, HOME_SECTIONS, REVIEWS_SECTION_COPY } from "@/content";
 import { EASE_LUXE, fadeUp, staggerContainer } from "@/lib/motion";
 
 export function ReviewsCompact() {
@@ -64,6 +64,10 @@ export function ReviewsCompact() {
             </motion.article>
           ))}
         </motion.div>
+
+        <p className="text-center text-sm text-ink-muted font-noto-bengali leading-relaxed">
+          {REVIEWS_SECTION_COPY.disclaimer}
+        </p>
       </motion.div>
     </SectionWrapper>
   );

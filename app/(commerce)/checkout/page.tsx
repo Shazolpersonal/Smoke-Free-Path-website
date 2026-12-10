@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { CopyNumberButton } from "@/components/ui";
 import { submitOrder } from "@/lib/order";
+import { clearFormDraft, useFormDraft } from "@/lib/form-draft";
 import {
   BKASH_NUMBER,
   NAGAD_NUMBER,
@@ -93,6 +94,7 @@ export default function CheckoutPage() {
     handleSubmit,
     control,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormInput, unknown, CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
@@ -104,6 +106,15 @@ export default function CheckoutPage() {
       deliveryMethod: "email",
       trxId: "",
     },
+  });
+
+  useFormDraft("sfp_checkout_draft", watch, reset, {
+    name: "",
+    email: "",
+    phone: "",
+    purpose: "self" as const,
+    deliveryMethod: "email" as const,
+    trxId: "",
   });
 
   const purpose = useWatch({
@@ -137,6 +148,7 @@ export default function CheckoutPage() {
           actionUrl: res.actionUrl,
           orderId: res.id,
         });
+        clearFormDraft("sfp_checkout_draft");
         reset();
       } else {
         setStatus({
@@ -170,7 +182,7 @@ export default function CheckoutPage() {
             নিরাপদ চেকআউট
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
-            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF — একত্রে মাত্র ৳৩৬৯।
+            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF — একত্রে মাত্র ৳৩৬৯ (নিয়মিত দাম ৳৯৬৩, প্রথম ১,৮০০ জনের জন্য)।
           </p>
         </div>
 
@@ -433,14 +445,17 @@ export default function CheckoutPage() {
                     <Link href="/gift" className="text-emerald-deep font-bold underline hover:text-gold-bronze">
                       উপহার পেজে
                     </Link>{" "}
-                    যান — সেখানে প্রাপকের নাম, ইমেইল ও শুভেচ্ছা বার্তা যুক্ত করতে পারবেন।
+                    যান — সেখানে প্রাপকের নাম, ইমেইল ও শুভেচ্ছা বার্তা যুক্ত করতে পারবেন। <strong>এখানে পেমেন্ট করবেন না</strong> — উপহার পেজেই পেমেন্টের ধাপ আছে।
                   </p>
                 </div>
               )}
             </div>
 
-            {/* 2. Payment */}
-            <div className="space-y-6 pt-4">
+            {/* 2. Payment — উপহার বাছলে এখানে পেমেন্ট বন্ধ, উপহার পেজে যেতে হবে */}
+            <div
+              className={`space-y-6 pt-4 ${isGift ? "opacity-40 pointer-events-none select-none" : ""}`}
+              aria-hidden={isGift || undefined}
+            >
               <h2 className="text-2xl font-bold text-emerald-deep font-hind-siliguri border-b border-emerald-deep/12 pb-3">
                 ২. পেমেন্ট করুন
               </h2>

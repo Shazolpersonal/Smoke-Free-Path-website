@@ -133,7 +133,7 @@ export function WhatYouGet() {
                       aria-label={`${app.name} — ভিডিও পরিচিতি`}
                       className="aspect-[9/16] max-h-[520px] w-full object-cover"
                     />
-                    <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
+                    <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
                       ▶ ভিডিও দেখুন
                     </span>
                   </span>

@@ -2,7 +2,7 @@
  * English Copy - Unified Bundle (Book + 3 Apps + Audiobook & PDF)
  * Standardized App Order: Muhurto Breath, 369 Smoke-Free Path, Podokkhep Smoke-Free Path
  * Scope: Cigarettes, Cannabis, Yaba & All Addictions
- * Author: Shazol Islam (Tanvir Hasan)
+ * Author: Shazol Islam
  */
 
 export const HOME_SECTIONS_EN = {
@@ -272,9 +272,9 @@ export const copyEn = {
       "I built this 41-day book, 32 audio tracks, and 3 companion apps in his memory.",
       "If it helps even one person reclaim their freedom, my father's memory finds peace.",
     ],
-    signature: "— Shazol Islam (Tanvir Hasan)",
+    signature: "— Shazol Islam",
     role: "(Author & Creator of 'Smoke-Free Path')",
-    note: "Tanvir Hasan is the author's pen name.",
+    note: "",
   },
 
   priceComparison: {

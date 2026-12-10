@@ -58,7 +58,7 @@ export interface SosGuideData {
 export const BOOK_PREVIEW_META = {
   title: "ধোঁয়া-মুক্ত পথ",
   subtitle: "সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ৪১ দিনের সহজ পথ",
-  author: "সজল ইসলাম (তানভির হাসান)",
+  author: "সজল ইসলাম",
   publisher: "দ্য মুহূর্ত (The Muhurto)",
   totalChapters: 13,
   totalChaptersLabel: "১৩টি অধ্যায় + পরিচিতি + পরিশিষ্ট",
@@ -86,7 +86,7 @@ export const BOOK_PREVIEW_CHAPTERS: readonly BookPreviewChapter[] = [
 
 ---
 
-**লেখক:** সজল ইসলাম (তানভির হাসান)  
+**লেখক:** সজল ইসলাম  
 **প্রকাশনা:** দ্য মুহূর্ত (*The Muhurto*)  
 **ওয়েবসাইট:** [smoke-free-path.pages.dev](https://smoke-free-path.pages.dev/)  
 **যোগাযোগ:** \`niyyah369app@gmail.com\`  

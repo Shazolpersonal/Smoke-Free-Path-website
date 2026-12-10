@@ -9,7 +9,7 @@
  * - অধ্যায় ৩: আপনি কোন ধাপে আছেন? (ch_03.mp3)
  * - অধ্যায় ৫ (প্রিভিউ): ৩ মিনিটের ঝড় ও ৫ ধাপের জরুরি উদ্ধার SOS গাইড (sos_3min_guide.mp3)
  *
- * Chapters 4–13 (অধ্যায় ৪–১৩ + পরিশিষ্ট, plus 32-track 163 MB audiobook & printable PDF)
+ * Chapters 4–13 (অধ্যায় ৪–১৩ + পরিশিষ্ট, plus 32-track audiobook & printable PDF)
  * remain locked behind the ৳369 unified bundle checkout.
  */
 
@@ -63,7 +63,7 @@ export const BOOK_PREVIEW_META = {
   totalChapters: 13,
   totalChaptersLabel: "১৩টি অধ্যায় + পরিচিতি + পরিশিষ্ট",
   freeChapterCount: 4,
-  fullAudioSizeLabel: "১৬৩ MB সম্পূর্ণ বাংলা অডিওবুক (৩২টি অডিও)",
+  fullAudioSizeLabel: "সম্পূর্ণ বাংলা অডিওবুক (৩২টি অডিও, সাড়ে তিন ঘণ্টা)",
   pdfLabel: "প্রিন্টেবল PDF + ৪১ দিনের ওয়ার্কবুক",
   pwaLabel: "অফলাইন ইন্টারঅ্যাক্টিভ HTML বই (Android • iPhone • PC)",
   platformLines: [

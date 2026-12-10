@@ -171,7 +171,7 @@ export default function CheckoutPage() {
             নিরাপদ চেকআউট
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
-            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF — একত্রে মাত্র ৳৩৬৯ (নিয়মিত দাম ৳৯৬৩, প্রথম ১,৮০০ জনের জন্য)।
+            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF — একত্রে মাত্র ৳৩৬৯ (নিয়মিত দাম ৳৯৬৩, প্রথম ১,৮০০ জনের জন্য)।
           </p>
         </div>
 

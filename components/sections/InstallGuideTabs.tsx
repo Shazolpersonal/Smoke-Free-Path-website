@@ -180,7 +180,7 @@ export function InstallGuideTabs() {
             className="bg-white-pure p-6 sm:p-8 md:p-10 rounded-3xl border border-emerald-deep/20 shadow-luxe-md space-y-6"
           >
             <h2 className="text-2xl font-bold text-emerald-deep font-hind-siliguri leading-snug">
-              অফলাইন ইন্টারঅ্যাক্টিভ বই ও ১৬৩ MB বাংলা অডিওবুক (iPhone • Android • PC)
+              অফলাইন ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক (৩২টি অডিও) (iPhone • Android • PC)
             </h2>
             <p className="text-charcoal/90 font-noto-bengali text-base md:text-lg leading-[1.75]">
               এই বইটি যেকোনো ডিভাইসের আধুনিক ব্রাউজারে (Safari, Chrome, Edge) ইন্টারনেট ছাড়াই একটি পূর্ণাঙ্গ অ্যাপের মতো কাজ করে।

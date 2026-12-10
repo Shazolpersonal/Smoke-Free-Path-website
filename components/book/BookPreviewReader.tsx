@@ -518,7 +518,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                       অধ্যায় ৪ থেকে ১৩-তে আরও ১০টি অধ্যায়, ৪১ দিনের ওয়ার্কবুক ও ১২টি শ্বাসের অডিও গাইড রয়েছে
                     </h3>
                     <p className="text-base text-ink-on-dark-muted font-noto-bengali leading-[1.75] mb-5">
-                      সাথে পাচ্ছেন ৩টি Android অ্যাপ + ১৬৩ MB সম্পূর্ণ অডিওবুক + প্রিন্টেবল PDF — মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)}-এ।
+                      সাথে পাচ্ছেন ৩টি Android অ্যাপ + সম্পূর্ণ অডিওবুক (৩২টি অডিও) + প্রিন্টেবল PDF — মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)}-এ।
                     </p>
                     <Link
                       href="/checkout"

@@ -9,7 +9,7 @@ import { InstallGuideTabs } from "@/components/sections/InstallGuideTabs";
 export const metadata: Metadata = {
   title: "ইনস্টল ও ব্যবহার গাইড | ধোঁয়া-মুক্ত পথ",
   description:
-    "কীভাবে ৩টি Android অ্যাপ ইনস্টল করবেন এবং অফলাইন ইন্টারঅ্যাক্টিভ বই, ১৬৩ MB অডিওবুক ও PDF ব্যবহার করবেন তার বিস্তারিত গাইড।",
+    "কীভাবে ৩টি Android অ্যাপ ইনস্টল করবেন এবং অফলাইন ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF ব্যবহার করবেন তার বিস্তারিত গাইড।",
   alternates: { canonical: "/install-guide/" },
   openGraph: {
     title: "ইনস্টল ও ব্যবহার গাইড | ধোঁয়া-মুক্ত পথ",

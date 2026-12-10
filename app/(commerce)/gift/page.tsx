@@ -261,7 +261,7 @@ export default function GiftPage() {
               )}
               <div className="flex flex-col sm:flex-row justify-center gap-3 mt-6">
                 <Link
-                  href="/thank-you"
+                  href="/thank-you/?gift=1"
                   className="inline-flex items-center justify-center min-h-[44px] rounded-xl bg-emerald-deep px-6 py-3 font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright hover:shadow-luxe-md hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   পরবর্তী ধাপ দেখুন →

@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { ShareBar } from "@/components/ui/ShareBar";
 import { SITE_URL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
 
@@ -5,12 +8,11 @@ const whatsappHelpUrl = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${
   "আসসালামু আলাইকুম, অর্ডার করেছি কিন্তু ডাউনলোড লিংক এখনো পাইনি। একটু দেখবেন?"
 )}`;
 
-export const metadata = {
-  title: "ধন্যবাদ | ধোঁয়া-মুক্ত পথ",
-  description: "আপনার যাত্রা শুরু করার জন্য ধন্যবাদ।",
-};
-
 export default function ThankYouPage() {
+  const [isGift, setIsGift] = useState(false);
+  useEffect(() => {
+    setIsGift(new URLSearchParams(window.location.search).get("gift") === "1");
+  }, []);
   return (
     <div className="bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,var(--color-white-pure)_100%)] min-h-screen pt-28 md:pt-32 pb-20 px-4 md:px-8 flex items-center justify-center">
       <div className="max-w-3xl w-full bg-white-pure rounded-3xl p-6 sm:p-8 md:p-12 shadow-luxe-lg border border-gold-royal/25">
@@ -32,10 +34,12 @@ export default function ThankYouPage() {
             </svg>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-emerald-deep mb-3 font-hind-siliguri leading-snug">
-            ধন্যবাদ!
+            {isGift ? "উপহারটি পৌঁছে যাবে ইনশাআল্লাহ" : "ধন্যবাদ!"}
           </h1>
           <p className="text-lg md:text-xl text-charcoal/90 font-noto-bengali leading-relaxed">
-            আপনার মুক্তির যাত্রা শুরু হয়ে গেছে।
+            {isGift
+              ? "প্রিয়জনের জন্য আপনার এই ভালোবাসাই হয়তো তাঁর মুক্তির শুরু। আল্লাহ কবুল করুন।"
+              : "আপনার মুক্তির যাত্রা শুরু হয়ে গেছে।"}
           </p>
         </div>
 
@@ -62,7 +66,7 @@ export default function ThankYouPage() {
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📱</span>
-              <span>ফোন বা কম্পিউটারে সেটআপ করে ৪১ দিনের মুক্তির যাত্রা শুরু করুন</span>
+              <span>{isGift ? "লিংকটি প্রিয়জনকে পৌঁছে দিন, আর পাশে থাকুন — প্রথম দিনগুলোতে আপনার সঙ্গই সবচেয়ে বড় সাহায্য" : "ফোন বা কম্পিউটারে সেটআপ করে ৪১ দিনের মুক্তির যাত্রা শুরু করুন"}</span>
             </li>
           </ul>
         </div>

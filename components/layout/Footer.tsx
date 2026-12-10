@@ -53,7 +53,8 @@ export function Footer() {
               href="/"
               className="text-2xl font-bold inline-flex items-center min-h-[44px] mb-2 font-hind-siliguri text-gold-glow hover:text-white-pure transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
             >
-              ধোঁয়া-মুক্ত পথ
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/header-lockup-cream.svg" alt="ধোঁয়া-মুক্ত পথ" width={955} height={260} className="h-12 w-auto" />
             </Link>
             <p className="text-ink-on-dark/90 font-noto-bengali leading-relaxed text-base max-w-sm">
               সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ইসলামিক ও বিজ্ঞানভিত্তিক

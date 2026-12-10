@@ -197,7 +197,7 @@ export function Footer() {
         <div className="pt-8 border-t border-gold-royal/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-base text-ink-on-dark-muted">
             <p className="text-center md:text-left">
-              © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | আবদুল করিমের স্মৃতিতে নিবেদিত
+              © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | বাবার স্মৃতিতে নিবেদিত
             </p>
             <p className="italic flex items-center gap-3 font-playfair">
               <span

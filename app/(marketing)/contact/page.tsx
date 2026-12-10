@@ -70,7 +70,7 @@ export default function ContactPage() {
           <p className="text-lg md:text-xl text-ink-muted font-noto-bengali leading-[1.75] max-w-2xl mx-auto">
             আমি সাহায্য করতে এখানে আছি। যেকোনো প্রশ্ন বা সমস্যায় নির্দ্বিধায় আমাকে জানান।
             <br />
-            সাধারণত ২৪ ঘণ্টার মধ্যেই আমরা উত্তর দিয়ে থাকি।
+            সাধারণত ২৪ ঘণ্টার মধ্যেই আমি উত্তর দিয়ে থাকি।
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export default function ContactPage() {
               href="/faq"
               className="inline-flex items-center min-h-[44px] py-1 text-emerald-deep font-bold hover:underline"
             >
-              FAQ পেজ
+              সাধারণ জিজ্ঞাসা পেজ
             </Link>{" "}
             দেখে নিতে পারেন।
           </p>

@@ -633,3 +633,36 @@
 .sfp-swipe-row::-webkit-scrollbar {
   display: none;
 }
+
+/* হালকা সৌন্দর্য — শুধু CSS, কোনো বাড়তি ফাইল বা ওজন নয় */
+::selection {
+  background: rgba(212, 160, 23, 0.35);
+  color: inherit;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 2px solid rgba(212, 160, 23, 0.85);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+video {
+  background: #0a2e22;
+}
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 160, 23, 0.45), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

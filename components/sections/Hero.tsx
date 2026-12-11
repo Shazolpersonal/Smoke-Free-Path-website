@@ -103,6 +103,7 @@ export function Hero() {
           >
             <PromoVideo
               src="/videos/homepage.mp4"
+              mobileSrc="/videos/homepage-mobile.mp4"
               poster="/videos/homepage-poster.jpg"
               label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
               badge="▶ ২ মিনিটে পুরো পথটা দেখুন"

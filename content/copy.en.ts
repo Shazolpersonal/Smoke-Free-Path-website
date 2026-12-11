@@ -17,7 +17,7 @@ export const HOME_SECTIONS_EN = {
     },
     secondaryCta: {
       label: "Free Preview →",
-      href: "/book",
+      href: "/book/",
     },
   },
   youAreNotAlone: {
@@ -44,23 +44,23 @@ export const HOME_SECTIONS_EN = {
       {
         name: "Muhurto Breath",
         description: "Sleepless at night, chest restless — breathing rhythm slowly calms the mind. This is the breathing app.",
-        href: "/book",
+        href: "/book/",
       },
       {
         name: "369 Smoke-Free Path",
         description: "Wake up and write by hand why you want to quit today — the day stays tied to that line.",
-        href: "/book",
+        href: "/book/",
       },
       {
         name: "Podokkhep Smoke-Free Path",
         description: "A sudden strong craving? SOS emergency help lives here, with your daily progress.",
-        href: "/book#sos",
+        href: "/book/#sos",
       },
     ],
     bookLine: "A 13-chapter book, 32 audio tracks and a PDF — read it or listen.",
     bookCta: {
       label: "Read Free Preview & Listen →",
-      href: "/book",
+      href: "/book/",
     },
     platformNotice:
       "The 3 apps run on Android only. The book & audio also work on iPhone and computers.",
@@ -223,7 +223,7 @@ export const copyEn = {
         ],
         useCase: "Restless, sleepless, needing calm",
         demoLink: "See Free Preview →",
-        demoAnchor: "/book",
+        demoAnchor: "/book/",
         screenshotSrc: "/demos/app-1-poster.svg",
         theme: "blue",
       },
@@ -240,7 +240,7 @@ export const copyEn = {
         ],
         useCase: "Deep mindset & habit shift",
         demoLink: "See Free Preview →",
-        demoAnchor: "/book",
+        demoAnchor: "/book/",
         screenshotSrc: "/demos/app-3-poster.svg",
         theme: "gold",
       },
@@ -257,7 +257,7 @@ export const copyEn = {
         ],
         useCase: "Daily tracking & craving rescue",
         demoLink: "See Free Preview →",
-        demoAnchor: "/book#sos",
+        demoAnchor: "/book/#sos",
         screenshotSrc: "/demos/app-2-poster.svg",
         theme: "emerald",
       },

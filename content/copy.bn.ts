@@ -18,7 +18,7 @@ export const HOME_SECTIONS = {
     },
     secondaryCta: {
       label: "ফ্রি প্রিভিউ →",
-      href: "/book",
+      href: "/book/",
     },
   },
   youAreNotAlone: {
@@ -45,23 +45,23 @@ export const HOME_SECTIONS = {
       {
         name: "মুহূর্ত ব্রেথ",
         description: "রাতে ঘুম আসছে না, বুকটা অস্থির — শ্বাসের ছন্দে মন ধীরে শান্ত হয়। এটা শ্বাসের অ্যাপ।",
-        href: "/book",
+        href: "/book/",
       },
       {
         name: "৩৬৯ ধোঁয়া-মুক্ত পথ",
         description: "ভোরে উঠে নিজের হাতে লিখলেন, কেন আজ ছাড়তে চান — সারাদিন সেই কথায় মন বাঁধা থাকে।",
-        href: "/book",
+        href: "/book/",
       },
       {
         name: "পদক্ষেপ ধোঁয়া-মুক্ত পথ",
         description: "হঠাৎ তীব্র টান উঠলে এখানেই SOS — জরুরি সাহায্য। সাথে প্রতিদিনের অগ্রগতির হিসাব।",
-        href: "/book#sos",
+        href: "/book/#sos",
       },
     ],
     bookLine: "১৩ অধ্যায়ের বই, ৩২টি অডিও আর PDF — পড়া আর শোনা, দুটোই।",
     bookCta: {
       label: "ফ্রি প্রিভিউ পড়ুন ও অডিও শুনুন →",
-      href: "/book",
+      href: "/book/",
     },
     platformNotice:
       "অ্যাপ ৩টি শুধু Android-এ চলে। বই ও অডিও iPhone ও কম্পিউটারেও চলে।",
@@ -262,7 +262,7 @@ export const copyBn = {
         ],
         useCase: "অস্থির লাগলে, ঘুম না এলে, মন শান্ত করতে",
         demoLink: "ফ্রি প্রিভিউ দেখুন →",
-        demoAnchor: "/book",
+        demoAnchor: "/book/",
         screenshotSrc: "/demos/app-1-poster.svg",
         theme: "blue",
       },
@@ -279,7 +279,7 @@ export const copyBn = {
         ],
         useCase: "মন স্থির রাখা ও ৩৬৯ দিনের বদলের জন্য",
         demoLink: "ফ্রি প্রিভিউ দেখুন →",
-        demoAnchor: "/book",
+        demoAnchor: "/book/",
         screenshotSrc: "/demos/app-3-poster.svg",
         theme: "gold",
       },
@@ -296,7 +296,7 @@ export const copyBn = {
         ],
         useCase: "প্রতিদিনের হিসাব ও তীব্র টান সামলাতে",
         demoLink: "ফ্রি প্রিভিউ দেখুন →",
-        demoAnchor: "/book#sos",
+        demoAnchor: "/book/#sos",
         screenshotSrc: "/demos/app-2-poster.svg",
         theme: "emerald",
       },

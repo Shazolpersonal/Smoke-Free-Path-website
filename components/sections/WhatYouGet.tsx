@@ -20,6 +20,7 @@ const APP_SHOWCASE = [
     border: "border-emerald-bright/30 hover:border-gold-bronze/60",
     chip: "bg-gold-bronze/10 text-gold-bronze",
     video: "/videos/muhurto-breath.mp4",
+    mobile: "/videos/muhurto-breath-mobile.mp4",
     poster: "/videos/muhurto-breath-poster.jpg",
     image: {
       src: "/images/apps/muhurto-breath-session.svg",
@@ -34,6 +35,7 @@ const APP_SHOWCASE = [
     border: "border-gold-bronze/35 hover:border-gold-royal/80",
     chip: "bg-gold-royal/15 text-gold-bronze",
     video: "/videos/369.mp4",
+    mobile: "/videos/369-mobile.mp4",
     poster: "/videos/369-poster.jpg",
     image: {
       src: "/images/apps/app-369-home.svg",
@@ -48,6 +50,7 @@ const APP_SHOWCASE = [
     border: "border-emerald-deep/30 hover:border-emerald-deep/70",
     chip: "bg-emerald-deep/10 text-emerald-deep",
     video: "/videos/podokkhep.mp4",
+    mobile: "/videos/podokkhep-mobile.mp4",
     poster: "/videos/podokkhep-poster.jpg",
     image: {
       src: "/images/apps/podokkhep-sos.svg",
@@ -156,6 +159,7 @@ export function WhatYouGet() {
                 >
                   <PromoVideo
                     src={style.video}
+                    mobileSrc={style.mobile}
                     poster={style.poster}
                     label={`${app.name} — ভিডিও পরিচিতি`}
                     badge="▶ ভিডিও দেখুন"

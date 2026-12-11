@@ -7,11 +7,15 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { CopyNumberButton } from "@/components/ui";
+import { toBnNumberString } from "@/components/ui/MotionPrimitives";
 import { submitOrder } from "@/lib/order";
 import { clearFormDraft, useFormDraft } from "@/lib/form-draft";
 import {
   BKASH_NUMBER,
   NAGAD_NUMBER,
+  BUNDLE_PRICE,
+  ORIGINAL_PRICE,
+  CUSTOMER_LIMIT,
   PAYMENT_ACCOUNT_NAME,
   WHATSAPP_NUMBER,
   formatBdPhoneDisplay,
@@ -171,7 +175,7 @@ export default function CheckoutPage() {
             নিরাপদ চেকআউট
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed relative z-10 max-w-xl mx-auto">
-            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF — একত্রে মাত্র ৳৩৬৯ (নিয়মিত দাম ৳৯৬৩, প্রথম ১,৮০০ জনের জন্য)।
+            ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF — একত্রে মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)} (নিয়মিত দাম ৳{toBnNumberString(ORIGINAL_PRICE, false)}, প্রথম {toBnNumberString(CUSTOMER_LIMIT)} জনের জন্য)।
           </p>
         </div>
 
@@ -179,7 +183,7 @@ export default function CheckoutPage() {
           {/* Bundle Contents Summary */}
           <div className="mb-8 rounded-2xl border border-emerald-deep/15 bg-cream-parchment/70 p-5 md:p-6">
             <p className="text-base font-bold text-emerald-deep font-hind-siliguri leading-[1.65] mb-3">
-              এই ৳৩৬৯ বান্ডেলে যা যা পাচ্ছেন (একবার পেমেন্ট, সারাজীবনের অ্যাক্সেস):
+              এই ৳{toBnNumberString(BUNDLE_PRICE, false)} বান্ডেলে যা যা পাচ্ছেন (একবার পেমেন্ট, সারাজীবনের অ্যাক্সেস):
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
               <li>✅ ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ)</li>
@@ -189,7 +193,7 @@ export default function CheckoutPage() {
             </ul>
           </div>
           <p className="mb-8 rounded-xl border border-emerald-deep/15 bg-emerald-deep/5 px-4 py-3 text-center text-sm sm:text-base font-noto-bengali text-charcoal/90 leading-relaxed">
-            মোট <strong className="text-emerald-deep">৳৩৬৯</strong> · অ্যাকাউন্টের নাম:{" "}
+            মোট <strong className="text-emerald-deep">৳{toBnNumberString(BUNDLE_PRICE, false)}</strong> · অ্যাকাউন্টের নাম:{" "}
             <strong>{PAYMENT_ACCOUNT_NAME}</strong> · সেন্ড মানি চার্জ প্রযোজ্য হতে পারে
           </p>
 
@@ -551,7 +555,7 @@ export default function CheckoutPage() {
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৩.</span>
-                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳৩৬৯</strong> — সেন্ড মানিতে অপারেটর অনুযায়ী আলাদা চার্জ কাটতে পারে, অ্যাপে মোট কত কাটবে দেখে নিন।</span>
+                    <span>পরিমাণ লিখুন: <strong className="text-emerald-deep">৳{toBnNumberString(BUNDLE_PRICE, false)}</strong> — সেন্ড মানিতে অপারেটর অনুযায়ী আলাদা চার্জ কাটতে পারে, অ্যাপে মোট কত কাটবে দেখে নিন।</span>
                   </li>
                   <li className="flex gap-3.5">
                     <span className="font-bold font-hind-siliguri text-emerald-deep shrink-0">৪.</span>
@@ -672,7 +676,7 @@ export default function CheckoutPage() {
                     অর্ডার পাঠানো হচ্ছে...
                   </span>
                 ) : (
-                  "৳৩৬৯ পেমেন্টসহ অর্ডার নিশ্চিত করুন"
+                  <>৳{toBnNumberString(BUNDLE_PRICE, false)} পেমেন্টসহ অর্ডার নিশ্চিত করুন</>
                 )}
               </button>
               <p className="text-sm text-ink-muted font-noto-bengali leading-relaxed">

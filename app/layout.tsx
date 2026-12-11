@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { AudioMount } from "@/components/audio/AudioMount";
 import { TrackingCapture } from "@/components/TrackingCapture";
+import { CloudflareBeacon } from "@/components/CloudflareBeacon";
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA";
 import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
 
@@ -114,6 +115,31 @@ export default function RootLayout({
       className="antialiased"
     >
       <head>
+        {/* ফন্ট preload — প্রথম পর্দার বাংলা ফন্ট (ফিক্স ৩): হিরো শিরোনাম (Hind Siliguri 700),
+            মূল বোতাম/সেকেন্ডারি লিংক (Hind Siliguri 600) ও বডি/সাবহেডলাইন (Noto Sans Bengali 400)।
+            Noto-র ৫০০/৬০০/৭০০ একই ৪০০ ফাইল ব্যবহার করে, তাই আলাদা preload লাগে না।
+            crossorigin ছাড়া ব্রাউজার ফন্ট দুবার নামাতে পারে — এটা বাদ দেওয়া যাবে না। */}
+        <link
+          rel="preload"
+          href="/fonts/hind-siliguri-normal-700-7.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/hind-siliguri-normal-600-4.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/noto-sans-bengali-normal-400-10.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         {/* 🛡️ Sentinel: Sanitize JSON by escaping < to prevent XSS via dangerouslySetInnerHTML */}
         <script
           type="application/ld+json"
@@ -121,13 +147,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
           }}
         />
-        {process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN && (
-          <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={`{"token": "${process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN}"}`}
-          />
-        )}
+        {/* Cloudflare beacon: প্রথম পেইন্টের পরে লোড হয় — দেখুন components/CloudflareBeacon.tsx */}
         {process.env.NEXT_PUBLIC_CLARITY_ID && (
           <script
             type="text/javascript"
@@ -161,6 +181,7 @@ export default function RootLayout({
           <AudioMount />
           <TrackingCapture />
         </AudioProvider>
+        <CloudflareBeacon token={process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN} />
       </body>
     </html>
   );

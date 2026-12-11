@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Package } from "lucide-react";
 import Link from "next/link";
-import { ORDER_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
+import { ORDER_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER, HELPLINE_NUMBER, HELPLINE_DISPLAY, HELPLINE_HOURS, toIntlBdPhone } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
@@ -128,6 +128,17 @@ export default function ContactPage() {
             </p>
           </div>
         </div>
+
+        <p className="mb-14 text-center text-base text-ink-muted font-noto-bengali leading-relaxed">
+          মনের কথা বলার হেল্পলাইন:{" "}
+          <a
+            href={`tel:${HELPLINE_NUMBER}`}
+            className="font-bold text-emerald-deep underline hover:text-emerald-bright"
+          >
+            {HELPLINE_DISPLAY}
+          </a>{" "}
+          ({HELPLINE_HOURS})
+        </p>
 
         <div className="text-center">
           <p className="text-base text-ink-muted font-noto-bengali">

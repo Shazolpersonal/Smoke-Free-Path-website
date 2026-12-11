@@ -20,6 +20,16 @@ export const NAGAD_NUMBER: string =
 export const WHATSAPP_NUMBER: string =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "01977752579";
 
+/**
+ * মনের কথা বলার হেল্পলাইন — একমাত্র উৎস এখানে।
+ * content/book-preview.ts-এর মার্কডাউনেও একই নম্বর লেখা আছে;
+ * ফুটার ও যোগাযোগ পাতা এখান থেকে নেয়, যাতে প্রিভিউ ছাঁটা
+ * হলেও হেল্পলাইন সাইট থেকে না হারায়।
+ */
+export const HELPLINE_NUMBER: string = "09612119911";
+export const HELPLINE_DISPLAY: string = "০৯৬১২-১১৯৯১১";
+export const HELPLINE_HOURS: string = "প্রতিদিন বিকেল ৩টা–রাত ৩টা";
+
 /** বিকাশ/নগদ অ্যাকাউন্টের নাম — পেমেন্টের আগে ক্রেতা মিলিয়ে নেবেন। */
 export const PAYMENT_ACCOUNT_NAME: string = "সজল ইসলাম";
 

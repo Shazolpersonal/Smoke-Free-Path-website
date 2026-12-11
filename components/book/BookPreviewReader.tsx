@@ -305,7 +305,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
 
           {mode === "compact" && (
             <Link
-              href="/book"
+              href="/book/"
               className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold font-noto-bengali transition-colors ${styles.primaryAction}`}
             >
               <Maximize2 className="w-4 h-4" aria-hidden="true" />

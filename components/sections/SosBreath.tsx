@@ -12,6 +12,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui";
 import { EASE_LUXE } from "@/lib/motion";
+import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 
 const PHASES = [
   { label: "শ্বাস নিন", seconds: 4, scale: 1.25 },
@@ -122,7 +123,7 @@ export function SosBreath() {
 
         <p>
           <Link
-            href="/checkout/"
+            href={ORDER_WHATSAPP_URL}
             className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-ink-on-dark-muted hover:text-gold-glow underline underline-offset-4 decoration-ink-on-dark-muted/40 transition-colors font-hind-siliguri"
           >
             পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →

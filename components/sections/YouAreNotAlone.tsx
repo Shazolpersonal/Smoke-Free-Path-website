@@ -14,8 +14,7 @@ const fadeUpSmall = {
 };
 
 // fallback লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে
-const AUTHOR_BRIDGE_LINE =
-  "আমি সজল ইসলাম। বাবাকে বাঁচাতে পারিনি — তাই এই পথটা বানিয়েছি।";
+
 const WHATSAPP_LINK_LABEL = "কেনার আগে WhatsApp-এ কথা বলুন";
 
 export function YouAreNotAlone() {
@@ -68,7 +67,7 @@ export function YouAreNotAlone() {
           ))}
         </motion.div>
 
-        {/* 1 Stat + বাবার লাইন + লেখকের সেতু-লাইন */}
+        {/* 1 Stat + গল্পের ছোট রূপ + লেখকের সেতু-লাইন */}
         <div className="rounded-2xl bg-white-pure border border-emerald-deep/10 shadow-luxe-sm p-5 sm:p-6 text-center space-y-3">
           <p className="text-base sm:text-lg font-semibold text-gold-bronze font-hind-siliguri leading-[1.6]">
             {youAreNotAlone.stat}{" "}
@@ -82,7 +81,7 @@ export function YouAreNotAlone() {
           </p>
 
           <p className="text-base sm:text-lg font-semibold text-emerald-deep font-hind-siliguri leading-[1.65] max-w-[60ch] mx-auto">
-            {AUTHOR_BRIDGE_LINE}
+            {youAreNotAlone.authorBridge}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">

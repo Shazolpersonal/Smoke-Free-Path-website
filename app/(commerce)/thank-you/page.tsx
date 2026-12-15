@@ -58,11 +58,11 @@ export default function ThankYouPage() {
             </li>
             <li className="flex items-start gap-3">
               <span className="text-gold-bronze shrink-0" aria-hidden="true">⏳</span>
-              <span>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে; না দিলে WhatsApp-এই পাবেন)</span>
+              <span>পেমেন্ট যাচাইয়ের পর ডাউনলোড লিংক হোয়াটসঅ্যাপেই পাবেন</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📧</span>
-              <span>লিংকে পাবেন ৩টি অ্যাপ + ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই, ৩২টি অডিও ও PDF</span>
+              <span>লিংকে পাবেন ৩টি অ্যাপ + ১৩টি অধ্যায়ের অফলাইন ইন্টারঅ্যাক্টিভ বই, ৩৫টি অডিও ও PDF</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="shrink-0" aria-hidden="true">📱</span>
@@ -82,7 +82,7 @@ export default function ThankYouPage() {
             />
           </div>
           <div className="text-ink-muted text-base font-noto-bengali space-y-4 leading-relaxed">
-            <p>৬ ঘণ্টা পার হলেও লিংক না পেলে, বা যেকোনো সাহায্য লাগলে, সরাসরি WhatsApp-এ জানান:</p>
+            <p>লিংক না পেলে, বা যেকোনো সাহায্য লাগলে, সরাসরি হোয়াটসঅ্যাপে জানান:</p>
             <a
               href={whatsappHelpUrl}
               target="_blank"

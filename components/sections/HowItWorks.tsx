@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { SectionWrapper } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE, staggerContainer } from "@/lib/motion";
+import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 
 // বাইরের container reveal আছে বলে ভেতরের stagger হালকা (ছোট y)
 const fadeUpSmall = {
@@ -98,7 +99,7 @@ export function HowItWorks() {
 
         <p className="text-center">
           <Link
-            href="/checkout/"
+            href={ORDER_WHATSAPP_URL}
             className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-emerald-deep/80 hover:text-gold-bronze underline underline-offset-4 decoration-emerald-deep/30 transition-colors font-hind-siliguri"
           >
             পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →

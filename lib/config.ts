@@ -17,8 +17,12 @@ export const BKASH_NUMBER: string =
 export const NAGAD_NUMBER: string =
   process.env.NEXT_PUBLIC_NAGAD_NUMBER || "01977752579";
 
-export const WHATSAPP_NUMBER: string =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "01977752579";
+/**
+ * হোয়াটসঅ্যাপ বিজনেস নম্বর (সজল, ১৫ ডিসেম্বর ২০২৬): +8801341635152।
+ * env থেকে পড়া হয় না — পুরনো env মান থাকলে সাইট নীরবে পুরনো
+ * নম্বরে অর্ডার পাঠাত। বিকাশ/নগদ নম্বর আগেরটাই, বদলায়নি।
+ */
+export const WHATSAPP_NUMBER: string = "01341635152";
 
 /** বিকাশ/নগদ অ্যাকাউন্টের নাম — পেমেন্টের আগে ক্রেতা মিলিয়ে নেবেন। */
 export const PAYMENT_ACCOUNT_NAME: string = "সজল ইসলাম";

@@ -3,15 +3,16 @@ import { ExternalLink } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { StoryLetter } from "@/components/ui/StoryLetter";
 import { copyBn, STAT_SOURCES, TOP_5_STATS, VERIFIED_STATS } from "@/content";
+import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "আমার গল্প ও তথ্য — কেন এই বই ও অ্যাপটি বানিয়েছিলাম",
+  title: "প্রায় প্রতিটি ঘরের গল্প ও তথ্য",
   description:
-    "বাবার স্মৃতিতে — আমার বাবার গল্প, বাংলাদেশের তামাক ও মাদক সংক্রান্ত যাচাইকৃত পরিসংখ্যান এবং সূত্র।",
+    "ঘরে থেকেও ঘরে নেই—প্রায় প্রতিটি ঘরের গল্প, আর বাংলাদেশের ধূমপান সংক্রান্ত যাচাইকৃত পরিসংখ্যান ও সূত্র। নামগুলো কাল্পনিক, ঘটনাগুলো চেনা।",
   alternates: { canonical: "/story/" },
   openGraph: {
-    title: "আমার গল্প ও তথ্য — কেন এই বই ও অ্যাপটি বানিয়েছিলাম",
-    description: "বাবার স্মৃতিতে — আমার বাবার গল্প, বাংলাদেশের তামাক ও মাদক সংক্রান্ত যাচাইকৃত পরিসংখ্যান এবং সূত্র।",
+    title: "প্রায় প্রতিটি ঘরের গল্প ও তথ্য",
+    description: "ঘরে থেকেও ঘরে নেই—প্রায় প্রতিটি ঘরের গল্প, আর বাংলাদেশের ধূমপান সংক্রান্ত যাচাইকৃত পরিসংখ্যান ও সূত্র। নামগুলো কাল্পনিক, ঘটনাগুলো চেনা।",
     url: "/story/",
     type: "website",
     locale: "bn_BD",
@@ -173,7 +174,7 @@ export default function StoryPage() {
 
         <div className="text-center">
           <CTAButton
-            href="/checkout"
+            href={ORDER_WHATSAPP_URL}
             variant="luxe"
             size="lg"
             className="w-full sm:w-auto font-hind-siliguri"

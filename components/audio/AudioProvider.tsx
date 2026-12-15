@@ -311,7 +311,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       const link = document.createElement("link");
       link.rel = "preload";
       link.as = "audio";
-      link.href = AUDIO_CONFIG.src;
+      link.href = ""; // পুরোনো আব্বার-কথা অডিও বন্ধ (১৫ ডিসেম্বর ২০২৬)
       document.head.appendChild(link);
     } catch {
       /* ignore */
@@ -548,15 +548,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
           file on demand; duration display falls back to
           AUDIO_CONFIG.durationSec until loadedmetadata fires.
         */}
-        <audio
-          ref={audioRef}
-          src={AUDIO_CONFIG.src}
-          preload="none"
-          playsInline
-          className="sr-only"
-          aria-hidden="true"
-          tabIndex={-1}
-        />
+        {/* পুরোনো অডিও উপাদান সরানো হয়েছে; ঝলকের অডিও ChapterAudioPlayer-এ বাজে। */}
         {children}
       </AudioContext.Provider>
     </MotionConfig>

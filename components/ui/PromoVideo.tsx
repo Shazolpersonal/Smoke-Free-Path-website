@@ -105,7 +105,12 @@ export function PromoVideo({
           aria-label={`${label} — চালান`}
           className="group absolute inset-0 z-[5] grid cursor-pointer place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-glow"
         >
-          <span className="grid h-16 w-16 place-items-center rounded-full border border-gold-glow/60 bg-emerald-abyss/70 shadow-[0_12px_32px_rgba(6,24,18,0.5)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 sm:h-[4.5rem] sm:w-[4.5rem]">
+          <span className="relative grid h-16 w-16 place-items-center rounded-full border border-gold-glow/60 bg-emerald-abyss/70 shadow-[0_12px_32px_rgba(6,24,18,0.5)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-105 sm:h-[4.5rem] sm:w-[4.5rem]">
+            {/* নরম সোনালি স্পন্দন — চোখ টানে, ওজন বাড়ায় না */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 animate-ping rounded-full border border-gold-glow/40 [animation-duration:2.4s] motion-reduce:hidden"
+            />
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"

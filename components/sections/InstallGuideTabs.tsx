@@ -126,7 +126,7 @@ export function InstallGuideTabs() {
                 ধাপ ২: ৩টি APK ফাইল ডাউনলোড করুন
               </h2>
               <p className="text-charcoal/90 mb-6 font-noto-bengali text-base md:text-lg leading-[1.75]">
-                WhatsApp ও ইমেইলে (দিলে) পাওয়া Google Drive লিংক থেকে ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ) ডাউনলোড করুন এবং প্রতিটি ফাইলে ট্যাপ করুন।
+                হোয়াটসঅ্যাপে পাওয়া ডাউনলোড লিংক থেকে ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ) ডাউনলোড করুন এবং প্রতিটি ফাইলে ট্যাপ করুন।
               </p>
               <StepPathNote hint="পাওয়া Google Drive লিংক → ৩টি APK ফাইল">
                 <svg
@@ -180,7 +180,7 @@ export function InstallGuideTabs() {
             className="bg-white-pure p-6 sm:p-8 md:p-10 rounded-3xl border border-emerald-deep/20 shadow-luxe-md space-y-6"
           >
             <h2 className="text-2xl font-bold text-emerald-deep font-hind-siliguri leading-snug">
-              অফলাইন ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক (৩২টি অডিও) (iPhone • Android • PC)
+              অফলাইন ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক (৩৫টি অডিও) (iPhone • Android • PC)
             </h2>
             <p className="text-charcoal/90 font-noto-bengali text-base md:text-lg leading-[1.75]">
               এই বইটি যেকোনো ডিভাইসের আধুনিক ব্রাউজারে (Safari, Chrome, Edge) ইন্টারনেট ছাড়াই একটি পূর্ণাঙ্গ অ্যাপের মতো কাজ করে।
@@ -190,7 +190,7 @@ export function InstallGuideTabs() {
                 <strong>১. ফোল্ডার আনজিপ (Extract) করুন:</strong> Google Drive থেকে পাওয়া বইয়ের ZIP ফাইলটি ফোনে (Files অ্যাপ বা ZArchiver) বা কম্পিউটারে আনজিপ করুন। খেয়াল রাখবেন যেন <code>Dhoa_Mukto_Path_Book.html</code> ও <code>audio/</code> ফোল্ডার একই ফোল্ডারে পাশাপাশি থাকে।
               </li>
               <li className="p-5 rounded-xl bg-cream-parchment/55 border border-emerald-deep/12">
-                <strong>২. ব্রাউজারে খুলুন:</strong> <code>Dhoa_Mukto_Path_Book.html</code> ফাইলে ট্যাপ বা ডাবল-ক্লিক করে Chrome বা Safari দিয়ে খুলুন। সাথে সাথেই ১৩টি অধ্যায়, লাইট/ডার্ক/সেপিয়া মোড, ৩-৬-৯ ডায়েরি, SOS ঘড়ি এবং সম্পূর্ণ বাংলা অডিওবুক (৩২টি অডিও ট্র্যাক) অফলাইনে চলবে।
+                <strong>২. ব্রাউজারে খুলুন:</strong> <code>Dhoa_Mukto_Path_Book.html</code> ফাইলে ট্যাপ বা ডাবল-ক্লিক করে Chrome বা Safari দিয়ে খুলুন। সাথে সাথেই ১৩টি অধ্যায়, লাইট/ডার্ক/সেপিয়া মোড, ৩-৬-৯ ডায়েরি, SOS ঘড়ি এবং সম্পূর্ণ বাংলা অডিওবুক (৩৫টি অডিও ট্র্যাক) অফলাইনে চলবে।
               </li>
               <li className="p-5 rounded-xl bg-cream-parchment/55 border border-emerald-deep/12">
                 <strong>৩. হোম স্ক্রিনে শর্টকাট যোগ করুন:</strong> Android Chrome মেনু বা iPhone Safari Share মেনু থেকে <em>Add to Home Screen</em> বেছে নিলে এটি ফোনে ঠিক একটি অ্যাপের আইকনের মতো হয়ে থাকবে।

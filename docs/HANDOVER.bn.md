@@ -55,7 +55,7 @@
 
 ```
 NEXT_PUBLIC_SITE_URL         = https://smoke-free-path.pages.dev
-NEXT_PUBLIC_WHATSAPP_NUMBER  = 01977752579
+NEXT_PUBLIC_WHATSAPP_NUMBER  = 01341635152
 NEXT_PUBLIC_SUPPORT_EMAIL    = niyyah369app@gmail.com
 NEXT_PUBLIC_ORDER_EMAIL      = niyyah369app@gmail.com
 NEXT_PUBLIC_BKASH_NUMBER     = 01977752579
@@ -68,7 +68,7 @@ NEXT_PUBLIC_CUSTOMER_LIMIT   = 963
 5. **Preview** column-ও একই একই value copy করে যোগ করুন (Preview = PR থেকে আসা temporary deploy)।
 6. ⬇️ নীচে "Save" → তারপর **Deployments** tab → সর্বশেষ deploy-এর পাশে "Retry deployment" ক্লিক
 
-Deploy শেষ হলে `/contact` page-এ WhatsApp link গিয়ে দেখুন — `+8801977752579` দেখাবে ট্রেনিং এর তলায়।
+Deploy শেষ হলে `/contact` page-এ WhatsApp link গিয়ে দেখুন — `+8801341635152` দেখাবে ট্রেনিং এর তলায়।
 
 ### যদি env set করার পরেও আগের value দেখায়
 
@@ -321,7 +321,7 @@ SVG editable — Figma, Inkscape, Illustrator, পুরো Adobe suite — স�
 - [ ] Home page load হয় (Header ও Footer দুটোই দেখা)
 - [ ] `/story`, `/install-guide`, `/faq`, `/contact` — প্রতিটি page load হয় Header+Footer সহ
 - [ ] Home-এ LiveDemo section — ৩টি রঙ্গিন poster দেখায় (সবুজ, গোল্ড, গাঢ় সবুজ), "ভিডিও শীঘ্রই" ribbon
-- [ ] `/contact` WhatsApp card click → wa.me/8801977752579 open হয়, greeting message pre-filled
+- [ ] `/contact` WhatsApp card click → wa.me/8801341635152 open হয়, greeting message pre-filled
 - [ ] `/contact` Email card click → `mailto:niyyah369app@gmail.com` open
 - [ ] `/faq` load হয়, 10টি প্রশ্ন category-এ group করা
 - [ ] Footer-এ `/faq` link click → /faq page-এ যায় (না 404)

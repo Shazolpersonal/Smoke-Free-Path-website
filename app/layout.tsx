@@ -4,7 +4,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AudioProvider } from "@/components/audio/AudioProvider";
-import { AudioMount } from "@/components/audio/AudioMount";
 import { TrackingCapture } from "@/components/TrackingCapture";
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA";
 import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
   description:
-    "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক (৩২টি অডিও)। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির সম্পূর্ণ যাত্রা।",
+    "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক (৩৫টি অডিও)। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির সম্পূর্ণ যাত্রা।",
   keywords: [
     "ধূমপান ছাড়া",
     "সিগারেট ছাড়া",
@@ -82,7 +81,7 @@ export default function RootLayout({
         url: SITE_URL,
         logo: `${SITE_URL}/brand/logomark.svg`,
         description:
-          "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩২টি অডিও) ও PDF। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির যাত্রা।",
+          "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩৫টি অডিও) ও PDF। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির যাত্রা।",
         contactPoint: {
           "@type": "ContactPoint",
           telephone: WHATSAPP_NUMBER,
@@ -95,7 +94,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#product`,
         name: "ধোঁয়া-মুক্ত পথ - সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
         description:
-          "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, বাংলা অডিওবুক (৩২টি অডিও) ও প্রিন্টেবল PDF। বইয়ের নিজের ৩-৬-৯ নিয়ম, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
+          "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, বাংলা অডিওবুক (৩৫টি অডিও) ও প্রিন্টেবল PDF। বইয়ের নিজের ৩-৬-৯ নিয়ম, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
         image: `${SITE_URL}/og/og-1200x630.jpg`,
         offers: {
           "@type": "Offer",
@@ -114,6 +113,7 @@ export default function RootLayout({
       className="antialiased"
     >
       <head>
+        {/* ফন্ট প্রিলোড হাতে বসানো নয়: তৈরি পেজে দ্বিগুণ হয়ে যেত। font-display:swap-ই যথেষ্ট। */}
         {/* 🛡️ Sentinel: Sanitize JSON by escaping < to prevent XSS via dangerouslySetInnerHTML */}
         <script
           type="application/ld+json"
@@ -144,21 +144,14 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-full flex flex-col font-noto-bengali">
-        {/*
-         * <AudioProvider> wraps the entire app so the <audio> element
-         * lives above the route tree. Client-side navigation therefore
-         * does not interrupt the "আব্বার কথা" narration.
-         *
-         * <AudioMount> is rendered last so its floating UI surfaces
-         * (modal, mini-player, expanded player, toast) layer above
-         * everything else without affecting Header/Footer focus order.
-         */}
+        {/* AudioProvider শুধু বইয়ের ঝলকের অধ্যায়-অডিওর জন্য।
+            ঢোকার মুখে কোনো অডিওর ডাক নেই (সিদ্ধান্ত, ১৫ ডিসেম্বর ২০২৬)। */}
         <AudioProvider>
           <Header />
           {children}
           <Footer />
           <StickyMobileCTA />
-          <AudioMount />
+          {/* পুরোনো অডিও প্লেয়ার বন্ধ (ধাপ ২, ১৫ ডিসেম্বর ২০২৬): ফাইল রাখা আছে, ব্যবহার বন্ধ। নতুন গল্পের কণ্ঠরূপ সজলের কানে শোনার পর আলাদা করে বসবে। */}
           <TrackingCapture />
         </AudioProvider>
       </body>

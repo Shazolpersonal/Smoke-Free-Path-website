@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { faqItems } from "@/content";
 import { WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
+import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "সাধারণ জিজ্ঞাসা (FAQ) | ধোঁয়া-মুক্ত পথ",
@@ -160,7 +161,7 @@ export default function FAQPage() {
                 <span aria-hidden="true">→</span>
               </a>
               <Link
-                href="/checkout"
+                href={ORDER_WHATSAPP_URL}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] border-2 border-ink-on-dark/30 text-ink-on-dark font-bold px-8 py-4 rounded-xl hover:border-ink-on-dark/60 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
               >
                 ৳৩৬৯-এ অর্ডার করুন

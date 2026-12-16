@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShareBar } from "@/components/ui/ShareBar";
+import { GIFT_WHATSAPP_URL, ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 import {
   SITE_URL,
   WHATSAPP_NUMBER,
@@ -11,14 +12,14 @@ import {
 export function Footer() {
   const productLinks = [
     { href: "/book", label: "বই ও অডিও (ফ্রি প্রিভিউ)" },
-    { href: "/checkout", label: "সম্পূর্ণ সিস্টেম কিনুন" },
-    { href: "/gift", label: "উপহার দিন" },
+    { href: ORDER_WHATSAPP_URL, label: "সম্পূর্ণ সিস্টেম কিনুন" },
+    { href: GIFT_WHATSAPP_URL, label: "উপহার দিন" },
   ];
 
   const resourcesLinks = [
     { href: "/faq", label: "সাধারণ জিজ্ঞাসা" },
     { href: "/install-guide", label: "ইনস্টল ও ব্যবহার গাইড" },
-    { href: "/story", label: "আমার গল্প ও তথ্য" },
+    { href: "/story", label: "প্রায় প্রতিটি ঘরের গল্প ও তথ্য" },
     { href: "/contact", label: "যোগাযোগ" },
   ];
 
@@ -54,7 +55,7 @@ export function Footer() {
               className="text-2xl font-bold inline-flex items-center min-h-[44px] mb-2 font-hind-siliguri text-gold-glow hover:text-white-pure transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/header-lockup-cream.svg" alt="ধোঁয়া-মুক্ত পথ" width={955} height={260} className="h-12 w-auto" />
+              <img src="/brand/header-lockup-cream.svg" alt="ধোঁয়া-মুক্ত পথ" width={955} height={260} loading="lazy" decoding="async" className="h-12 w-auto" />
             </Link>
             <p className="text-ink-on-dark/90 font-noto-bengali leading-relaxed text-base max-w-sm">
               সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির ইসলামিক ও বিজ্ঞানভিত্তিক
@@ -197,7 +198,7 @@ export function Footer() {
         <div className="pt-8 border-t border-gold-royal/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-base text-ink-on-dark-muted">
             <p className="text-center md:text-left">
-              © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | বাবার স্মৃতিতে নিবেদিত
+              © {new Date().getFullYear()} ধোঁয়া-মুক্ত পথ | গতকাল ছিল ধোঁয়ার, আগামীকাল হতে পারে আপনার ঘরের
             </p>
             <p className="italic flex items-center gap-3 font-playfair">
               <span

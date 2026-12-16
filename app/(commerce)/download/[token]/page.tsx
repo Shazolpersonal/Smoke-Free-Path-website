@@ -4,12 +4,12 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
   description:
-    "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে), সাধারণত ৬ ঘণ্টার মধ্যে।",
+    "টাকা যাচাইয়ের পর ডাউনলোড লিংক হোয়াটসঅ্যাপেই পাঠানো হবে।",
   alternates: { canonical: "/download/inbox/" },
   openGraph: {
     title: "ডাউনলোড | ধোঁয়া-মুক্ত পথ",
     description:
-      "অর্ডার সফল হলে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।",
+      "টাকা যাচাইয়ের পর ডাউনলোড লিংক হোয়াটসঅ্যাপেই পাঠানো হবে।",
     url: "/download/inbox/",
     type: "website",
     locale: "bn_BD",
@@ -60,7 +60,7 @@ export default function DownloadPage() {
             অর্ডার পৌঁছেছে, আলহামদুলিল্লাহ
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed">
-            প্রাপ্তির খবর আমি নিজে আপনার WhatsApp-এ জানিয়ে দেব। ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)।
+            ডাউনলোড লিংক আপনার হোয়াটসঅ্যাপেই পাঠানো হবে।
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export default function DownloadPage() {
                 </span>
                   <span>
                     আমি আপনার বিকাশ বা নগদ লেনদেন যাচাই করে নিই —{" "}
-                    <strong>পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক যাবে।</strong>
+                    <strong>পেমেন্ট যাচাইয়ের পর ডাউনলোড লিংক হোয়াটসঅ্যাপেই যাবে।</strong>
                   </span>
                 </li>
                 <li className="flex gap-4">
@@ -93,7 +93,7 @@ export default function DownloadPage() {
                     ৩
                   </span>
                   <span>
-                    যাচাই সম্পন্ন হলে আপনার WhatsApp ও ইমেইলে (দিলে) ৩টি Android APK এবং ১৩টি অধ্যায়ের সম্পূর্ণ অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA + ৩২টি অডিও + প্রিন্টেবল PDF)-এর{" "}
+                    যাচাই সম্পন্ন হলে আপনার হোয়াটসঅ্যাপে ৩টি Android APK এবং ১৩টি অধ্যায়ের সম্পূর্ণ অফলাইন ইন্টারঅ্যাক্টিভ বই (HTML PWA + ৩৫টি অডিও + প্রিন্টেবল PDF)-এর{" "}
                     <strong>Google Drive ডাউনলোড লিংক</strong> পাঠানো হবে।
                   </span>
               </li>
@@ -116,7 +116,7 @@ export default function DownloadPage() {
 
           <div className="rounded-2xl bg-cream-parchment border border-gold-royal/30 p-6">
             <h3 className="font-bold text-lg text-charcoal mb-3 font-hind-siliguri">
-              ⏰ ৬ ঘণ্টা পেরিয়ে গেছে? লিংক পাননি?
+              ⏰ লিংক পাননি?
             </h3>
             <ul className="text-base text-charcoal/90 space-y-2 font-noto-bengali leading-relaxed">
               <li>

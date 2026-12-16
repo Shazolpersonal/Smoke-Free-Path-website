@@ -20,9 +20,8 @@
     <text x="0" y="410" fill="#F6F1E4" opacity="0.9" font-size="36" font-weight="500">তিনটি অ্যাপ • ৪১ দিনের যাত্রা • সারাজীবনের স্বাধীনতা</text>
     <g transform="translate(0 460)">
       <rect x="0" y="0" width="460" height="110" rx="55" fill="#C9A96E" fill-opacity="0.15" stroke="#C9A96E" stroke-width="2"/>
-      <text x="40" y="72" fill="#F6F1E4" opacity="0.7" font-size="34" text-decoration="line-through">৳৯৬৩</text>
-      <text x="180" y="72" fill="#F7D98C" font-size="50" font-weight="700">৳৩৬৯</text>
-      <text x="340" y="68" fill="#C9A96E" font-size="28" font-weight="500">৬২% ছাড়</text>
+      <text x="40" y="72" fill="#F7D98C" font-size="50" font-weight="700">৳৩৬৯</text>
+      <text x="340" y="68" fill="#C9A96E" font-size="28" font-weight="500">পরে দাম বাড়তে পারে</text>
     </g>
     <text x="0" y="680" fill="#F6F1E4" opacity="0.75" font-size="26">⭐ ৪১-দিন প্রতিশ্রুতি  •  একবার পেমেন্ট  •  সারাজীবনের জন্য</text>
   </g>

@@ -4,6 +4,7 @@ import { BookOpen, ArrowLeft, Headphones, FileText, Smartphone } from "lucide-re
 import { BookPreviewReader } from "@/components/book/BookPreviewReader";
 import { BOOK_PREVIEW_META } from "@/content";
 import { BUNDLE_PRICE } from "@/lib/config";
+import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"] as const;
 
@@ -59,7 +60,7 @@ export default function BookPage() {
                 </h1>
                 <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.78] max-w-[66ch]">
                   ওয়েবসাইটেই সরাসরি বইয়ের পরিচিতি, অধ্যায় ১ থেকে ৩ এবং ৩ মিনিটের জরুরি SOS গাইড
-                  পড়ুন ও বাংলা অডিওবুক শুনুন। সম্পূর্ণ ১৩টি অধ্যায়ের অফলাইন বই, ৩২টি অডিও ট্র্যাক,
+                  পড়ুন ও বাংলা অডিওবুক শুনুন। সম্পূর্ণ ১৩টি অধ্যায়ের অফলাইন বই, ৩৫টি অডিও ট্র্যাক,
                   প্রিন্টেবল PDF ও ৩টি Android অ্যাপ একসাথে পাবেন মাত্র ৳{bundlePriceBn}-এ।
                 </p>
 
@@ -81,13 +82,13 @@ export default function BookPage() {
 
               <div className="flex-none flex flex-col sm:flex-row lg:flex-col gap-3">
                 <Link
-                  href="/checkout"
+                  href={ORDER_WHATSAPP_URL}
                   className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base text-center font-noto-bengali hover:bg-gold-soft transition-colors shadow-lg luxe-cta-shimmer"
                 >
                   সম্পূর্ণ সিস্টেম নিন — ৳{bundlePriceBn}
                 </Link>
                 <Link
-                  href="/gift"
+                  href={GIFT_WHATSAPP_URL}
                   className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl border border-gold-royal/55 text-gold-glow font-bold text-center text-sm sm:text-base font-noto-bengali hover:bg-white-pure/10 transition-colors"
                 >
                   প্রিয়জনকে উপহার দিন

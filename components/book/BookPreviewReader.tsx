@@ -28,6 +28,7 @@ import { EASE_LUXE } from "@/lib/motion";
 import { ChapterAudioPlayer, type ReaderTheme } from "./ChapterAudioPlayer";
 import { BookMarkdown } from "./BookMarkdown";
 import { SosTimerWidget } from "./SosTimerWidget";
+import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface BookPreviewReaderProps {
   mode?: "compact" | "full";
@@ -477,7 +478,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                   )}
 
                   <Link
-                    href="/checkout"
+                    href={ORDER_WHATSAPP_URL}
                     className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-royal text-charcoal font-bold text-sm sm:text-base font-noto-bengali hover:bg-gold-soft transition-colors"
                   >
                     <span>সম্পূর্ণ বই ও ৩ অ্যাপ নিন — ৳{toBnNumberString(BUNDLE_PRICE, false)}</span>
@@ -518,10 +519,10 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                       অধ্যায় ৪ থেকে ১৩-তে আরও ১০টি অধ্যায়, ৪১ দিনের ওয়ার্কবুক ও ১২টি শ্বাসের অডিও গাইড রয়েছে
                     </h3>
                     <p className="text-base text-ink-on-dark-muted font-noto-bengali leading-[1.75] mb-5">
-                      সাথে পাচ্ছেন ৩টি Android অ্যাপ + সম্পূর্ণ অডিওবুক (৩২টি অডিও) + প্রিন্টেবল PDF — মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)}-এ।
+                      সাথে পাচ্ছেন ৩টি Android অ্যাপ + সম্পূর্ণ অডিওবুক (৩৫টি অডিও) + প্রিন্টেবল PDF — মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)}-এ।
                     </p>
                     <Link
-                      href="/checkout"
+                      href={ORDER_WHATSAPP_URL}
                       className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-royal text-charcoal font-bold text-sm sm:text-base font-noto-bengali hover:bg-gold-soft transition-colors"
                     >
                       <span>সম্পূর্ণ সিস্টেম আনলক করুন — ৳৩৬৯</span>
@@ -587,14 +588,14 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
 
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
                       <Link
-                        href="/checkout"
+                        href={ORDER_WHATSAPP_URL}
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base font-noto-bengali hover:bg-gold-soft transition-colors luxe-cta-shimmer luxe-cta-auto-shimmer"
                       >
                         <span>এখনই সম্পূর্ণ বান্ডেল নিন — ৳৩৬৯</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                       <Link
-                        href="/gift"
+                        href={GIFT_WHATSAPP_URL}
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-gold-royal/50 text-gold-glow font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
                       >
                         <span>প্রিয়জনকে উপহার দিন</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MessageCircle, Package } from "lucide-react";
 import Link from "next/link";
 import { ORDER_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
+import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "যোগাযোগ | ধোঁয়া-মুক্ত পথ",
@@ -124,7 +125,7 @@ export default function ContactPage() {
               অর্ডারের পর যা হবে
             </h2>
             <p className="text-base text-ink-muted font-noto-bengali leading-relaxed">
-              অর্ডার পৌঁছালে আমি নিজে WhatsApp-এ প্রাপ্তির খবর জানিয়ে দেবো। পেমেন্ট যাচাইয়ের পর সাধারণত ৬ ঘণ্টার মধ্যে ডাউনলোড লিংক WhatsApp ও ইমেইল দুটোতেই যাবে (ইমেইল দিয়ে থাকলে)। না পেলে WhatsApp করুন।
+              অর্ডার হোয়াটসঅ্যাপেই হয়। পেমেন্ট যাচাইয়ের পর ডাউনলোড লিংক হোয়াটসঅ্যাপেই যাবে। না পেলে হোয়াটসঅ্যাপে জানান।
             </p>
           </div>
         </div>
@@ -142,7 +143,7 @@ export default function ContactPage() {
           </p>
           <div className="mt-8">
             <Link
-              href="/checkout"
+              href={ORDER_WHATSAPP_URL}
               className="inline-flex items-center justify-center gap-2 min-h-[52px] bg-emerald-deep text-white-pure font-bold px-8 py-4 rounded-xl shadow-luxe-md hover:bg-emerald-bright hover:shadow-luxe-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
             >
               সব ঠিক থাকলে ৳৩৬৯-এ অর্ডার করুন

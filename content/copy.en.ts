@@ -57,7 +57,7 @@ export const HOME_SECTIONS_EN = {
         href: "/book#sos",
       },
     ],
-    bookLine: "A 13-chapter book, 32 audio tracks and a PDF — read it or listen.",
+    bookLine: "A 13-chapter book, 35 audio tracks and a PDF — read it or listen.",
     bookCta: {
       label: "Read Free Preview & Listen →",
       href: "/book",
@@ -117,7 +117,7 @@ export const copyEn = {
   meta: {
     title: "Smoke-Free Path | 41-Day Step-by-Step Path",
     description:
-      "Book + 3 Apps + Audiobook & PDF. A 41-day step-by-step path with 13 chapters, 32 audio tracks, and 3 companion apps.",
+      "Book + 3 Apps + Audiobook & PDF. A 41-day step-by-step path with 13 chapters, 35 audio tracks, and 3 companion apps.",
   },
 
   homeSections: HOME_SECTIONS_EN,
@@ -191,7 +191,7 @@ export const copyEn = {
       "We unified Book + 3 Apps + Audiobook & PDF into one clear system:",
     pillars: [
       "1. Calm through breathing — when restless, Muhurto Breath slowly settles the mind",
-      "2. Inner shift — daily 3-6-9 writing and 32 Bengali audio tracks (369 Smoke-Free Path)",
+      "2. Inner shift — daily 3-6-9 writing and 35 Bengali audio tracks (369 Smoke-Free Path)",
       "3. Step-by-step road — a clear 41-day path, with SOS emergency help in Podokkhep when cravings surge",
     ],
     closing: "Everything works together, offline and distraction-free.",
@@ -282,7 +282,7 @@ export const copyEn = {
       "He couldn't.",
       "At 44 years old — lung cancer.",
       "He passed away three months before my younger sister's wedding.",
-      "I built this 41-day book, 32 audio tracks, and 3 companion apps in his memory.",
+      "I built this 41-day book, 35 audio tracks, and 3 companion apps in his memory.",
       "If it helps even one person reclaim their freedom, my father's memory finds peace.",
     ],
     signature: "— Shazol Islam",
@@ -306,7 +306,7 @@ export const copyEn = {
     benefits: [
       "✨ Only ৳369 for the first 1,800 people. Regular price ৳963.",
       "✨ One-time payment. Lifetime access. No subscription.",
-      "✨ 13 Chapters + Intro + Appendix, 32 Audio Tracks & Printable PDF",
+      "✨ 13 Chapters + Intro + Appendix, 35 Audio Tracks & Printable PDF",
       "✨ The 3 apps run on Android only. The book & audio also work on iPhone and computers.",
     ],
     quote: "Trade a few days of spending for a clear 41-day path.",

@@ -20,3 +20,23 @@ FROM_EMAIL = "Smoke-Free Path <onboarding@resend.dev>"
 # Secrets to configure AFTER first deploy:
 #   wrangler secret put RESEND_API_KEY
 #   wrangler secret put ORDER_EMAIL
+#
+# UddoktaPay পরীক্ষার পথ (চালু নয় — docs/uddoktapay-setup.md):
+#   wrangler secret put UDDOKTAPAY_API_KEY
+# তারপর [vars]-এ যোগ করুন (এখন বসানো হয়নি):
+#   UDDOKTAPAY_BASE_URL = "https://pay.example.com"
+#   SITE_URL = "https://smoke-free-path.pages.dev"
+
+# --- অর্ডার ব্যাকএন্ড (চালু নয় — docs/order-backend-setup.md) ---
+# চালুর সময় মন্তব্য তুলে আসল id বসাতে হবে:
+# [[kv_namespaces]]
+# binding = "ORDERS_KV"
+# id = "<KV namespace id>"
+#
+# [[r2_buckets]]
+# binding = "PACKAGE_BUCKET"
+# bucket_name = "<R2 bucket name>"
+#
+# [vars]-এ আরও: UDDOKTAPAY_BASE_URL, SITE_URL, DOWNLOAD_BASE_URL, PACKAGE_KEY
+# secret: UDDOKTAPAY_API_KEY, ADMIN_TOKEN, RESEND_API_KEY
+# ALLOW_MEMORY_STORE / MOCK_DELIVERY লাইভে কখনো নয় (শুধু পরীক্ষা)।

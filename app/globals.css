@@ -5,11 +5,11 @@
   /* =========================================================
    * Primary Brand Colors (preserved exactly)
    * ========================================================= */
-  --color-emerald-deep: #0B3D2E;
+  --color-emerald-deep: #093528;
   --color-gold-royal: #C9A227;
   --color-blue-serenity: #1E6091;
-  --color-white-pure: #FAFAF7;
-  --color-charcoal: #1A1A1A;
+  --color-white-pure: #FBF7EC;
+  --color-charcoal: #14201A;
 
   /* Accent Colors (preserved) */
   --color-red-alert: #B8342D;
@@ -29,13 +29,13 @@
   --color-emerald-mint: #34D399;    /* high-contrast emerald text/icons on dark */
   --color-gold-glow: #F5C947;       /* lighter gold for glow + highlights */
   --color-gold-soft: #EAB730;       /* between royal and glow */
-  --color-gold-bronze: #8A6408;     /* accessible antique gold on light/cream */
+  --color-gold-bronze: #7A5606;     /* accessible antique gold on light/cream */
   --color-cream-parchment: #F8F2E2; /* warm cream for reading surfaces */
   --color-cream-deep: #EEE4C9;      /* deeper cream for contrast */
   --color-ink-velvet: #0F1410;      /* near-black w/ emerald undertone */
-  --color-ink-muted: #4A524D;       /* accessible muted ink on light/cream */
-  --color-ink-on-dark: #F3EFE6;     /* primary warm ivory ink on dark */
-  --color-ink-on-dark-muted: #C8D1CC; /* accessible muted ink on dark */
+  --color-ink-muted: #3E4A42;       /* accessible muted ink on light/cream */
+  --color-ink-on-dark: #F7F1DF;     /* primary warm ivory ink on dark */
+  --color-ink-on-dark-muted: #D8E2D8; /* accessible muted ink on dark */
   --color-red-coral: #F87171;       /* accessible alert accent on dark */
   --color-whatsapp-accessible: #0F7A6E;
   --color-facebook-accessible: #1558B0;
@@ -59,11 +59,11 @@
 
 @theme inline {
   /* Brand Colors (preserved) */
-  --color-emerald-deep: #0B3D2E;
+  --color-emerald-deep: #093528;
   --color-gold-royal: #C9A227;
   --color-blue-serenity: #1E6091;
-  --color-white-pure: #FAFAF7;
-  --color-charcoal: #1A1A1A;
+  --color-white-pure: #FBF7EC;
+  --color-charcoal: #14201A;
   --color-red-alert: #B8342D;
   --color-orange-sunrise: #E07A3B;
   --color-mint-fresh: #6FB897;
@@ -76,18 +76,28 @@
   --color-emerald-mint: #34D399;
   --color-gold-glow: #F5C947;
   --color-gold-soft: #EAB730;
-  --color-gold-bronze: #8A6408;
+  --color-gold-bronze: #7A5606;
   --color-cream-parchment: #F8F2E2;
   --color-cream-deep: #EEE4C9;
   --color-ink-velvet: #0F1410;
-  --color-ink-muted: #4A524D;
-  --color-ink-on-dark: #F3EFE6;
-  --color-ink-on-dark-muted: #C8D1CC;
+  --color-ink-muted: #3E4A42;
+  --color-ink-on-dark: #F7F1DF;
+  --color-ink-on-dark-muted: #D8E2D8;
   --color-red-coral: #F87171;
   --color-whatsapp-accessible: #0F7A6E;
   --color-facebook-accessible: #1558B0;
   --color-bkash-accessible: #B80D58;
   --color-nagad-accessible: #C4161D;
+
+  /* পাঠযোগ্যতা — লেখা এক ধাপ বড়, লাইন-ব্যবধান বেশি (মোবাইল আগে) */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.65;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.75;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.85;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.8;
 
   /* Semantic colors */
   --color-background: var(--color-white-pure);
@@ -107,8 +117,8 @@
   body {
     background: var(--background);
     color: var(--foreground);
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 17px;
+    line-height: 1.8;
     font-family: var(--font-sans);
   }
 }
@@ -460,7 +470,7 @@
 /* =====================================================================
  * Audio narration — ambient styling  (preserved EXACTLY as-is)
  * Post-completion gentle glow on the pricing section.
- * Consumed by components/audio/AudioMount.tsx — DO NOT CHANGE.
+ * Consumed by the (removed) audio player — DO NOT CHANGE.
  * ===================================================================== */
 .sfp-audio-completion-highlight {
   position: relative;
@@ -665,4 +675,11 @@ hr {
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* পাঠযোগ্যতা — অনুচ্ছেদে শ্বাস, শিরোনামে ভারসাম্য */
+p { margin-block: 0.35em; }
+h1, h2 { letter-spacing: -0.01em; line-height: 1.25; }
+@media (max-width: 767px) {
+  body { font-size: 17px; line-height: 1.85; }
 }

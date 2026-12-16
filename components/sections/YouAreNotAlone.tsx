@@ -7,10 +7,11 @@ import { HOME_SECTIONS } from "@/content";
 import { WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
 import { EASE_LUXE, staggerContainer } from "@/lib/motion";
 
-// বাইরের container reveal আছে বলে ভেতরের stagger হালকা (ছোট y)
+// শুধু transform — opacity নয়। opacity দিয়ে শুরু করলে কার্ডের লেখা
+// হালকা ধূসর দেখাত, বিশেষ করে ধীর ফোনে/প্রিভিউতে (১৬ ডিসেম্বর)।
 const fadeUpSmall = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { y: 10 },
+  visible: { y: 0 },
 };
 
 // fallback লাইন — copy দল চূড়ান্ত করলে content থেকে আসবে
@@ -36,8 +37,8 @@ export function YouAreNotAlone() {
 
       <motion.div
         className="relative z-10 max-w-4xl mx-auto space-y-6"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 16 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.65, ease: EASE_LUXE }}
       >
@@ -60,7 +61,7 @@ export function YouAreNotAlone() {
               transition={{ duration: 0.65, ease: EASE_LUXE }}
               className="rounded-2xl bg-white-pure border border-emerald-deep/10 shadow-luxe-sm p-5 flex items-center justify-center text-center"
             >
-              <p className="text-base sm:text-lg text-charcoal/85 font-noto-bengali leading-[1.7]">
+              <p className="text-base sm:text-lg text-charcoal font-medium font-noto-bengali leading-[1.7]">
                 {thought}
               </p>
             </motion.div>
@@ -76,7 +77,7 @@ export function YouAreNotAlone() {
             </span>
           </p>
 
-          <p className="text-base text-charcoal/85 font-noto-bengali leading-[1.75] max-w-[60ch] mx-auto">
+          <p className="text-base text-charcoal font-medium font-noto-bengali leading-[1.75] max-w-[60ch] mx-auto">
             {youAreNotAlone.fatherTeaser}
           </p>
 

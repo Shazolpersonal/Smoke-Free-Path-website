@@ -47,10 +47,15 @@ export function Hero() {
     "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।",
   )}`;
 
-  /** ধাপে ধাপে ওঠা — হালকা, শুধু opacity/transform, ওজন বাড়ে না। */
+  /**
+   * ধাপে ধাপে ওঠা — শুধু transform, opacity নয়।
+   * লেখা/বোতাম প্রথম মুহূর্ত থেকেই দৃশ্যমান থাকবে: opacity 0 দিয়ে শুরু
+   * করলে ধীর ফোনে ভিডিওর নিচে বড় ফাঁকা সবুজ জায়গা দেখাত (১৬ ডিসেম্বর
+   * প্রিভিউতে ধরা পড়েছে)। নড়াচড়া থাকবে, অদৃশ্য হওয়া নয়।
+   */
   const rise = (delay: number) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
+    initial: reduceMotion ? false : { y: 14 },
+    animate: { y: 0 },
     transition: { duration: 0.7, delay, ease: EASE_LUXE },
   });
 
@@ -205,8 +210,8 @@ export function Hero() {
           {/* ভিডিও কার্ড — মোবাইলে শিরোনামের ঠিক নিচে, ডেস্কটপে ডান কলামে */}
           <motion.div
             className="order-2 mx-auto w-full max-w-[640px] lg:order-none lg:max-w-none"
-            initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={reduceMotion ? false : { y: 18, scale: 0.98 }}
+            animate={{ y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.25, ease: EASE_LUXE }}
           >
             <PromoVideo

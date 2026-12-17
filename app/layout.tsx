@@ -121,13 +121,12 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
           }}
         />
-        {process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN && (
-          <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={`{"token": "${process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN}"}`}
-          />
-        )}
+        {/* Cloudflare Web Analytics — সজলের নিজের হিসাবের ট্র্যাকার (১৭ ডিসেম্বর ২০২৬) */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "68a6865a62be487cad9bbb8693f2969a"}'
+        />
         {process.env.NEXT_PUBLIC_CLARITY_ID && (
           <script
             type="text/javascript"

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ArrowLeft, Headphones, FileText, Smartphone, ShieldCheck, Truck, RotateCcw } from "lucide-react";
+import { BookOpen, ArrowLeft, Headphones, FileText, Smartphone, ShieldCheck, RotateCcw } from "lucide-react";
 import { BookPreviewReader } from "@/components/book/BookPreviewReader";
 import { BOOK_PREVIEW_META } from "@/content";
 import { BUNDLE_PRICE } from "@/lib/config";
-import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL } from "@/lib/whatsapp";
+import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL, QUESTION_WHATSAPP_URL } from "@/lib/whatsapp";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"] as const;
 
@@ -32,10 +32,10 @@ export default function BookPage() {
   const bundlePriceBn = formatBnNumber(BUNDLE_PRICE);
 
   return (
-    <div className="relative bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,var(--color-cream-deep)_100%)] min-h-screen pt-28 md:pt-32 pb-20 px-4 sm:px-6 md:px-8">
+    <div className="relative bg-[linear-gradient(180deg,var(--color-cream-parchment)_0%,var(--color-cream-deep)_100%)] min-h-screen pt-24 md:pt-28 pb-20 px-4 sm:px-6 md:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Back link + Hero Strip */}
-        <div className="mb-8 flex flex-col gap-5">
+        <div className="mb-8 flex flex-col gap-3">
           <Link
             href="/"
             className="inline-flex items-center gap-2 min-h-[44px] py-1.5 text-emerald-deep hover:text-gold-bronze transition-colors font-noto-bengali font-semibold text-base self-start"
@@ -51,7 +51,7 @@ export default function BookPage() {
             />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
               <div className="max-w-3xl space-y-4">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white-pure/10 border border-gold-royal/40 text-gold-glow text-xs font-bold font-hind-siliguri">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white-pure/10 border border-gold-royal/40 text-gold-glow text-sm font-bold font-hind-siliguri">
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                   আপনার ফ্রি গাইড · কিনতে বাধ্য নন
                 </span>
@@ -67,7 +67,7 @@ export default function BookPage() {
                   প্যাকেজের সিদ্ধান্ত নিন — প্রিভিউ শেষে সব তথ্য পরিষ্কার করে দেওয়া আছে।
                 </p>
 
-                <div className="flex flex-wrap gap-2.5 pt-1 text-xs sm:text-sm font-noto-bengali text-gold-glow">
+                <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-noto-bengali text-gold-glow">
                   <span className="inline-flex items-center gap-2 bg-white-pure/10 border border-gold-royal/25 px-3.5 py-2 rounded-xl">
                     <Headphones className="w-4 h-4 flex-none" aria-hidden="true" />
                     ৫টি ফ্রি অডিও ট্র্যাক এখনই শুনুন
@@ -86,7 +86,7 @@ export default function BookPage() {
               <div className="flex-none flex flex-col sm:flex-row lg:flex-col gap-3">
                 <a
                   href="#free-guide-reader"
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base text-center font-noto-bengali hover:bg-gold-soft transition-colors shadow-lg luxe-cta-shimmer"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base text-center font-noto-bengali hover:bg-gold-soft transition-colors shadow-lg"
                 >
                   ফ্রি গাইড পড়া শুরু করুন ↓
                 </a>
@@ -100,6 +100,21 @@ export default function BookPage() {
             </div>
           </div>
         </div>
+
+        {/* ছোট জয় — পড়া শুরুর আগেই একটা শ্বাস */}
+        <section aria-label="ছোট জয়: শ্বাসের অনুশীলন" className="mb-8 rounded-3xl border border-gold-bronze/30 bg-cream-parchment p-5 sm:p-6">
+          <p className="font-hind-siliguri text-sm font-bold text-gold-bronze">আগে একটা ছোট জয়</p>
+          <h2 className="mt-1 font-hind-siliguri text-xl font-bold text-emerald-deep sm:text-2xl">টান উঠলে প্রথমে শ্বাস — ৪ · ৪ · ৫</h2>
+          <p className="mt-2 font-noto-bengali text-base leading-[1.7] text-ink-muted">
+            ৪ সেকেন্ড শ্বাস নিন, ৪ সেকেন্ড ধরে রাখুন, ৫ সেকেন্ডে ছাড়ুন। তিনবার করুন।
+            এটাই বইয়ের SOS শ্বাসের শুরু — ফ্রি গাইডে পুরো ৩ মিনিটের পথ আছে। তিনবার শেষ? এটাই আজকের ছোট জয়। অস্বস্তি লাগলে থামুন, স্বাভাবিক শ্বাস নিন।
+          </p>
+          <ol className="mt-4 flex flex-wrap gap-2 font-noto-bengali text-sm font-semibold text-emerald-deep">
+            <li className="rounded-full bg-white-pure/70 px-3 py-1.5">১ · শ্বাস</li>
+            <li className="rounded-full bg-white-pure/70 px-3 py-1.5">২ · ফ্রি পড়া ও শোনা</li>
+            <li className="rounded-full bg-white-pure/70 px-3 py-1.5">৩ · ভালো লাগলে অর্ডার</li>
+          </ol>
+        </section>
 
         {/* Full Interactive Reader */}
         <div id="free-guide-reader" className="scroll-mt-28">
@@ -134,7 +149,7 @@ export default function BookPage() {
           <ol className="mt-6 grid gap-3 font-noto-bengali text-base leading-[1.7] md:grid-cols-3">
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">১. WhatsApp-এ অর্ডার</strong>
-              <br />নিচের বোতামে চাপ দিলে তৈরি বার্তা যাবে।
+              <br />বোতামে চাপ দিলে WhatsApp খুলবে; তৈরি বার্তাটা পাঠালেই হবে।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে পেমেন্ট</strong>
@@ -156,7 +171,7 @@ export default function BookPage() {
               আপনার PIN বা OTP কখনো চাওয়া হবে না। কেউ চাইলে টাকা পাঠাবেন না।
             </p>
             <p className="flex gap-2">
-              <Truck className="mt-1 h-4 w-4 flex-none text-gold-glow" aria-hidden="true" />
+              <Smartphone className="mt-1 h-4 w-4 flex-none text-gold-glow" aria-hidden="true" />
               আজ প্রস্তুতি, পরের সকাল দিন ১ — নিজের গতিতে শুরু করুন।
             </p>
           </div>
@@ -169,9 +184,15 @@ export default function BookPage() {
           >
             WhatsApp-এ অর্ডার করুন — ৳{bundlePriceBn}
           </a>
-          <p className="mt-3 font-noto-bengali text-xs text-ink-on-dark-muted">
+          <p className="mt-4 font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
+            একবারের পেমেন্ট — মাসিক চার্জ নেই। ছাপানো বই/কুরিয়ার নয়; পুরো প্যাকেজ ডিজিটাল, WhatsApp-এই পাবেন।
+          </p>
+          <p className="mt-2 font-noto-bengali text-sm text-ink-on-dark-muted">
             বোতামে চাপ দিলেই টাকা কাটবে না — আগে WhatsApp-এ কথা হবে, তারপর আপনার সিদ্ধান্ত।
           </p>
+          <a href={QUESTION_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure">
+            কেনার আগে প্রশ্ন করুন →
+          </a>
         </section>
       </div>
     </div>

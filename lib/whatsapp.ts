@@ -17,10 +17,10 @@ export const ORDER_WHATSAPP_MESSAGE =
   "আসসালামু আলাইকুম। আমি ধোঁয়া-মুক্ত পথের সম্পূর্ণ প্যাকেজ (৳৩৬৯) নিতে চাই। পেমেন্টের নিয়মটা জানাবেন।";
 
 export const GIFT_WHATSAPP_MESSAGE =
-  "আসসালামু আলাইকুম, আমি প্রিয়জনের জন্য ধোঁয়া-মুক্ত পথ প্যাকেজটি উপহার দিতে চাই। দাম ৩৬৯ টাকা।";
+  "আসসালামু আলাইকুম। আমি প্রিয়জনের জন্য ধোঁয়া-মুক্ত পথের সম্পূর্ণ প্যাকেজটি (৳৩৬৯) উপহার দিতে চাই। পেমেন্টের নিয়মটা জানাবেন।";
 
 export const QUESTION_WHATSAPP_MESSAGE =
-  "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।";
+  "আসসালামু আলাইকুম। কেনার আগে ধোঁয়া-মুক্ত পথ সম্পর্কে একটা প্রশ্ন আছে।";
 
 export const ORDER_WHATSAPP_URL = waUrl(ORDER_WHATSAPP_MESSAGE);
 export const GIFT_WHATSAPP_URL = waUrl(GIFT_WHATSAPP_MESSAGE);

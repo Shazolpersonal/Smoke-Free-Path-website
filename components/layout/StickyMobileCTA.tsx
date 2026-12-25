@@ -119,7 +119,7 @@ export function StickyMobileCTA() {
   return (
     <>
       {/* পেজের শেষে জায়গা রাখা, যাতে বার ফুটারের লেখা ঢেকে না ফেলে */}
-      <div aria-hidden="true" className="h-[92px] lg:hidden" />
+      <div aria-hidden="true" className="h-[calc(108px+env(safe-area-inset-bottom))] lg:hidden" />
 
       <AnimatePresence>
         {visible && (
@@ -140,10 +140,10 @@ export function StickyMobileCTA() {
       >
         <div className="mx-3 mb-3 flex items-center justify-between gap-3 rounded-2xl border border-gold-royal/35 bg-emerald-abyss/95 px-4 py-3 shadow-[0_16px_40px_rgba(6,24,18,0.55)] backdrop-blur-md">
           <div className="min-w-0 leading-tight">
-            <p className="font-hind-siliguri text-xl font-bold tabular-nums text-gold-gradient">
+            <p className="font-hind-siliguri text-lg sm:text-xl font-bold tabular-nums text-gold-glow">
               {priceText}
             </p>
-            <p className="truncate font-noto-bengali text-xs text-ink-on-dark-muted">
+            <p className="truncate font-noto-bengali text-sm text-ink-on-dark-muted">
               {limitText}
             </p>
           </div>

@@ -52,7 +52,7 @@ export function Hero() {
   const rise = (delay: number) => ({
     initial: reduceMotion ? false : { y: 14 },
     animate: { y: 0 },
-    transition: { duration: 0.7, delay, ease: EASE_LUXE },
+    transition: { duration: 0.45, delay: Math.min(delay,0.15), ease: EASE_LUXE },
   });
 
   return (
@@ -62,24 +62,30 @@ export function Hero() {
       background={<LuxeBackground variant="hero" />}
       className="relative flex items-center overflow-hidden !py-0 scroll-mt-20"
     >
-      <div className="relative z-10 w-full pt-[5.25rem] md:pt-28 pb-10 md:pb-16">
-        <div className="flex flex-col gap-5 text-center lg:grid lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-10 lg:text-left">
+      <div className="relative z-10 w-full pt-[4.5rem] md:pt-28 pb-6 md:pb-16 md:pb-16">
+        <div className="flex flex-col gap-3 sm:gap-4 text-center lg:grid lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-10 lg:text-left">
           {/* বাম কলাম — মোবাইলে contents: ভেতরের অংশগুলো order অনুযায়ী
               ভিডিওর আগে-পরে বসে; ডেস্কটপে সাধারণ ব্লক। */}
           <div className="contents lg:block">
             <motion.div className="order-1" {...rise(0)}>
-              <p className="mb-3 font-hind-siliguri text-sm font-bold tracking-wide text-gold-glow sm:text-base">
+              <p className="mb-3 font-hind-siliguri text-sm font-bold tracking-normal text-gold-glow sm:text-base">
                 ফ্রি গাইড · কিনতে বাধ্য নন
               </p>
-              <h1 className="font-hind-siliguri text-[2rem] font-bold leading-[1.3] text-white-pure sm:text-5xl lg:text-[3.25rem] lg:leading-[1.25]">
+              <h1 className="font-hind-siliguri text-[1.85rem] font-bold leading-[1.28] text-white-pure sm:text-5xl lg:text-[3.25rem] lg:leading-[1.25]">
                 আগে ফ্রি গাইডটা দেখুন
               </h1>
               <p className="mt-3 font-noto-bengali text-base font-semibold text-gold-glow sm:text-lg">
                 নেশা ছাড়া যায়। পথটা জানলেই হয়।
               </p>
+              <span className="mx-auto mt-4 flex max-w-[16rem] items-center justify-between lg:mx-0">
+                <span className="sr-only">৪১ দিনের পথ</span>
+                {Array.from({ length: 41 }).map((_, i) => (
+                  <span key={i} aria-hidden="true" style={{ opacity: 0.3 + (0.7 * i) / 40 }} className={i === 40 ? "h-2 w-2 rounded-full bg-gold-glow" : "h-[3px] w-[3px] rounded-full bg-gold-glow"} />
+                ))}
+              </span>
               <motion.span
                 aria-hidden="true"
-                className="mx-auto mt-4 block h-[3px] w-24 origin-center rounded-full bg-[linear-gradient(90deg,transparent,var(--color-gold-glow),transparent)] lg:hidden"
+                className="hidden"
                 initial={reduceMotion ? false : { scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
                 transition={{ duration: 0.9, delay: 0.35, ease: EASE_LUXE }}
@@ -119,7 +125,7 @@ export function Hero() {
 
             {/* ফ্রি গাইড প্রধান, অর্ডার দ্বিতীয় — দাম স্পষ্ট, চাপের ভাষা নেই */}
             <motion.div
-              className="order-3 rounded-3xl border border-gold-glow/25 bg-white-pure/[0.06] p-4 shadow-[0_20px_44px_rgba(6,24,18,0.5)] backdrop-blur-md lg:mt-2 lg:max-w-[34rem]"
+              className="order-3 rounded-3xl border border-gold-glow/30 bg-emerald-abyss/55 p-4 ring-1 ring-white-pure/10 shadow-[0_20px_44px_rgba(6,24,18,0.5)] backdrop-blur-md lg:mt-2 lg:max-w-[34rem]"
               {...rise(0.6)}
             >
               <CTAButton
@@ -134,7 +140,7 @@ export function Hero() {
               <p className="mt-3 text-center font-noto-bengali text-sm font-semibold text-ink-on-dark lg:text-left">
                 প্রিভিউ সম্পূর্ণ ফ্রি · সম্পূর্ণ প্যাকেজ ৳৩৬৯
               </p>
-              <p className="mt-1 text-center font-noto-bengali text-xs text-ink-on-dark-muted lg:text-left">
+              <p className="mt-1 text-center font-noto-bengali text-sm text-ink-on-dark-muted lg:text-left">
                 বই · ৩৫টি অডিও · ৩টি অ্যাপ · আজ প্রস্তুতি, পরের সকাল দিন ১
               </p>
               <a
@@ -145,7 +151,7 @@ export function Hero() {
               >
                 WhatsApp-এ অর্ডার করুন — ৳৩৬৯
               </a>
-              <p className="mt-3 text-center font-noto-bengali text-xs leading-[1.65] text-ink-on-dark-muted lg:text-left">
+              <p className="mt-3 text-center font-noto-bengali text-sm leading-[1.65] text-ink-on-dark-muted lg:text-left">
                 বিকাশ/নগদে পেমেন্ট · যাচাইয়ের পর WhatsApp-এই ডেলিভারি · পুরো ৪১ দিন মেনে চলেও কাজ না হলে ফেরতের আশ্বাস
               </p>
             </motion.div>
@@ -178,7 +184,7 @@ export function Hero() {
               {MOBILE_CHIPS.map((chip) => (
                 <li
                   key={chip}
-                  className="rounded-full border border-white-pure/15 bg-white-pure/[0.04] px-3 py-1.5 font-noto-bengali text-xs text-ink-on-dark-muted"
+                  className="rounded-full border border-white-pure/15 bg-white-pure/[0.04] px-3 py-1.5 font-noto-bengali text-sm text-ink-on-dark-muted"
                 >
                   {chip}
                 </li>
@@ -191,13 +197,13 @@ export function Hero() {
             className="order-4 mx-auto w-full max-w-[640px] lg:order-none lg:max-w-none"
             initial={reduceMotion ? false : { y: 18, scale: 0.98 }}
             animate={{ y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: EASE_LUXE }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE_LUXE }}
           >
             <PromoVideo
               src={HERO_VIDEO_SRC}
               poster={HERO_VIDEO_POSTER}
               label="ধোঁয়া-মুক্ত পথ — মূল পরিচিতি ভিডিও"
-              badge="▶ ৬৫ সেকেন্ডে পুরো পথটা দেখুন"
+              badge="▶ প্রায় ১ মিনিটে পুরো পথটা দেখুন"
               width={1280}
               height={720}
               showPlayButton

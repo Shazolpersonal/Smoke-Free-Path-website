@@ -76,7 +76,7 @@ export const HOME_SECTIONS_EN = {
   },
   priceAndPromise: {
     heading: "Price & Promise",
-    priceLine: "৳963 → ৳369. For the first 1,800 people.",
+    priceLine: "৳369, one-time.",
     // Order: one day's hidden cost first, then month/year, then one-time ৳369.
     // (The component renders annualCostLine before hiddenCostLine, so text follows that order.)
     annualCostLine:
@@ -101,7 +101,7 @@ export const HOME_SECTIONS_EN = {
   },
   finalCta: {
     heading: "Not another ‘tomorrow’.\nLet it begin tonight.",
-    priceLine: "৳963 → ৳369 · For the first 1,800 people",
+    priceLine: "৳369 · one-time",
     primaryCta: {
       label: "Start Today — ৳369",
       href: "/checkout",
@@ -130,10 +130,10 @@ export const copyEn = {
     primaryCta: HOME_SECTIONS_EN.hero.primaryCta.label,
     secondaryCta: HOME_SECTIONS_EN.hero.secondaryCta.label,
     belowCta: "One-time payment. Lifetime access.",
-    priceOriginal: "৳963",
+    priceOriginal: "",
     priceDiscount: "৳369",
-    priceDiscountPercent: "62% Off",
-    priceLabel: "Only ৳369 for the first 1,800 people. Regular price ৳963.",
+    priceDiscountPercent: "",
+    priceLabel: "Only ৳369, one-time.",
   },
 
   painMirror: {
@@ -304,7 +304,7 @@ export const copyEn = {
     divider: "─────────────────────────",
     appPriceHeading: "Book + 3 Apps + Audiobook & PDF Bundle:",
     benefits: [
-      "✨ Only ৳369 for the first 1,800 people. Regular price ৳963.",
+      "✨ Only ৳369, one-time.",
       "✨ One-time payment. Lifetime access. No subscription.",
       "✨ 13 Chapters + Intro + Appendix, 35 Audio Tracks & Printable PDF",
       "✨ The 3 apps run on Android only. The book & audio also work on iPhone and computers.",
@@ -339,10 +339,10 @@ export const copyEn = {
 
   finalCta: {
     heading: HOME_SECTIONS_EN.finalCta.heading,
-    body: "Only ৳369 for the first 1,800 people (regular price ৳963). One-time payment. Lifetime access.",
+    body: "Only ৳369. One-time payment. Lifetime access.",
     primaryCta: HOME_SECTIONS_EN.finalCta.primaryCta.label,
     secondaryCta: HOME_SECTIONS_EN.finalCta.secondaryCta.label,
-    microtext: "৳963 → ৳369 · First 1,800 customers · Lifetime Access",
+    microtext: "৳369 · One-time · Lifetime Access",
     deliveryNote:
       "After payment is matched, delivery usually arrives within 6 hours by both email and WhatsApp. Shazol Islam will personally confirm on WhatsApp.",
     whatsappLine: HOME_SECTIONS_EN.hero.whatsappLine,

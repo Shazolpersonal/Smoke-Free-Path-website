@@ -1,11 +1,6 @@
-import {
-  BKASH_NUMBER,
-  NAGAD_NUMBER,
-  PAYMENT_ACCOUNT_NAME,
-  formatBdPhoneDisplay,
-} from "@/lib/config";
+import { PAYMENT_ACCOUNT_NAME } from "@/lib/config";
 import { giftWhatsAppUrl, orderWhatsAppUrl } from "@/lib/whatsapp";
-import { CopyNumberButton } from "@/components/ui/CopyNumberButton";
+import { PaymentNumbers } from "@/components/commerce/PaymentNumbers";
 
 /**
  * হোয়াটসঅ্যাপ অর্ডার পেজ (সজলের সিদ্ধান্ত, ১৫ ডিসেম্বর ২০২৬):
@@ -107,27 +102,11 @@ export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
               চার্জসহ মোট আপনার অ্যাপেই দেখাবে, পাঠানোর আগে মিলিয়ে নিন।
               অ্যাকাউন্টের নাম: <strong>{PAYMENT_ACCOUNT_NAME}</strong>
             </p>
-            <div className="space-y-3">
-              {[
-                { label: "বিকাশ (bKash)", number: BKASH_NUMBER },
-                { label: "নগদ (Nagad)", number: NAGAD_NUMBER },
-              ].map((p) => (
-                <div
-                  key={p.label}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white-pure border border-emerald-deep/15 px-4 py-3"
-                >
-                  <span className="font-noto-bengali text-charcoal">
-                    {p.label}:{" "}
-                    <strong className="font-hind-siliguri text-lg">
-                      {formatBdPhoneDisplay(p.number)}
-                    </strong>
-                  </span>
-                  <CopyNumberButton number={p.number} />
-                </div>
-              ))}
-            </div>
+            <PaymentNumbers />
             <p className="mt-4 text-sm text-charcoal/80 font-noto-bengali leading-relaxed">
               ভুল নম্বরে পাঠাবেন না — নম্বর ও নাম দুটোই মিলিয়ে তারপর পাঠান।
+              টাকা পাঠানোর পর শুধু লেনদেনের নম্বরটি WhatsApp-এ লিখে পাঠান:{" "}
+              <strong>পেমেন্ট করেছি। মাধ্যম: বিকাশ/নগদ। TrxID: ______। সময়: ______।</strong>
             </p>
           </div>
 

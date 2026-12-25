@@ -10,6 +10,7 @@ import {
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
 import { questionWhatsAppUrl } from "@/lib/whatsapp";
+import { PaymentNumbers } from "@/components/commerce/PaymentNumbers";
 
 /**
  * PriceAndPromise — streamlined Section 5.
@@ -76,9 +77,17 @@ export function PriceAndPromise() {
 
             <ol className="space-y-2 border-t border-white-pure/10 pt-4 font-noto-bengali text-[15px] leading-[1.7] text-ink-on-dark">
               <li><strong className="font-hind-siliguri text-gold-glow">১. WhatsApp-এ বার্তা দিন</strong> — কিনতে হবে না, আগে কথা হবে।</li>
-              <li><strong className="font-hind-siliguri text-gold-glow">২. নিশ্চিত হয়ে বিকাশ/নগদে ৳৩৬৯</strong> — নম্বর ও নাম WhatsApp-এই দেওয়া হবে, পাঠানোর আগে নাম সজল ইসলাম মিলিয়ে নিন।</li>
+              <li><strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে ৳৩৬৯ পাঠান</strong> — পেমেন্ট নম্বর নিচেই দেওয়া আছে। পাঠানোর আগে অ্যাকাউন্টের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন। WhatsApp নম্বরে টাকা পাঠাবেন না।</li>
               <li><strong className="font-hind-siliguri text-gold-glow">৩. প্যাকেজ WhatsApp-এ</strong> — সকাল ৯টা–রাত ১১টায় যাচাইয়ের পর সাধারণত ১ ঘণ্টায়। রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।</li>
             </ol>
+
+            <PaymentNumbers dark />
+            <p className="font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
+              পাঠাবেন ৳৩৬৯। Send Money চার্জ থাকলে আলাদা — মোটটা আপনার
+              অ্যাপেই দেখাবে। ফেরতে চার্জসহ পুরো টাকা ফেরত। টাকা পাঠানোর পর
+              শুধু লেনদেনের নম্বরটি WhatsApp-এ লিখে পাঠান:{" "}
+              <strong>পেমেন্ট করেছি। মাধ্যম: বিকাশ/নগদ। TrxID: ______। সময়: ______।</strong>
+            </p>
 
             <div className="flex pt-2">
               <CTAButton

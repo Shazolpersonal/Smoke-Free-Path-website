@@ -5,6 +5,7 @@ import { BookPreviewReader } from "@/components/book/BookPreviewReader";
 import { BOOK_PREVIEW_META } from "@/content";
 import { BUNDLE_PRICE } from "@/lib/config";
 import { orderWhatsAppUrl, giftWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
+import { PaymentNumbers } from "@/components/commerce/PaymentNumbers";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"] as const;
 
@@ -178,14 +179,24 @@ export default function BookPage() {
               <br />তৈরি বার্তাটা পাঠালেই হবে।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
-              <strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে পেমেন্ট</strong>
-              <br />নম্বর ও নাম WhatsApp-এই দেওয়া হবে; পাঠানোর আগে হিসাবের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন।
+              <strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে ৳৩৬৯ পাঠান</strong>
+              <br />পেমেন্ট নম্বর নিচেই দেওয়া আছে; পাঠানোর আগে হিসাবের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন। WhatsApp নম্বরে টাকা নয়।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">৩. WhatsApp-এ ডেলিভারি</strong>
               <br />সকাল ৯টা–রাত ১১টায় যাচাইয়ের পর ১ ঘণ্টায়।
             </li>
           </ol>
+
+          <div className="mt-6">
+            <PaymentNumbers dark />
+            <p className="mt-3 font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
+              পাঠাবেন ৳৩৬৯। Send Money চার্জ থাকলে আলাদা — মোটটা আপনার
+              অ্যাপেই দেখাবে। ফেরতে চার্জসহ পুরো টাকা ফেরত। টাকা পাঠানোর পর
+              শুধু লেনদেনের নম্বরটি WhatsApp-এ লিখে পাঠান:{" "}
+              <strong>পেমেন্ট করেছি। মাধ্যম: বিকাশ/নগদ। TrxID: ______। সময়: ______।</strong>
+            </p>
+          </div>
 
           <div className="mt-6 grid gap-3 font-noto-bengali text-sm leading-[1.7] sm:grid-cols-3">
             <p className="flex gap-2">

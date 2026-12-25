@@ -40,9 +40,10 @@ export function StickyMobileCTA() {
     hideZoneVisible: boolean;
   }>({ path: "", pastHero: false, hideZoneVisible: false });
 
+  const [bookScrolled, setBookScrolled] = useState(false);
+
   useEffect(() => {
     const hero = document.getElementById("hero");
-    if (!hero) return;
 
     const heroObserver = new IntersectionObserver(
       (entries) => {
@@ -58,10 +59,15 @@ export function StickyMobileCTA() {
       },
       { threshold: 0 },
     );
-    heroObserver.observe(hero);
+    if (hero) heroObserver.observe(hero);
+
+    // /book/-এ পড়া শুরুর আগে বার নয় — কিছুটা স্ক্রলের পর আসবে।
+    const onScroll = () => setBookScrolled(window.scrollY > 500);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     // দাম / শেষ CTA অংশ দেখা গেলে বার লুকানো — সেখানে নিজের বাটনই আছে।
-    const hideZones = ["price-comparison", "final-cta"]
+    const hideZones = ["price-comparison", "final-cta", "order-card"]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const visibleZones = new Set<string>();
@@ -85,16 +91,19 @@ export function StickyMobileCTA() {
     return () => {
       heroObserver.disconnect();
       zoneObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
     };
   }, [pathname]);
 
-  const isHome = (pathname.replace(/\/+$/, "") || "/") === "/";
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const isHome = cleanPath === "/";
+  const isBook = cleanPath === "/book";
   const current = barState.path === pathname ? barState : null;
   const visible =
     (!isHome || (current?.pastHero ?? false)) &&
+    (!isBook || bookScrolled) &&
     !(current?.hideZoneVisible ?? false);
 
-  const cleanPath = pathname.replace(/\/+$/, "") || "/";
   if (
     cleanPath === "/checkout" ||
     cleanPath.startsWith("/checkout/") ||
@@ -105,7 +114,7 @@ export function StickyMobileCTA() {
   }
 
   const priceText = `৳${toBn(pricing.launch)}`;
-  const limitText = "পরে দাম বাড়তে পারে";
+  const limitText = isBook ? "প্রিভিউ ফ্রি · সম্পূর্ণ প্যাকেজ" : "সম্পূর্ণ প্যাকেজ · একবারই";
 
   return (
     <>
@@ -139,12 +148,20 @@ export function StickyMobileCTA() {
             </p>
           </div>
 
+          {isHome && (
+            <Link
+              href="/book/"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-gold-royal/60 px-4 py-3 font-hind-siliguri text-sm font-bold text-gold-glow transition-colors hover:bg-gold-royal/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal"
+            >
+              ফ্রি গাইড
+            </Link>
+          )}
           <Link
             href={ORDER_WHATSAPP_URL}
             aria-label={`${priceText} দিয়ে অর্ডার করুন`}
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-gold-royal/60 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_55%,var(--color-gold-soft)_100%)] px-6 py-3 font-hind-siliguri text-base font-bold text-charcoal shadow-gold-glow-soft transition-transform duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
           >
-            অর্ডার করুন
+            {isBook ? "WhatsApp অর্ডার" : "অর্ডার করুন"}
           </Link>
         </div>
       </motion.div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ArrowLeft, Headphones, FileText, Smartphone, ShieldCheck, RotateCcw } from "lucide-react";
+import { BookOpen, ArrowLeft, Headphones, Smartphone, ShieldCheck, RotateCcw } from "lucide-react";
 import { BookPreviewReader } from "@/components/book/BookPreviewReader";
 import { BOOK_PREVIEW_META } from "@/content";
 import { BUNDLE_PRICE } from "@/lib/config";
@@ -38,7 +38,7 @@ export default function BookPage() {
         <div className="mb-8 flex flex-col gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 min-h-[44px] py-1.5 text-emerald-deep hover:text-gold-bronze transition-colors font-noto-bengali font-semibold text-base self-start"
+            className="inline-flex items-center gap-2 min-h-[44px] py-1.5 text-emerald-deep hover:text-gold-bronze transition-colors font-noto-bengali text-[17px] self-start"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>মূল পেজে ফিরে যান</span>
@@ -49,52 +49,59 @@ export default function BookPage() {
               aria-hidden="true"
               className="absolute inset-0 luxe-noise pointer-events-none"
             />
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
+            <div className="relative z-10 space-y-6">
               <div className="max-w-3xl space-y-4">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white-pure/10 border border-gold-royal/40 text-gold-glow text-sm font-bold font-hind-siliguri">
-                  <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+                  <BookOpen className="w-4 h-4" aria-hidden="true" />
                   আপনার ফ্রি গাইড · কিনতে বাধ্য নন
                 </span>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-hind-siliguri leading-[1.28] text-ink-on-dark">
+                <h1 className="text-3xl sm:text-4xl font-bold font-hind-siliguri leading-[1.3] text-ink-on-dark">
                   আপনার ফ্রি গাইড
                 </h1>
-                <p className="font-hind-siliguri text-lg font-semibold text-gold-glow">
+                <p className="font-hind-siliguri text-lg text-gold-glow leading-[1.6]">
                   {BOOK_PREVIEW_META.title} — {BOOK_PREVIEW_META.subtitle}
                 </p>
-                <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.78] max-w-[66ch]">
-                  এখানে যা ফ্রি পাচ্ছেন: বইয়ের পরিচিতি, অধ্যায় ১ থেকে ৩, ৩ মিনিটের জরুরি SOS গাইড
-                  এবং ৫টি বাংলা অডিও। টাকা বা লগইন লাগবে না। পড়ে-শুনে ভালো লাগলে তবেই সম্পূর্ণ
-                  প্যাকেজের সিদ্ধান্ত নিন — প্রিভিউ শেষে সব তথ্য পরিষ্কার করে দেওয়া আছে।
-                </p>
-
-                <div className="flex flex-wrap gap-2.5 pt-1 text-sm font-noto-bengali text-gold-glow">
-                  <span className="inline-flex items-center gap-2 bg-white-pure/10 border border-gold-royal/25 px-3.5 py-2 rounded-xl">
-                    <Headphones className="w-4 h-4 flex-none" aria-hidden="true" />
-                    ৫টি ফ্রি অডিও ট্র্যাক এখনই শুনুন
-                  </span>
-                  <span className="inline-flex items-center gap-2 bg-white-pure/10 border border-gold-royal/25 px-3.5 py-2 rounded-xl">
-                    <FileText className="w-4 h-4 flex-none" aria-hidden="true" />
-                    পূর্ণ বান্ডেলে প্রিন্টেবল PDF ও ৪১-দিনের ডায়েরি
-                  </span>
-                  <span className="inline-flex items-center gap-2 bg-white-pure/10 border border-gold-royal/25 px-3.5 py-2 rounded-xl">
-                    <Smartphone className="w-4 h-4 flex-none" aria-hidden="true" />
-                    বই ও অডিও Android, iPhone ও PC-তে অফলাইনে চলে
-                  </span>
+                {/* ৩ লাইন ভূমিকা — কতটুকু ফ্রি, টাকা/লগইন নয় */}
+                <div className="space-y-2 text-[17px] md:text-lg text-ink-on-dark font-noto-bengali leading-[1.75]">
+                  <p>বইয়ের পরিচিতি, অধ্যায় ১–৩ আর ৩ মিনিটের SOS গাইড — পুরোটাই ফ্রি।</p>
+                  <p>সাথে ৫টি বাংলা অডিও এখনই শুনতে পারবেন।</p>
+                  <p>টাকা লাগবে না, লগইনও নয়। ভালো লাগলে তবেই সম্পূর্ণ প্যাকেজের সিদ্ধান্ত নিন।</p>
                 </div>
+                <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-[1.7]">
+                  বই ও অডিও সব ফোনে চলবে; অ্যাপ ৩টি শুধু Android-এ।
+                </p>
               </div>
 
-              <div className="flex-none flex flex-col sm:flex-row lg:flex-col gap-3">
+              {/* বড় ও স্পষ্ট অডিও — চাপ দিলেই প্রথম ফ্রি অডিও বাজবে */}
+              <div className="max-w-xl space-y-2.5">
+                <p className="flex items-center gap-2 font-hind-siliguri text-lg font-bold text-gold-glow">
+                  <Headphones className="w-6 h-6 flex-none" aria-hidden="true" />
+                  অডিও শুনুন — ফ্রি
+                </p>
+                <audio
+                  controls
+                  preload="none"
+                  src="/audio/book-preview/ch_00.mp3"
+                  aria-label="প্রথম ফ্রি অডিও: শুরুর কথা, গল্প ও জরুরি সতর্কতা"
+                  className="h-14 w-full rounded-xl bg-gold-royal shadow-lg"
+                />
+                <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-[1.7]">
+                  প্রথম অডিও: শুরুর কথা, গল্প ও জরুরি সতর্কতা। বাকি ৪টি অডিও নিচের গাইডে অধ্যায় ধরে আছে।
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href="#free-guide-reader"
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base text-center font-noto-bengali hover:bg-gold-soft transition-colors shadow-lg"
+                  className="inline-flex items-center justify-center min-h-[60px] px-8 py-4 rounded-xl border-2 border-gold-royal/60 text-gold-glow font-bold text-lg text-center font-hind-siliguri hover:bg-white-pure/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow"
                 >
-                  ফ্রি গাইড পড়া শুরু করুন ↓
+                  পড়া শুরু করুন ↓
                 </a>
                 <Link
                   href={GIFT_WHATSAPP_URL}
-                  className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-xl border border-gold-royal/55 text-gold-glow font-bold text-center text-sm sm:text-base font-noto-bengali hover:bg-white-pure/10 transition-colors"
+                  className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 text-gold-glow font-hind-siliguri text-[15px] underline underline-offset-4 hover:text-white-pure transition-colors"
                 >
-                  প্রিয়জনকে উপহার দিন
+                  প্রিয়জনকে উপহার দিন
                 </Link>
               </div>
             </div>

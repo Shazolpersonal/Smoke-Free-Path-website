@@ -14,6 +14,7 @@ import { EASE_LUXE } from "@/lib/motion";
  * PriceAndPromise — streamlined Section 5.
  * Keeps `id="price-comparison"` so AudioMount.tsx scroll & completion highlight work.
  * Static price display (zero count-up animation).
+ * ৳৩৬৯ এই অংশে একবারই বড় করে; বিস্তারিত হিসাব <details> ভাঁজে।
  */
 export function PriceAndPromise() {
   const { priceAndPromise } = HOME_SECTIONS;
@@ -32,24 +33,32 @@ export function PriceAndPromise() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.65, ease: EASE_LUXE }}
       >
-        <h2 className="text-[1.75rem] sm:text-3xl md:text-4xl font-bold text-center mb-6 font-hind-siliguri text-white-pure leading-[1.4] sm:leading-[1.28]">
+        <h2 className="text-[1.75rem] sm:text-3xl md:text-4xl font-bold text-left mb-6 font-hind-siliguri text-white-pure leading-[1.4] sm:leading-[1.28]">
           {priceAndPromise.heading}
         </h2>
 
-        <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl text-center border border-gold-royal/20 bg-[linear-gradient(135deg,rgba(212,160,23,0.10)_0%,rgba(15,81,50,0.22)_55%,rgba(212,160,23,0.08)_100%)] shadow-[0_24px_48px_rgba(6,24,18,0.5)]">
+        <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl text-left border border-gold-royal/20 bg-[linear-gradient(135deg,rgba(212,160,23,0.10)_0%,rgba(15,81,50,0.22)_55%,rgba(212,160,23,0.08)_100%)] shadow-[0_24px_48px_rgba(6,24,18,0.5)]">
           <div className="relative z-10 space-y-4">
-            <p className="text-[2rem] sm:text-3xl font-bold text-gold-gradient font-hind-siliguri tabular-nums leading-[1.35]">
+            <p className="text-[2rem] sm:text-4xl font-bold text-gold-gradient font-hind-siliguri tabular-nums leading-[1.35]">
               {priceAndPromise.priceLine}
             </p>
 
-            <div className="space-y-2 text-base text-ink-on-dark font-noto-bengali leading-[1.7] max-w-[58ch] mx-auto">
+            <div className="space-y-2 text-[17px] text-ink-on-dark font-noto-bengali leading-[1.7] max-w-[58ch]">
               <p>{priceAndPromise.annualCostLine}</p>
-              <p className="text-ink-on-dark-muted">
-                {priceAndPromise.hiddenCostLine}
-              </p>
+              <details className="text-sm text-ink-on-dark-muted">
+                <summary className="min-h-[44px] flex items-center cursor-pointer font-semibold text-gold-glow font-hind-siliguri">
+                  {priceAndPromise.hiddenCostSummary}
+                </summary>
+                <ul className="list-disc pl-5 space-y-1 pb-1">
+                  {priceAndPromise.hiddenCostSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
+                <p>{priceAndPromise.hiddenCostLine}</p>
+              </details>
             </div>
 
-            <div className="pt-4 border-t border-white-pure/10 space-y-2 text-base font-noto-bengali leading-[1.7]">
+            <div className="pt-4 border-t border-white-pure/10 space-y-2 text-[17px] font-noto-bengali leading-[1.7]">
               <p className="text-ink-on-dark">
                 {priceAndPromise.refundLine}{" "}
                 <Link
@@ -59,12 +68,12 @@ export function PriceAndPromise() {
                   {priceAndPromise.refundLink.label}
                 </Link>
               </p>
-              <p className="text-sm sm:text-base text-gold-glow/90">
+              <p className="text-[17px] text-gold-glow/90">
                 {priceAndPromise.deliveryLine}
               </p>
             </div>
 
-            <div className="flex justify-center pt-2">
+            <div className="flex pt-2">
               <CTAButton
                 variant="luxe"
                 href={HOME_SECTIONS.hero.primaryCta.href}
@@ -72,7 +81,7 @@ export function PriceAndPromise() {
                 noShimmer
                 className="w-full sm:w-auto"
               >
-                {HOME_SECTIONS.hero.primaryCta.label}
+                {priceAndPromise.orderCtaLabel}
               </CTAButton>
             </div>
           </div>

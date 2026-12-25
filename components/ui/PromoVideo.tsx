@@ -84,7 +84,7 @@ export function PromoVideo({
         ref={videoRef}
         src={src}
         poster={poster}
-        controls
+        controls={started}
         preload="none"
         playsInline
         width={width}
@@ -94,7 +94,7 @@ export function PromoVideo({
         className={videoClassName}
       />
       {badge && !started && (
-        <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-emerald-abyss/85 px-3 py-1 font-hind-siliguri text-xs font-bold text-gold-glow backdrop-blur-sm">
+        <span className="pointer-events-none absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-full bg-emerald-abyss/85 px-3 py-1.5 font-hind-siliguri text-sm font-medium text-gold-glow backdrop-blur-sm">
           {badge}
         </span>
       )}

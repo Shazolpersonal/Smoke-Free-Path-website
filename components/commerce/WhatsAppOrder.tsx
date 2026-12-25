@@ -47,7 +47,7 @@ export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
           </h1>
           <p className="text-base md:text-lg text-ink-on-dark-muted font-noto-bengali leading-relaxed max-w-xl mx-auto">
             ৩টি অ্যাপ, ৪১ দিনের ইন্টারঅ্যাক্টিভ বই, অডিওবুক (৩৫টি অডিও) ও PDF —
-            একত্রে এখন ৩৬৯ টাকা। পরে দাম বাড়তে পারে।
+            একত্রে একবারই ৩৬৯ টাকা।
           </p>
           <p className="mt-3 text-sm text-ink-on-dark-muted font-noto-bengali">
             অ্যাপ ৩টি শুধু Android-এ চলে। বই ও অডিও iPhone ও কম্পিউটারেও চলবে।

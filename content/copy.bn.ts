@@ -84,7 +84,7 @@ export const HOME_SECTIONS = {
   },
   priceAndPromise: {
     heading: "দাম ও প্রতিশ্রুতি",
-    priceLine: "এখন ৩৬৯ টাকা। পরে দাম বাড়তে পারে।",
+    priceLine: "একবারই ৩৬৯ টাকা।",
     // ক্রম: আগে দিনের লুকানো খরচ, তারপর মাস/বছরের হিসাব, শেষে একবার ৳৩৬৯।
     // (কম্পোনেন্ট annualCostLine আগে ও hiddenCostLine পরে দেখায়, তাই লেখা সেই ক্রমে সাজানো।)
     annualCostLine:
@@ -109,7 +109,7 @@ export const HOME_SECTIONS = {
   },
   finalCta: {
     heading: "আরেকটা ‘আগামীকাল’ নয়।\nআজ রাত থেকেই শুরু হোক।",
-    priceLine: "এখন ৩৬৯ টাকা · পরে দাম বাড়তে পারে",
+    priceLine: "একবারই ৩৬৯ টাকা",
     primaryCta: {
       label: "আজই শুরু করুন — ৳৩৬৯",
       href: ORDER_WHATSAPP_URL,
@@ -171,8 +171,8 @@ export const copyBn = {
     priceOriginal: "",
     priceDiscount: "৳৩৬৯",
     priceDiscountPercent: "",
-    priceLabel: "এখন ৩৬৯ টাকা। পরে দাম বাড়তে পারে।",
-    offerLine: "এখন ৩৬৯ টাকা। পরে দাম বাড়তে পারে।",
+    priceLabel: "একবারই ৩৬৯ টাকা।",
+    offerLine: "একবারই ৩৬৯ টাকা।",
     offerSubline: "একবার পেমেন্ট। সারাজীবনের অ্যাক্সেস।",
   },
 
@@ -368,7 +368,7 @@ export const copyBn = {
     divider: "─────────────────────────",
     appPriceHeading: "বই + ৩টি অ্যাপ + অডিওবুক ও PDF বান্ডেলের দাম:",
     benefits: [
-      "✨ এখন ৩৬৯ টাকা। পরে দাম বাড়তে পারে।",
+      "✨ একবারই ৩৬৯ টাকা।",
       "✨ একবার পেমেন্ট। সারাজীবনের অ্যাক্সেস। কোনো সাবস্ক্রিপশন নেই।",
       "✨ ১৩টি অধ্যায় + পরিচিতি + পরিশিষ্ট ও ৩৫টি বাংলা অডিও + প্রিন্টেবল PDF",
       "✨ অ্যাপ ৩টি শুধু Android-এ চলে। বই ও অডিও iPhone ও কম্পিউটারেও চলে।",
@@ -406,11 +406,11 @@ export const copyBn = {
 
   finalCta: {
     heading: HOME_SECTIONS.finalCta.heading,
-    body: "এখন ৩৬৯ টাকা · পরে দাম বাড়তে পারে। একবার পেমেন্ট। সারাজীবনের অ্যাক্সেস।",
+    body: "একবারই ৩৬৯ টাকা। একবার পেমেন্ট। সারাজীবনের অ্যাক্সেস।",
     primaryCta: HOME_SECTIONS.finalCta.primaryCta.label,
     secondaryCta: HOME_SECTIONS.finalCta.secondaryCta.label,
     microtext:
-      "এখন ৩৬৯ টাকা · পরে দাম বাড়তে পারে · সারাজীবনের অ্যাক্সেস",
+      "একবারই ৩৬৯ টাকা · সারাজীবনের অ্যাক্সেস",
     deliveryNote:
       "হোয়াটসঅ্যাপে অর্ডার করে টাকা পাঠিয়ে স্ক্রিনশট বা লেনদেনের নম্বর পাঠান — পেমেন্ট মিলিয়ে দেখার পর লিংক হোয়াটসঅ্যাপেই পৌঁছাবে।",
     whatsappLine: HOME_SECTIONS.hero.whatsappLine,

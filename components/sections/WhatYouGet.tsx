@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { LuxeBackground, SectionWrapper } from "@/components/ui";
 import { PromoVideo } from "@/components/ui/PromoVideo";
@@ -110,6 +112,27 @@ const APP_VIDEOS = [
 
 export function WhatYouGet() {
   const { whatYouGet } = HOME_SECTIONS;
+  const [openVideo, setOpenVideo] = useState<number | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (openVideo === null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenVideo(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openVideo]);
+
+  const activeApp = openVideo !== null ? whatYouGet.apps[openVideo] : null;
+  const activeMedia = openVideo !== null ? APP_VIDEOS[openVideo] : null;
 
   return (
     <SectionWrapper
@@ -166,13 +189,28 @@ export function WhatYouGet() {
                   key={app.name}
                   className="flex flex-col overflow-hidden rounded-3xl bg-white-pure shadow-luxe-sm"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={media.poster}
-                    alt={`${app.name} অ্যাপের আসল ভিডিও পোস্টার`}
-                    loading="lazy"
-                    className="h-52 w-full object-cover object-top sm:h-60"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => { setVideoReady(false); setOpenVideo(index); }}
+                    aria-label={`${app.name} অ্যাপের ভিডিও দেখুন`}
+                    className="group relative block min-h-[44px] w-full cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-royal"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={media.poster}
+                      alt={`${app.name} অ্যাপের আসল ভিডিও পোস্টার`}
+                      loading="lazy"
+                      className="h-52 w-full object-cover object-top sm:h-60"
+                    />
+                    <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-emerald-abyss/35 transition-colors group-hover:bg-emerald-abyss/45">
+                      <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-gold-royal text-charcoal shadow-lg">
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 h-9 w-9" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                      </span>
+                      <span className="rounded-full bg-white-pure px-5 py-2 font-hind-siliguri text-[17px] font-bold text-emerald-deep shadow">
+                        ▶ ভিডিও দেখুন
+                      </span>
+                    </span>
+                  </button>
                   <div className="flex flex-1 flex-col gap-2 p-6">
                     <div className="flex items-center gap-3">
                       <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-gold-bronze/10 text-gold-bronze">
@@ -246,6 +284,59 @@ export function WhatYouGet() {
           </Link>
         </p>
       </motion.div>
+
+      {activeApp && activeMedia && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeApp.name} অ্যাপের ভিডিও`}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-emerald-abyss/90 p-3 sm:p-6"
+          onClick={() => setOpenVideo(null)}
+        >
+          <div
+            className="relative w-full max-w-[420px] overflow-hidden rounded-3xl bg-emerald-abyss shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 px-5 py-3">
+              <h3 className="font-hind-siliguri text-lg font-bold text-white-pure">
+                {activeApp.name}
+              </h3>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setOpenVideo(null)}
+                aria-label="ভিডিও বন্ধ করুন"
+                className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-white-pure font-hind-siliguri text-xl font-bold text-emerald-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-royal"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="relative">
+              {!videoReady && (
+                <p className="absolute inset-0 z-10 flex items-center justify-center font-hind-siliguri text-[17px] font-bold text-white-pure">
+                  ভিডিও আসছে…
+                </p>
+              )}
+              <video
+                key={activeMedia.video}
+                src={activeMedia.video}
+                poster={activeMedia.poster}
+                controls
+                autoPlay
+                playsInline
+                preload="none"
+                onCanPlay={() => setVideoReady(true)}
+                onPlaying={() => setVideoReady(true)}
+                className="aspect-[9/16] max-h-[72dvh] w-full bg-black object-contain"
+              />
+            </div>
+            <p className="px-5 py-3 text-center font-noto-bengali text-[15px] leading-[1.7] text-ink-on-dark">
+              শব্দ বাড়াতে-কমাতে ভিডিওর নিচের নিয়ন্ত্রণ ব্যবহার করুন · বাইরে ছুঁলেই বন্ধ হবে
+            </p>
+          </div>
+        </div>,
+        document.body
+      )}
     </SectionWrapper>
   );
 }

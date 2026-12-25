@@ -47,7 +47,7 @@ export const HOME_SECTIONS = {
     },
   },
   whatYouGet: {
-    heading: "যা যা পাচ্ছেন একসাথে",
+    heading: "৳৩৬৯-এ যা যা পাচ্ছেন",
     apps: [
       {
         name: "মুহূর্ত ব্রেথ",
@@ -85,7 +85,7 @@ export const HOME_SECTIONS = {
   priceAndPromise: {
     heading: "দাম ও প্রতিশ্রুতি",
     // ৳৩৬৯ এই অংশে একবারই, বড় করে (বোতামে দাম আবার নয়)।
-    priceLine: "একবারই ৳৩৬৯",
+    priceLine: "সবসহ একবারই ৳৩৬৯",
     // ছোট হিসাব দৃশ্যমান; বিস্তারিত <details> ভাঁজে।
     annualCostLine:
       "অনুমান: দিনে প্রায় ১০০ টাকা নেশার খরচ হলে দামটা চার দিনেরও কম।",
@@ -111,7 +111,7 @@ export const HOME_SECTIONS = {
   },
   finalCta: {
     heading: "আরেকটা ‘আগামীকাল’ নয়।\nআজ রাত থেকেই শুরু হোক।",
-    priceLine: "একবারই ৳৩৬৯",
+    priceLine: "সবসহ একবারই ৳৩৬৯",
     authorLine: "আমি সজল ইসলাম, এই পথের লেখক — আমি চিকিৎসক নই।",
     medicalNote:
       "চিকিৎসা নয়। ইয়াবা/একাধিক নেশা বা তীব্র সমস্যায় ডাক্তার দেখান; জরুরিতে ৯৯৯।",

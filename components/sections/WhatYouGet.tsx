@@ -152,37 +152,48 @@ export function WhatYouGet() {
           })}
         </ul>
 
-        {/* ৩টি অ্যাপ — এক লাইন করে */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {whatYouGet.apps.map((app, index) => {
-            const { icon: Icon, line } = APP_LINES[index] ?? APP_LINES[0];
-            return (
-              <article
-                key={app.name}
-                className="flex flex-col gap-3 rounded-2xl bg-white-pure p-6 shadow-luxe-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-gold-bronze/10 text-gold-bronze">
-                    <Icon />
-                  </span>
-                  <h3 className="font-hind-siliguri text-lg font-bold leading-[1.4] text-emerald-deep">
-                    {app.name}
-                  </h3>
-                </div>
-                <p className="font-noto-bengali text-[17px] leading-[1.75] text-charcoal/90">
-                  {line}
-                </p>
-                <span className="mt-auto inline-flex w-fit items-center rounded-full bg-emerald-deep px-3 py-1 font-hind-siliguri text-sm font-bold text-white-pure">
-                  শুধু Android
-                </span>
-              </article>
-            );
-          })}
+        {/* তিন অ্যাপ — বড় কার্ড, আসল ভিডিও পোস্টার (বানানো screenshot নয়) */}
+        <div>
+          <h3 className="mb-4 text-center font-hind-siliguri text-2xl font-bold text-white-pure">
+            সঙ্গে তিনটি অ্যাপ
+          </h3>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {whatYouGet.apps.map((app, index) => {
+              const { icon: Icon, line } = APP_LINES[index] ?? APP_LINES[0];
+              const media = APP_VIDEOS[index] ?? APP_VIDEOS[0];
+              return (
+                <article
+                  key={app.name}
+                  className="flex flex-col overflow-hidden rounded-3xl bg-white-pure shadow-luxe-sm"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={media.poster}
+                    alt={`${app.name} অ্যাপের আসল ভিডিও পোস্টার`}
+                    loading="lazy"
+                    className="h-52 w-full object-cover object-top sm:h-60"
+                  />
+                  <div className="flex flex-1 flex-col gap-2 p-6">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-gold-bronze/10 text-gold-bronze">
+                        <Icon />
+                      </span>
+                      <h4 className="font-hind-siliguri text-xl font-bold leading-[1.4] text-emerald-deep">
+                        {app.name}
+                      </h4>
+                    </div>
+                    <p className="font-noto-bengali text-[17px] leading-[1.75] text-charcoal/90">
+                      {line}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-4 text-center font-noto-bengali text-[17px] leading-[1.75] text-ink-on-dark">
+            তিন অ্যাপ শুধু Android · বই-অডিও সব ফোনে
+          </p>
         </div>
-
-        <p className="text-center font-noto-bengali text-[17px] leading-[1.75] text-ink-on-dark">
-          বই ও অডিও সব ফোনে চলবে — iPhone ও কম্পিউটারেও।
-        </p>
 
         {/* বিস্তারিত ভাঁজে — অ্যাপের বর্ণনা ও ভিডিও পরিচিতি */}
         <details className="group rounded-2xl bg-white-pure shadow-luxe-sm">

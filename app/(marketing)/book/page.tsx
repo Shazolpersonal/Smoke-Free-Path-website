@@ -141,14 +141,25 @@ export default function BookPage() {
             id="order-card-heading"
             className="mt-2 font-hind-siliguri text-2xl font-bold leading-[1.3] sm:text-3xl"
           >
-            সম্পূর্ণ প্যাকেজ — একবারই ৳{bundlePriceBn}
+            সম্পূর্ণ প্যাকেজ — সবসহ একবারই ৳{bundlePriceBn}
           </h2>
-          <ul className="mt-5 grid gap-2.5 font-noto-bengali text-base leading-[1.7] sm:grid-cols-2">
-            <li>✓ সম্পূর্ণ বই — ১৩টি অধ্যায় + ৪১ দিনের ডায়েরি</li>
-            <li>✓ ৩৫টি বাংলা অডিও</li>
-            <li>✓ ৩টি অ্যাপ (শুধু Android-এ চলবে)</li>
-            <li>✓ প্রিন্টেবল PDF</li>
-          </ul>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl bg-white-pure/[0.06] p-4">
+              <h3 className="font-hind-siliguri text-lg font-bold text-gold-glow">ফ্রি গাইডে যা পেলেন</h3>
+              <ul className="mt-2 space-y-1.5 font-noto-bengali text-base leading-[1.7]">
+                <li>✓ বইয়ের শুরু ও অধ্যায় ১–৩</li>
+                <li>✓ ৫টি অডিও ও SOS গাইড</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-gold-royal/50 bg-white-pure/[0.1] p-4">
+              <h3 className="font-hind-siliguri text-lg font-bold text-gold-glow">সম্পূর্ণ প্যাকেজে আরও</h3>
+              <ul className="mt-2 space-y-1.5 font-noto-bengali text-base leading-[1.7]">
+                <li>✓ পুরো বই (১৩ অধ্যায়) + ৪১ দিনের ডায়েরি</li>
+                <li>✓ ৩৫টি অডিও + প্রিন্টেবল PDF</li>
+                <li>✓ তিন অ্যাপ — মুহূর্ত ব্রেথ, ৩৬৯, পদক্ষেপ (শুধু Android)</li>
+              </ul>
+            </div>
+          </div>
           <p className="mt-3 font-noto-bengali text-sm text-ink-on-dark-muted">
             বই ও অডিও iPhone ও কম্পিউটারেও চলবে; অ্যাপ শুধু Android-এ।
           </p>
@@ -156,7 +167,7 @@ export default function BookPage() {
           <ol className="mt-6 grid gap-3 font-noto-bengali text-base leading-[1.7] md:grid-cols-3">
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">১. WhatsApp-এ অর্ডার</strong>
-              <br />বোতামে চাপ দিলে WhatsApp খুলবে; তৈরি বার্তাটা পাঠালেই হবে।
+              <br />তৈরি বার্তাটা পাঠালেই হবে।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে পেমেন্ট</strong>
@@ -164,7 +175,7 @@ export default function BookPage() {
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">৩. WhatsApp-এ ডেলিভারি</strong>
-              <br />যাচাইয়ের পর সকাল ৯টা–রাত ১১টার মধ্যে ১ ঘণ্টায় প্যাকেজ পৌঁছাবে।
+              <br />সকাল ৯টা–রাত ১১টায় যাচাইয়ের পর ১ ঘণ্টায়।
             </li>
           </ol>
 

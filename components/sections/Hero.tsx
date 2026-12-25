@@ -90,7 +90,7 @@ export function Hero() {
             </div>
 
             <p className="mt-4 font-noto-bengali text-sm leading-[1.6] text-ink-on-dark sm:text-[15px]">
-              সম্পূর্ণ প্যাকেজ একবারই ৳৩৬৯ · বই+৩৫ অডিও+৩ অ্যাপ
+              বই + ৩৫ অডিও + তিন অ্যাপ — সব একসঙ্গে ৳৩৬৯
             </p>
 
             <div className="mt-1 flex flex-col items-center lg:items-start">

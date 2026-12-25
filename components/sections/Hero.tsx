@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { SectionWrapper, CTAButton, LuxeBackground } from "@/components/ui";
 import { PromoVideo } from "@/components/ui/PromoVideo";
 import { HOME_SECTIONS } from "@/content";
-import { WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
+import { ORDER_WHATSAPP_URL, QUESTION_WHATSAPP_URL } from "@/lib/whatsapp";
 import { EASE_LUXE } from "@/lib/motion";
 
 /**
@@ -25,8 +25,6 @@ import { EASE_LUXE } from "@/lib/motion";
 const HERO_VIDEO_SRC = "/videos/homepage-hero-16x9.mp4";
 const HERO_VIDEO_POSTER = "/videos/homepage-hero-16x9-poster.jpg";
 
-const TRUST_LINE =
-  "হোয়াটসঅ্যাপে অর্ডার · বিকাশ/নগদে পেমেন্ট · যাচাইয়ের পর হোয়াটসঅ্যাপেই ডেলিভারি · ৪১ দিন মেনে চলেও কাজ না হলে রিফান্ডের আশ্বাস";
 const WHATSAPP_LINK_LABEL = "কেনার আগে WhatsApp-এ কথা বলুন";
 
 /** মোবাইলে এক লাইনের উপ-কথা — পুরো বাক্য ডেস্কটপে যেমন ছিল তেমনই। */
@@ -43,9 +41,7 @@ const MOBILE_CHIPS = [
 export function Hero() {
   const { hero } = HOME_SECTIONS;
   const reduceMotion = useReducedMotion();
-  const whatsappHref = `https://wa.me/${toIntlBdPhone(WHATSAPP_NUMBER)}?text=${encodeURIComponent(
-    "আসসালামু আলাইকুম, ধোঁয়া-মুক্ত পথ সম্পর্কে জানতে চাই।",
-  )}`;
+  const whatsappHref = QUESTION_WHATSAPP_URL;
 
   /**
    * ধাপে ধাপে ওঠা — শুধু transform, opacity নয়।
@@ -72,21 +68,15 @@ export function Hero() {
               ভিডিওর আগে-পরে বসে; ডেস্কটপে সাধারণ ব্লক। */}
           <div className="contents lg:block">
             <motion.div className="order-1" {...rise(0)}>
+              <p className="mb-3 font-hind-siliguri text-sm font-bold tracking-wide text-gold-glow sm:text-base">
+                ফ্রি গাইড · কিনতে বাধ্য নন
+              </p>
               <h1 className="font-hind-siliguri text-[2rem] font-bold leading-[1.3] text-white-pure sm:text-5xl lg:text-[3.25rem] lg:leading-[1.25]">
-                {hero.headline.split("\n").map((line, i) => (
-                  <span
-                    key={line}
-                    className={
-                      i === 1
-                        ? "block text-gold-glow lg:text-white-pure"
-                        : "block"
-                    }
-                  >
-                    {line}
-                  </span>
-                ))}
+                আগে ফ্রি গাইডটা দেখুন
               </h1>
-              {/* সোনালি রেখা — শুধু মোবাইলে, বাম থেকে ডানে টানা হয় */}
+              <p className="mt-3 font-noto-bengali text-base font-semibold text-gold-glow sm:text-lg">
+                নেশা ছাড়া যায়। পথটা জানলেই হয়।
+              </p>
               <motion.span
                 aria-hidden="true"
                 className="mx-auto mt-4 block h-[3px] w-24 origin-center rounded-full bg-[linear-gradient(90deg,transparent,var(--color-gold-glow),transparent)] lg:hidden"
@@ -97,17 +87,22 @@ export function Hero() {
             </motion.div>
 
             {/* মোবাইলে এক লাইন; ডেস্কটপে পুরো উপ-শিরোনাম */}
-            <motion.p
-              className="order-3 font-noto-bengali text-base leading-[1.65] text-ink-on-dark lg:hidden"
-              {...rise(0.45)}
-            >
-              {MOBILE_SUBLINE}
-            </motion.p>
+            <motion.div className="order-2 lg:hidden" {...rise(0.45)}>
+              <p className="font-noto-bengali text-base leading-[1.65] text-ink-on-dark">
+                বইয়ের শুরুর অংশ পড়ুন, অডিও শুনুন। ভালো লাগলে তবেই সিদ্ধান্ত নিন।
+              </p>
+              <p className="mt-1 font-noto-bengali text-sm text-ink-on-dark-muted">
+                {MOBILE_SUBLINE}
+              </p>
+            </motion.div>
             <motion.p
               className="mx-auto hidden max-w-[50ch] font-noto-bengali text-lg leading-[1.65] text-ink-on-dark sm:text-xl md:text-2xl lg:mx-0 lg:mt-5 lg:block lg:leading-[1.7]"
               {...rise(0.1)}
             >
-              {hero.subheadline}
+              বইয়ের শুরুর অংশ পড়ুন, অডিও শুনুন। ভালো লাগলে তবেই সিদ্ধান্ত নিন।
+              <span className="mt-2 block text-base text-ink-on-dark-muted sm:text-lg">
+                {hero.subheadline}
+              </span>
             </motion.p>
 
             {/* সংজ্ঞা/সময়রেখা/প্ল্যাটফর্ম — ডেস্কটপে অনুচ্ছেদ, মোবাইলে চিপ */}
@@ -122,59 +117,43 @@ export function Hero() {
               </p>
             </motion.div>
 
-            {/* ভাসমান দাম-বোতাম কার্ড (মোবাইল) / সাধারণ বাটন (ডেস্কটপ) */}
+            {/* ফ্রি গাইড প্রধান, অর্ডার দ্বিতীয় — দাম স্পষ্ট, চাপের ভাষা নেই */}
             <motion.div
-              className="order-4 rounded-3xl border border-gold-glow/25 bg-white-pure/[0.06] p-4 shadow-[0_20px_44px_rgba(6,24,18,0.5)] backdrop-blur-md lg:mt-2 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none"
+              className="order-3 rounded-3xl border border-gold-glow/25 bg-white-pure/[0.06] p-4 shadow-[0_20px_44px_rgba(6,24,18,0.5)] backdrop-blur-md lg:mt-2 lg:max-w-[34rem]"
               {...rise(0.6)}
             >
-              <div className="mb-3 flex items-end justify-between gap-3 px-1 text-left lg:hidden">
-                <div>
-                  <p className="font-hind-siliguri text-sm font-semibold text-ink-on-dark">
-                    সম্পূর্ণ প্যাকেজ
-                  </p>
-                  <p className="font-noto-bengali text-xs text-ink-on-dark-muted">
-                    বই · ৩৫টি অডিও · ৩টি অ্যাপ
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="font-hind-siliguri text-3xl font-bold leading-none text-gold-glow">
-                    ৳৩৬৯
-                  </p>
-                  <p className="mt-1 font-noto-bengali text-[11px] text-ink-on-dark-muted">
-                    এখন এই দাম, পরে বাড়তে পারে
-                  </p>
-                </div>
-              </div>
-              <div className="flex justify-center lg:justify-start">
-                <CTAButton
-                  variant="luxe"
-                  href={hero.primaryCta.href}
-                  size="lg"
-                  noShimmer
-                  className="w-full sm:w-auto"
-                >
-                  {hero.primaryCta.label}
-                </CTAButton>
-              </div>
+              <CTAButton
+                variant="luxe"
+                href="/book/"
+                size="lg"
+                noShimmer
+                className="w-full"
+              >
+                ফ্রি গাইডটি নিন →
+              </CTAButton>
+              <p className="mt-3 text-center font-noto-bengali text-sm font-semibold text-ink-on-dark lg:text-left">
+                প্রিভিউ সম্পূর্ণ ফ্রি · সম্পূর্ণ প্যাকেজ ৳৩৬৯
+              </p>
+              <p className="mt-1 text-center font-noto-bengali text-xs text-ink-on-dark-muted lg:text-left">
+                বই · ৩৫টি অডিও · ৩টি অ্যাপ · আজ প্রস্তুতি, পরের সকাল দিন ১
+              </p>
+              <a
+                href={ORDER_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-gold-royal/60 px-6 py-3 font-hind-siliguri text-base font-bold text-gold-glow transition-colors hover:bg-gold-royal/15 hover:text-white-pure focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal"
+              >
+                WhatsApp-এ অর্ডার করুন — ৳৩৬৯
+              </a>
+              <p className="mt-3 text-center font-noto-bengali text-xs leading-[1.65] text-ink-on-dark-muted lg:text-left">
+                বিকাশ/নগদে পেমেন্ট · যাচাইয়ের পর WhatsApp-এই ডেলিভারি · পুরো ৪১ দিন মেনে চলেও কাজ না হলে ফেরতের আশ্বাস
+              </p>
             </motion.div>
 
-            <motion.p
-              className="order-5 mx-auto max-w-[46ch] font-noto-bengali text-xs leading-[1.65] text-ink-on-dark-muted sm:text-sm lg:mx-0 lg:mt-4"
-              {...rise(0.72)}
-            >
-              {TRUST_LINE}
-            </motion.p>
-
             <motion.div
-              className="order-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:mt-3 lg:justify-start"
+              className="order-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:mt-3 lg:justify-start"
               {...rise(0.82)}
             >
-              <Link
-                href={hero.secondaryCta.href}
-                className="inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 transition-colors hover:text-white-pure sm:text-base"
-              >
-                {hero.secondaryCta.label}
-              </Link>
               <Link
                 href={hero.giftCta.href}
                 className="inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 transition-colors hover:text-white-pure sm:text-base"
@@ -193,7 +172,7 @@ export function Hero() {
 
             {/* তথ্য-চিপ — শুধু মোবাইলে, হিরোর শেষে */}
             <motion.ul
-              className="order-7 flex flex-wrap justify-center gap-2 lg:hidden"
+              className="order-6 flex flex-wrap justify-center gap-2 lg:hidden"
               {...rise(0.92)}
             >
               {MOBILE_CHIPS.map((chip) => (
@@ -209,7 +188,7 @@ export function Hero() {
 
           {/* ভিডিও কার্ড — মোবাইলে শিরোনামের ঠিক নিচে, ডেস্কটপে ডান কলামে */}
           <motion.div
-            className="order-2 mx-auto w-full max-w-[640px] lg:order-none lg:max-w-none"
+            className="order-4 mx-auto w-full max-w-[640px] lg:order-none lg:max-w-none"
             initial={reduceMotion ? false : { y: 18, scale: 0.98 }}
             animate={{ y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.25, ease: EASE_LUXE }}

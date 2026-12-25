@@ -12,7 +12,6 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui";
 import { EASE_LUXE } from "@/lib/motion";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
 
 const PHASES = [
   { label: "শ্বাস নিন", seconds: 4, scale: 1.25 },
@@ -59,9 +58,8 @@ export function SosBreath() {
         <h2 className="text-[1.75rem] sm:text-3xl md:text-4xl font-bold text-white-pure font-hind-siliguri leading-[1.4] sm:leading-[1.28]">
           টান উঠলে প্রথমে শ্বাস
         </h2>
-        <p className="text-base sm:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.65]">
-          ৪ সেকেন্ড শ্বাস নিন, ৪ সেকেন্ড ধরে রাখুন, ৫ সেকেন্ডে ছাড়ুন।
-          বৃত্তের সঙ্গে তাল মিলিয়ে কয়েকবার করুন — এটাই বইয়ের SOS শ্বাস (৪-৪-৫)।
+        <p className="text-[17px] sm:text-lg text-ink-on-dark-muted font-noto-bengali leading-[1.65]">
+          ৪ সেকেন্ড নিন, ৪ ধরে রাখুন, ৫-এ ছাড়ুন — বৃত্তের তালে।
         </p>
 
         <div className="flex items-center justify-center py-4" aria-hidden="true">
@@ -84,7 +82,7 @@ export function SosBreath() {
           </motion.div>
         </div>
 
-        <p aria-live="polite" className="text-base text-ink-on-dark font-noto-bengali">
+        <p aria-live="polite" className="text-[17px] text-ink-on-dark font-noto-bengali">
           {running
             ? `${current.label} — ${current.seconds} সেকেন্ড${cycles > 0 ? ` · ${cycles} বার শেষ` : ""}`
             : "প্রস্তুত হলে শুরু করুন।"}
@@ -117,18 +115,9 @@ export function SosBreath() {
         </div>
 
         <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-relaxed">
-          এটি চিকিৎসা নয় — টানের মুহূর্তে শান্ত হওয়ার অনুশীলন। পূর্ণ SOS
-          ব্যবস্থা পদক্ষেপ ধোঁয়া-মুক্ত পথ অ্যাপে আছে।
+          এটি চিকিৎসা নয় — টানের মুহূর্তে শান্ত হওয়ার অনুশীলন।
         </p>
 
-        <p>
-          <Link
-            href={ORDER_WHATSAPP_URL}
-            className="inline-flex items-center min-h-[44px] text-sm sm:text-base font-semibold text-ink-on-dark-muted hover:text-gold-glow underline underline-offset-4 decoration-ink-on-dark-muted/40 transition-colors font-hind-siliguri"
-          >
-            পরের ধাপ: ৳৩৬৯ দিয়ে সম্পূর্ণ পথটা নিন →
-          </Link>
-        </p>
       </div>
     </SectionWrapper>
   );

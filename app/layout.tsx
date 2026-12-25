@@ -10,7 +10,7 @@ import { SITE_URL, WHATSAPP_NUMBER, BUNDLE_PRICE } from "@/lib/config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
+  title: "ধোঁয়া-মুক্ত পথ | ৪১ দিনের পথ (বই, অডিও ও ৩টি অ্যাপ)",
   description:
     "৩টি অ্যাপ + পূর্ণাঙ্গ ৪১ দিনের ইন্টারঅ্যাক্টিভ বই ও বাংলা অডিওবুক (৩৫টি অডিও)। সিগারেট, গাঁজা, ইয়াবা ও সব ধরনের নেশা থেকে মুক্তির সম্পূর্ণ যাত্রা।",
   keywords: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   // to specify `openGraph.images` here explicitly. We keep the other
   // openGraph fields for clean social previews.
   openGraph: {
-    title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম",
+    title: "ধোঁয়া-মুক্ত পথ | ৪১ দিনের পথ",
     description:
       "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা। সারাজীবনের স্বাধীনতা।",
     type: "website",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ধোঁয়া-মুক্ত পথ | সম্পূর্ণ মুক্তি সিস্টেম",
+    title: "ধোঁয়া-মুক্ত পথ | ৪১ দিনের পথ",
     description:
       "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই ও অডিওবুক। ৪১ দিনের যাত্রা।",
     images: ["/og/og-1200x630.jpg"],
@@ -92,7 +92,7 @@ export default function RootLayout({
       {
         "@type": "Product",
         "@id": `${SITE_URL}/#product`,
-        name: "ধোঁয়া-মুক্ত পথ - সম্পূর্ণ মুক্তি সিস্টেম (৩টি অ্যাপ + বই ও অডিওবুক)",
+        name: "ধোঁয়া-মুক্ত পথ - ৪১ দিনের পথ (বই, অডিও ও ৩টি অ্যাপ)",
         description:
           "৩টি অ্যাপ + পূর্ণাঙ্গ ইন্টারঅ্যাক্টিভ বই, বাংলা অডিওবুক (৩৫টি অডিও) ও প্রিন্টেবল PDF। বইয়ের নিজের ৩-৬-৯ নিয়ম, আচরণগত বিজ্ঞান, এবং আধ্যাত্মিক শক্তি — একসাথে।",
         image: `${SITE_URL}/og/og-1200x630.jpg`,

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { pricing } from "@/content";
@@ -13,7 +12,9 @@ import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
  *
  * - শুধু মোবাইলে (lg-এর নিচে); ডেস্কটপে সম্পূর্ণ লুকানো।
  * - হিরো পার হওয়ার পরেই দেখা যায়; দাম/শেষ CTA অংশ পর্দায় এলে লুকিয়ে যায়।
- * - countdown বা চাপের ভাষা নেই — শুধু দাম আর অর্ডার বাটন।
+ * - এক লাইনে দাম, পাশে একটাই অর্ডার বোতাম — দুই সমান বোতাম নয়,
+ *   countdown বা চাপের ভাষা নেই। বার ৬৪px (safe-area আলাদা),
+ *   ৩২০px চওড়া পর্দাতেও লেখা কাটে বা ভাঙে না।
  * - /checkout/ ও /gift/ পেজে নিজে থেকেই লুকিয়ে যায়।
  * - safe-area padding আছে, reduced-motion সম্মান করে।
  * - z-30: অডিও MiniPlayer (z-40) চালু থাকলে সেটাই উপরে থাকবে।
@@ -114,12 +115,11 @@ export function StickyMobileCTA() {
   }
 
   const priceText = `৳${toBn(pricing.launch)}`;
-  const limitText = isBook ? "প্রিভিউ ফ্রি · সম্পূর্ণ প্যাকেজ" : "সম্পূর্ণ প্যাকেজ · একবারই";
 
   return (
     <>
       {/* পেজের শেষে জায়গা রাখা, যাতে বার ফুটারের লেখা ঢেকে না ফেলে */}
-      <div aria-hidden="true" className="h-[calc(108px+env(safe-area-inset-bottom))] lg:hidden" />
+      <div aria-hidden="true" className="h-[calc(64px+env(safe-area-inset-bottom))] lg:hidden" />
 
       <AnimatePresence>
         {visible && (
@@ -127,7 +127,7 @@ export function StickyMobileCTA() {
         key="sticky-cta"
         role="region"
         aria-label="অর্ডার করুন"
-        className="fixed inset-x-0 bottom-0 z-30 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-gold-royal/35 bg-emerald-abyss/95 shadow-[0_-12px_32px_rgba(6,24,18,0.45)] backdrop-blur-md lg:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -138,31 +138,20 @@ export function StickyMobileCTA() {
             : { duration: 0.45, ease: EASE_LUXE }
         }
       >
-        <div className="mx-3 mb-3 flex items-center justify-between gap-3 rounded-2xl border border-gold-royal/35 bg-emerald-abyss/95 px-4 py-3 shadow-[0_16px_40px_rgba(6,24,18,0.55)] backdrop-blur-md">
-          <div className="min-w-0 leading-tight">
-            <p className="font-hind-siliguri text-lg sm:text-xl font-bold tabular-nums text-gold-glow">
-              {priceText}
-            </p>
-            <p className="truncate font-noto-bengali text-sm text-ink-on-dark-muted">
-              {limitText}
-            </p>
-          </div>
+        {/* এক লাইন: বামে দাম, ডানে একটাই বোতাম — মোট উচ্চতা ৬৪px */}
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3">
+          <p className="whitespace-nowrap font-noto-bengali text-base text-ink-on-dark">
+            সম্পূর্ণ প্যাকেজ{" "}
+            <span className="tabular-nums text-gold-glow">{priceText}</span>
+          </p>
 
-          {isHome && (
-            <Link
-              href="/book/"
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-gold-royal/60 px-4 py-3 font-hind-siliguri text-sm font-bold text-gold-glow transition-colors hover:bg-gold-royal/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal"
-            >
-              ফ্রি গাইড
-            </Link>
-          )}
-          <Link
+          <a
             href={ORDER_WHATSAPP_URL}
-            aria-label={`${priceText} দিয়ে অর্ডার করুন`}
-            className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-gold-royal/60 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_55%,var(--color-gold-soft)_100%)] px-6 py-3 font-hind-siliguri text-base font-bold text-charcoal shadow-gold-glow-soft transition-transform duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
+            aria-label={`${priceText} দিয়ে WhatsApp-এ অর্ডার করুন`}
+            className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-gold-royal/60 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_55%,var(--color-gold-soft)_100%)] px-4 font-hind-siliguri text-base font-bold text-charcoal shadow-gold-glow-soft transition-transform duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
           >
-            {isBook ? "WhatsApp অর্ডার" : "অর্ডার করুন"}
-          </Link>
+            অর্ডার করুন
+          </a>
         </div>
       </motion.div>
         )}

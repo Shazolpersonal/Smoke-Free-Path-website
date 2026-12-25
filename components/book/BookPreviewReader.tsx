@@ -28,7 +28,7 @@ import { EASE_LUXE } from "@/lib/motion";
 import { ChapterAudioPlayer, type ReaderTheme } from "./ChapterAudioPlayer";
 import { BookMarkdown } from "./BookMarkdown";
 import { SosTimerWidget } from "./SosTimerWidget";
-import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL } from "@/lib/whatsapp";
+import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL, QUESTION_WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface BookPreviewReaderProps {
   mode?: "compact" | "full";
@@ -449,6 +449,48 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                 >
                   <BookMarkdown markdown={activeChapter.markdown} theme={theme} />
                 </article>
+
+                {activeChapter.id === "ch-00" && (
+                  <section
+                    aria-label="সম্পূর্ণ প্যাকেজ অর্ডার"
+                    className={`relative rounded-2xl border p-6 sm:p-8 text-center overflow-hidden ${styles.paywall}`}
+                  >
+                    <BorderBeam tone="gold" />
+                    <div className="relative z-10 space-y-4">
+                      <h3 className="text-xl md:text-2xl font-bold font-hind-siliguri leading-[1.4]">
+                        শপথটা নিলেন — এবার পথটা হাতে নিন
+                      </h3>
+                      <p className="text-base font-noto-bengali leading-[1.75]">
+                        সম্পূর্ণ প্যাকেজ একবারই ৳{toBnNumberString(BUNDLE_PRICE, false)} — বই, ৩৫টি অডিও, PDF ও ৩টি অ্যাপ। মাসিক চার্জ নেই।
+                      </p>
+                      <p className="text-sm sm:text-base font-noto-bengali leading-[1.75] opacity-90">
+                        পুরো ৪১ দিন মেনে চলেও কাজ না হলে প্রমাণ ছাড়া ৩টি কারণ লিখলেই চার্জসহ পুরো টাকা ফেরত।
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
+                        <Link
+                          href={ORDER_WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base font-noto-bengali hover:bg-gold-soft transition-colors"
+                        >
+                          <span>WhatsApp-এ অর্ডার করুন — ৳{toBnNumberString(BUNDLE_PRICE, false)}</span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                        <Link
+                          href={QUESTION_WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[48px] inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-gold-royal/50 font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
+                        >
+                          কেনার আগে প্রশ্ন আছে?
+                        </Link>
+                      </div>
+                      <p className="text-sm font-noto-bengali opacity-80">
+                        প্রশ্ন করলেই কিনতে হবে না। চাইলে পরের ফ্রি অধ্যায় পড়ে তারপর সিদ্ধান্ত নিন।
+                      </p>
+                    </div>
+                  </section>
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   {activeChapter.id === "ch-03" ? (

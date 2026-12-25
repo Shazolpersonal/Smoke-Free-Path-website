@@ -72,7 +72,7 @@ export default function BookPage() {
                     <strong className="font-hind-siliguri text-gold-glow">ফ্রি গাইডে:</strong> বইয়ের শুরু, অধ্যায় ১–৩ ও ৫টি অডিও।
                   </p>
                   <p className="rounded-xl border border-gold-royal/50 bg-white-pure/[0.1] px-4 py-3 font-noto-bengali text-[15px] leading-[1.7]">
-                    <strong className="font-hind-siliguri text-gold-glow">সম্পূর্ণ প্যাকেজে:</strong> পুরো বই, ৩৫টি অডিও ও তিন অ্যাপ — সবসহ একবারই ৳{bundlePriceBn}।
+                    <strong className="font-hind-siliguri text-gold-glow">সম্পূর্ণ প্যাকেজে:</strong> পুরো বই, ৪১ দিনের ডায়েরি, ৩৫টি অডিও ও তিন অ্যাপ — সবসহ একবারই ৳{bundlePriceBn}।
                   </p>
                 </div>
                 <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-[1.7]">
@@ -217,7 +217,7 @@ export default function BookPage() {
             বোতামে চাপ দিলেই টাকা কাটবে না — আগে WhatsApp-এ কথা হবে, তারপর আপনার সিদ্ধান্ত। আপনার পরিচয় গোপন থাকবে।
           </p>
           <a href={questionWhatsAppUrl("বই")} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure">
-            কেনার আগে প্রশ্ন করুন →
+            আগে প্রশ্ন করি — কিনতে বাধ্য নন →
           </a>
         </section>
       </div>

@@ -116,7 +116,7 @@ export async function reportTrackedOrder(data: {
  * শুধু ঘটনা, জায়গা, আর থাকলে কল-লিংক টোকেন। ব্যর্থ হলে নীরব।
  */
 export function reportButtonEvent(
-  event: "free_click" | "wa_click",
+  event: string,
   place: string
 ): void {
   try {

@@ -28,6 +28,7 @@ import { EASE_LUXE } from "@/lib/motion";
 import { ChapterAudioPlayer, type ReaderTheme } from "./ChapterAudioPlayer";
 import { BookMarkdown } from "./BookMarkdown";
 import { SosTimerWidget } from "./SosTimerWidget";
+import { reportButtonEvent } from "@/lib/tracking";
 import { orderWhatsAppUrl, giftWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
 
 interface BookPreviewReaderProps {
@@ -201,6 +202,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
 
   const switchSection = (id: string) => {
     setActiveId(id);
+    reportButtonEvent("chapter_start", id.slice(0, 24));
     if (mode === "compact" && compactScrollRef.current) {
       compactScrollRef.current.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -461,7 +463,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                         শপথটা নিলেন — এবার পথটা হাতে নিন
                       </h3>
                       <p className="text-base font-noto-bengali leading-[1.75]">
-                        সম্পূর্ণ প্যাকেজ একবারই ৳{toBnNumberString(BUNDLE_PRICE, false)} — বই, ৩৫টি অডিও, PDF ও ৩টি অ্যাপ। মাসিক চার্জ নেই।
+                        সম্পূর্ণ প্যাকেজ একবারই ৳{toBnNumberString(BUNDLE_PRICE, false)} — পুরো বই, ৪১ দিনের ডায়েরি, ৩৫টি অডিও, PDF ও ৩টি অ্যাপ। মাসিক চার্জ নেই।
                       </p>
                       <p className="text-sm sm:text-base font-noto-bengali leading-[1.75] opacity-90">
                         পুরো ৪১ দিন মেনে চলেও কাজ না হলে প্রমাণ ছাড়া ৩টি কারণ লিখলেই চার্জসহ পুরো টাকা ফেরত।
@@ -482,7 +484,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                           rel="noopener noreferrer"
                           className="min-h-[48px] inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-gold-royal/50 font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
                         >
-                          কেনার আগে প্রশ্ন আছে?
+                          আগে প্রশ্ন করি — কিনতে বাধ্য নন
                         </Link>
                       </div>
                       <p className="text-sm font-noto-bengali opacity-80">

@@ -57,5 +57,38 @@ export function TrackingCapture() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+
+  // পেজ দেখা, স্ক্রল, থাকার সময়, অডিও — ব্যক্তিগত তথ্য নয়, শুধু ধাপের সংখ্যা।
+  useEffect(() => {
+    const path = window.location.pathname;
+    const place = path.startsWith("/book") ? "বই" : "হোম";
+    if (path.startsWith("/book")) reportButtonEvent("book_view", place);
+    const sent = new Set<string>();
+    const onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      const pct = ((window.scrollY / max) * 100);
+      for (const t of [25, 50, 75, 100]) {
+        const key = `scroll_${t}`;
+        if (pct >= t - 2 && !sent.has(key)) { sent.add(key); reportButtonEvent(key, place); }
+      }
+    };
+    const onPlay = (e: Event) => {
+      if ((e.target as HTMLElement)?.tagName === "AUDIO" && !sent.has("audio")) {
+        sent.add("audio"); reportButtonEvent("audio_play", place);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("play", onPlay, true);
+    const timers = [30, 60, 180].map((sec) =>
+      window.setTimeout(() => reportButtonEvent(`time_${sec}`, place), sec * 1000)
+    );
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("play", onPlay, true);
+      timers.forEach(clearTimeout);
+    };
+  }, []);
   return null;
 }

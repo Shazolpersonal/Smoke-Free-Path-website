@@ -200,7 +200,8 @@ export default {
     if (url.pathname === "/event") {
       const event = body.event;
       const place = typeof body.place === "string" ? body.place.slice(0, 24) : "অজানা";
-      if (event !== "free_click" && event !== "wa_click") {
+      const ALLOWED = ["free_click","wa_click","book_view","audio_play","chapter_start","scroll_25","scroll_50","scroll_75","scroll_100","time_30","time_60","time_180"];
+      if (!ALLOWED.includes(event)) {
         return json({ ok: false, error: "invalid_event" }, 400, cors);
       }
       const day = new Date().toISOString().slice(0, 10);
@@ -210,8 +211,8 @@ export default {
       const evCode = typeof body.code === "string" ? body.code.trim() : "";
       if (CODE_RE.test(evCode)) {
         const record = (await readRecord(env, evCode)) || blankRecord(evCode);
-        const field = event === "free_click" ? "freeClickAt" : "waClickAt";
-        if (!record[field]) {
+        const field = event === "free_click" ? "freeClickAt" : event === "wa_click" ? "waClickAt" : event === "book_view" ? "bookViewAt" : null;
+        if (field && !record[field]) {
           record[field] = new Date().toISOString();
           await writeRecord(env, record);
         }

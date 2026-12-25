@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { cn } from "@/lib/utils";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl } from "@/lib/whatsapp";
 
 const NAV_LINKS = [
   { href: "/#hero", label: "হোম", sectionId: "hero", routeMatch: "/" },
@@ -161,7 +161,7 @@ export function Header() {
           {/* Right Side */}
           <div className="flex items-center gap-3">
             <div className="hidden md:block">
-              <CTAButton href={ORDER_WHATSAPP_URL} variant="luxe" size="sm" noShimmer>
+              <CTAButton href={orderWhatsAppUrl("হেডার")} variant="luxe" size="sm" noShimmer>
                 অর্ডার করুন — ৳৩৬৯
               </CTAButton>
             </div>
@@ -241,7 +241,7 @@ export function Header() {
                   );
                 })}
                 <div className="pt-3">
-                  <CTAButton href={ORDER_WHATSAPP_URL} variant="luxe" fullWidth noShimmer>
+                  <CTAButton href={orderWhatsAppUrl("হেডার")} variant="luxe" fullWidth noShimmer>
                     ৳৩৬৯ — এখনই শুরু করুন
                   </CTAButton>
                 </div>

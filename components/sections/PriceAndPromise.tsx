@@ -9,6 +9,7 @@ import {
 } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
+import { questionWhatsAppUrl } from "@/lib/whatsapp";
 
 /**
  * PriceAndPromise — streamlined Section 5.
@@ -73,6 +74,12 @@ export function PriceAndPromise() {
               </p>
             </div>
 
+            <ol className="space-y-2 border-t border-white-pure/10 pt-4 font-noto-bengali text-[15px] leading-[1.7] text-ink-on-dark">
+              <li><strong className="font-hind-siliguri text-gold-glow">১. WhatsApp-এ বার্তা দিন</strong> — কিনতে হবে না, আগে কথা হবে।</li>
+              <li><strong className="font-hind-siliguri text-gold-glow">২. নিশ্চিত হয়ে বিকাশ/নগদে ৳৩৬৯</strong> — নম্বর ও নাম WhatsApp-এই দেওয়া হবে, পাঠানোর আগে নাম সজল ইসলাম মিলিয়ে নিন।</li>
+              <li><strong className="font-hind-siliguri text-gold-glow">৩. প্যাকেজ WhatsApp-এ</strong> — সকাল ৯টা–রাত ১১টায় যাচাইয়ের পর সাধারণত ১ ঘণ্টায়। রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।</li>
+            </ol>
+
             <div className="flex pt-2">
               <CTAButton
                 variant="luxe"
@@ -84,6 +91,19 @@ export function PriceAndPromise() {
                 {priceAndPromise.orderCtaLabel}
               </CTAButton>
             </div>
+            <p className="font-noto-bengali text-sm leading-[1.6] text-ink-on-dark-muted">
+              বোতামে চাপ দিলে টাকা কাটবে না — আগে WhatsApp-এ কথা হবে,
+              সিদ্ধান্ত আপনার। আপনার পরিচয় গোপন থাকবে। PIN/OTP কখনো চাওয়া হবে না।
+            </p>
+            <a
+              href={questionWhatsAppUrl("দাম-কার্ড")}
+              data-place="দাম-কার্ড-প্রশ্ন"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center font-hind-siliguri text-[15px] font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure"
+            >
+              কিনতে হবে না — আগে প্রশ্ন করুন →
+            </a>
           </div>
         </div>
       </motion.div>

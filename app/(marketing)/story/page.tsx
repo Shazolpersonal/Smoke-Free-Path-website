@@ -3,7 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { StoryLetter } from "@/components/ui/StoryLetter";
 import { copyBn, STAT_SOURCES, TOP_5_STATS, VERIFIED_STATS } from "@/content";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "প্রায় প্রতিটি ঘরের গল্প ও তথ্য",
@@ -174,7 +174,7 @@ export default function StoryPage() {
 
         <div className="text-center">
           <CTAButton
-            href={ORDER_WHATSAPP_URL}
+            href={orderWhatsAppUrl("গল্প")}
             variant="luxe"
             size="lg"
             className="w-full sm:w-auto font-hind-siliguri"

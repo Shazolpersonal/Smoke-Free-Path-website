@@ -14,10 +14,10 @@ function waUrl(message: string): string {
 }
 
 export const ORDER_WHATSAPP_MESSAGE =
-  "আসসালামু আলাইকুম। আমি ধোঁয়া-মুক্ত পথের সম্পূর্ণ প্যাকেজ (৳৩৬৯) নিতে চাই। পেমেন্টের নিয়মটা জানাবেন।";
+  "আসসালামু আলাইকুম। ধোঁয়া-মুক্ত পথের সম্পূর্ণ প্যাকেজ (৳৩৬৯) সম্পর্কে জানতে চাই। কীভাবে পাব, নিয়মটা জানাবেন।";
 
 export const GIFT_WHATSAPP_MESSAGE =
-  "আসসালামু আলাইকুম। আমি প্রিয়জনের জন্য ধোঁয়া-মুক্ত পথের সম্পূর্ণ প্যাকেজটি (৳৩৬৯) উপহার দিতে চাই। পেমেন্টের নিয়মটা জানাবেন।";
+  "আসসালামু আলাইকুম। প্রিয়জনের জন্য ধোঁয়া-মুক্ত পথের সম্পূর্ণ প্যাকেজটি (৳৩৬৯) উপহার দেওয়া সম্পর্কে জানতে চাই। কীভাবে পাব, নিয়মটা জানাবেন।";
 
 export const QUESTION_WHATSAPP_MESSAGE =
   "আসসালামু আলাইকুম। কেনার আগে ধোঁয়া-মুক্ত পথ সম্পর্কে একটা প্রশ্ন আছে।";
@@ -25,3 +25,18 @@ export const QUESTION_WHATSAPP_MESSAGE =
 export const ORDER_WHATSAPP_URL = waUrl(ORDER_WHATSAPP_MESSAGE);
 export const GIFT_WHATSAPP_URL = waUrl(GIFT_WHATSAPP_MESSAGE);
 export const QUESTION_WHATSAPP_URL = waUrl(QUESTION_WHATSAPP_MESSAGE);
+
+/** কোন বোতাম থেকে বার্তা এল, শেষে ছোট চিহ্নে বোঝা যাবে। */
+export type WhatsAppPlace =
+  | "হোম" | "বই" | "sticky" | "হেডার" | "ফুটার" | "দাম-কার্ড"
+  | "শেষ-অংশ" | "জিজ্ঞাসা" | "গল্প" | "যোগাযোগ" | "নীতি" | "অর্ডার-কার্ড";
+
+export function orderWhatsAppUrl(place: WhatsAppPlace): string {
+  return waUrl(`${ORDER_WHATSAPP_MESSAGE} (${place})`);
+}
+export function giftWhatsAppUrl(place: WhatsAppPlace): string {
+  return waUrl(`${GIFT_WHATSAPP_MESSAGE} (${place})`);
+}
+export function questionWhatsAppUrl(place: WhatsAppPlace): string {
+  return waUrl(`${QUESTION_WHATSAPP_MESSAGE} (${place})`);
+}

@@ -28,7 +28,7 @@ import { EASE_LUXE } from "@/lib/motion";
 import { ChapterAudioPlayer, type ReaderTheme } from "./ChapterAudioPlayer";
 import { BookMarkdown } from "./BookMarkdown";
 import { SosTimerWidget } from "./SosTimerWidget";
-import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL, QUESTION_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl, giftWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
 
 interface BookPreviewReaderProps {
   mode?: "compact" | "full";
@@ -468,7 +468,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                       </p>
                       <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
                         <Link
-                          href={ORDER_WHATSAPP_URL}
+                          href={orderWhatsAppUrl("বই")}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base font-noto-bengali hover:bg-gold-soft transition-colors"
@@ -477,7 +477,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                           <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
                         <Link
-                          href={QUESTION_WHATSAPP_URL}
+                          href={questionWhatsAppUrl("বই")}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="min-h-[48px] inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-gold-royal/50 font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
@@ -520,7 +520,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                   )}
 
                   <Link
-                    href={ORDER_WHATSAPP_URL}
+                    href={orderWhatsAppUrl("বই")}
                     className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-royal text-charcoal font-bold text-sm sm:text-base font-noto-bengali hover:bg-gold-soft transition-colors"
                   >
                     <span>সম্পূর্ণ বই ও ৩ অ্যাপ নিন — ৳{toBnNumberString(BUNDLE_PRICE, false)}</span>
@@ -564,7 +564,7 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                       সাথে পাচ্ছেন ৩টি Android অ্যাপ + সম্পূর্ণ অডিওবুক (৩৫টি অডিও) + প্রিন্টেবল PDF — মাত্র ৳{toBnNumberString(BUNDLE_PRICE, false)}-এ।
                     </p>
                     <Link
-                      href={ORDER_WHATSAPP_URL}
+                      href={orderWhatsAppUrl("বই")}
                       className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-royal text-charcoal font-bold text-sm sm:text-base font-noto-bengali hover:bg-gold-soft transition-colors"
                     >
                       <span>সম্পূর্ণ সিস্টেম আনলক করুন — ৳৩৬৯</span>
@@ -630,14 +630,14 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
 
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
                       <Link
-                        href={ORDER_WHATSAPP_URL}
+                        href={orderWhatsAppUrl("বই")}
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base font-noto-bengali hover:bg-gold-soft transition-colors luxe-cta-shimmer luxe-cta-auto-shimmer"
                       >
                         <span>এখনই সম্পূর্ণ বান্ডেল নিন — ৳৩৬৯</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                       <Link
-                        href={GIFT_WHATSAPP_URL}
+                        href={giftWhatsAppUrl("বই")}
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-gold-royal/50 text-gold-glow font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
                       >
                         <span>প্রিয়জনকে উপহার দিন</span>

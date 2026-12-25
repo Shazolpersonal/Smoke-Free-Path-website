@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CTAButton } from "@/components/ui";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
   return [
@@ -88,7 +88,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
           <p className="text-base text-charcoal/90 font-noto-bengali leading-relaxed mb-8 max-w-lg">
             আপনার যাত্রা শুরু করতে প্রস্তুত? কোনো দ্বিধা ছাড়া শুরু করুন, প্রতিটি ধাপে আমরা আছি আপনার পাশে।
           </p>
-          <CTAButton variant="luxe" href={ORDER_WHATSAPP_URL} size="lg" className="w-full sm:w-auto font-hind-siliguri">
+          <CTAButton variant="luxe" href={orderWhatsAppUrl("নীতি")} size="lg" className="w-full sm:w-auto font-hind-siliguri">
             চেকআউট পেজে যান
           </CTAButton>
         </div>

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { pricing } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl } from "@/lib/whatsapp";
 
 /**
  * StickyMobileCTA — মোবাইলে নিচে আটকে থাকা শান্ত অর্ডার বার।
@@ -146,7 +146,7 @@ export function StickyMobileCTA() {
           </p>
 
           <a
-            href={ORDER_WHATSAPP_URL}
+            href={orderWhatsAppUrl("sticky")} data-place="sticky"
             aria-label={`${priceText} দিয়ে WhatsApp-এ অর্ডার করুন`}
             className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-gold-royal/60 bg-[linear-gradient(135deg,var(--color-gold-glow)_0%,var(--color-gold-royal)_55%,var(--color-gold-soft)_100%)] px-4 font-hind-siliguri text-base font-bold text-charcoal shadow-gold-glow-soft transition-transform duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
           >

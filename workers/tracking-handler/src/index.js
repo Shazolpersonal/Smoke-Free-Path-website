@@ -172,6 +172,20 @@ export default {
       return json({ ok: true, records }, 200, cors);
     }
 
+    if (url.pathname === "/api/admin/events" && req.method === "GET") {
+      if (!isAdmin(req, env)) return json({ ok: false, error: "unauthorized" }, 401, cors);
+      const events = {};
+      let cursor;
+      do {
+        const page = await env.TRACKING_KV.list({ prefix: "event:", cursor, limit: 1000 });
+        for (const key of page.keys) {
+          events[key.name] = parseInt((await env.TRACKING_KV.get(key.name)) || "0", 10) || 0;
+        }
+        cursor = page.list_complete ? undefined : page.cursor;
+      } while (cursor);
+      return json({ ok: true, events }, 200, cors);
+    }
+
     if (req.method !== "POST") {
       return json({ ok: false, error: "not_found" }, 404, cors);
     }
@@ -182,6 +196,29 @@ export default {
     } catch {
       return json({ ok: false, error: "invalid_json" }, 400, cors);
     }
+    // বোতাম-চাপের ঘটনা: ফ্রি গাইড / WhatsApp। ব্যক্তিগত তথ্য নয়।
+    if (url.pathname === "/event") {
+      const event = body.event;
+      const place = typeof body.place === "string" ? body.place.slice(0, 24) : "অজানা";
+      if (event !== "free_click" && event !== "wa_click") {
+        return json({ ok: false, error: "invalid_event" }, 400, cors);
+      }
+      const day = new Date().toISOString().slice(0, 10);
+      const key = `event:${day}:${event}:${place}`;
+      const prev = parseInt((await env.TRACKING_KV.get(key)) || "0", 10) || 0;
+      await env.TRACKING_KV.put(key, String(prev + 1));
+      const evCode = typeof body.code === "string" ? body.code.trim() : "";
+      if (CODE_RE.test(evCode)) {
+        const record = (await readRecord(env, evCode)) || blankRecord(evCode);
+        const field = event === "free_click" ? "freeClickAt" : "waClickAt";
+        if (!record[field]) {
+          record[field] = new Date().toISOString();
+          await writeRecord(env, record);
+        }
+      }
+      return json({ ok: true }, 200, cors);
+    }
+
     const code = typeof body.code === "string" ? body.code.trim() : "";
     if (!CODE_RE.test(code)) {
       return json({ ok: false, error: "invalid_code" }, 400, cors);

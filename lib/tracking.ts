@@ -110,3 +110,24 @@ export async function reportTrackedOrder(data: {
     clearTimeout(timer);
   }
 }
+
+/**
+ * ফ্রি বোতাম / WhatsApp বোতামে চাপ গোনা। ব্যক্তিগত তথ্য নয় —
+ * শুধু ঘটনা, জায়গা, আর থাকলে কল-লিংক টোকেন। ব্যর্থ হলে নীরব।
+ */
+export function reportButtonEvent(
+  event: "free_click" | "wa_click",
+  place: string
+): void {
+  try {
+    const code = getTrackingCode();
+    fetch(`${TRACKING_WORKER_URL}/event`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ event, place, ...(code ? { code } : {}) }),
+      keepalive: true,
+    }).catch(() => undefined);
+  } catch {
+    // মাপ ব্যর্থ হলেও পথ আটকাবে না।
+  }
+}

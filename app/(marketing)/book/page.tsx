@@ -4,7 +4,7 @@ import { BookOpen, ArrowLeft, Headphones, Smartphone, ShieldCheck, RotateCcw } f
 import { BookPreviewReader } from "@/components/book/BookPreviewReader";
 import { BOOK_PREVIEW_META } from "@/content";
 import { BUNDLE_PRICE } from "@/lib/config";
-import { ORDER_WHATSAPP_URL, GIFT_WHATSAPP_URL, QUESTION_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl, giftWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"] as const;
 
@@ -106,7 +106,7 @@ export default function BookPage() {
                   পড়া শুরু করুন ↓
                 </a>
                 <Link
-                  href={GIFT_WHATSAPP_URL}
+                  href={giftWhatsAppUrl("বই")}
                   className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 text-gold-glow font-hind-siliguri text-[15px] underline underline-offset-4 hover:text-white-pure transition-colors"
                 >
                   প্রিয়জনকে উপহার দিন
@@ -179,7 +179,7 @@ export default function BookPage() {
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে পেমেন্ট</strong>
-              <br />পাঠানোর আগে হিসাবের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন।
+              <br />নম্বর ও নাম WhatsApp-এই দেওয়া হবে; পাঠানোর আগে হিসাবের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
               <strong className="font-hind-siliguri text-gold-glow">৩. WhatsApp-এ ডেলিভারি</strong>
@@ -203,7 +203,7 @@ export default function BookPage() {
           </div>
 
           <a
-            href={ORDER_WHATSAPP_URL}
+            href={orderWhatsAppUrl("বই")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-gold-royal px-6 py-4 text-center font-hind-siliguri text-lg font-bold text-charcoal shadow-lg transition-colors hover:bg-gold-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow sm:w-auto sm:min-w-[22rem]"
@@ -214,9 +214,9 @@ export default function BookPage() {
             একবারের পেমেন্ট — মাসিক চার্জ নেই। ছাপানো বই/কুরিয়ার নয়; পুরো প্যাকেজ ডিজিটাল, WhatsApp-এই পাবেন।
           </p>
           <p className="mt-2 font-noto-bengali text-sm text-ink-on-dark-muted">
-            বোতামে চাপ দিলেই টাকা কাটবে না — আগে WhatsApp-এ কথা হবে, তারপর আপনার সিদ্ধান্ত।
+            বোতামে চাপ দিলেই টাকা কাটবে না — আগে WhatsApp-এ কথা হবে, তারপর আপনার সিদ্ধান্ত। আপনার পরিচয় গোপন থাকবে।
           </p>
-          <a href={QUESTION_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure">
+          <a href={questionWhatsAppUrl("বই")} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure">
             কেনার আগে প্রশ্ন করুন →
           </a>
         </section>

@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionWrapper, CTAButton, LuxeBackground } from "@/components/ui";
 import { PromoVideo } from "@/components/ui/PromoVideo";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
 import { EASE_LUXE } from "@/lib/motion";
 
 /**
@@ -95,13 +95,26 @@ export function Hero() {
 
             <div className="mt-1 flex flex-col items-center lg:items-start">
               <a
-                href={ORDER_WHATSAPP_URL}
+                href={orderWhatsAppUrl("হোম")} data-place="হোম"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp-এ সম্পূর্ণ প্যাকেজ অর্ডার করুন"
                 className="inline-flex min-h-[44px] items-center font-hind-siliguri text-[15px] font-medium text-gold-glow underline underline-offset-4 transition-colors hover:text-white-pure focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal"
               >
                 WhatsApp-এ অর্ডার করুন →
+              </a>
+              <p className="max-w-[26rem] font-noto-bengali text-sm leading-[1.6] text-ink-on-dark-muted">
+                বোতামে চাপ দিলে টাকা কাটবে না — আগে WhatsApp-এ কথা হবে,
+                সিদ্ধান্ত আপনার। আপনার পরিচয় গোপন থাকবে।
+              </p>
+              <a
+                href={questionWhatsAppUrl("হোম")}
+                data-place="হোম-প্রশ্ন"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center font-hind-siliguri text-[15px] font-medium text-gold-glow underline underline-offset-4 transition-colors hover:text-white-pure focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal"
+              >
+                কিনতে হবে না — আগে প্রশ্ন করুন →
               </a>
               <p className="font-noto-bengali text-sm text-ink-on-dark-muted">
                 লেখক: সজল ইসলাম

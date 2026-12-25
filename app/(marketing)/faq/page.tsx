@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { faqItems } from "@/content";
 import { WHATSAPP_NUMBER, toIntlBdPhone } from "@/lib/config";
-import { ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { orderWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "সাধারণ জিজ্ঞাসা (FAQ) | ধোঁয়া-মুক্ত পথ",
@@ -148,7 +148,7 @@ export default function FAQPage() {
               আপনার প্রশ্নের উত্তর খুঁজে পাননি?
             </h2>
             <p className="text-ink-on-dark-muted mb-7 font-noto-bengali text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-              নিশ্চিন্তে WhatsApp-এ যোগাযোগ করুন। আমি সাধারণত ২৪ ঘণ্টার মধ্যেই উত্তর দিই।
+              নিশ্চিন্তে WhatsApp-এ যোগাযোগ করুন। সকাল ৯টা–রাত ১১টায় দ্রুত উত্তর পাবেন; রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <a
@@ -161,7 +161,7 @@ export default function FAQPage() {
                 <span aria-hidden="true">→</span>
               </a>
               <Link
-                href={ORDER_WHATSAPP_URL}
+                href={orderWhatsAppUrl("জিজ্ঞাসা")}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] border-2 border-ink-on-dark/30 text-ink-on-dark font-bold px-8 py-4 rounded-xl hover:border-ink-on-dark/60 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
               >
                 ৳৩৬৯-এ অর্ডার করুন

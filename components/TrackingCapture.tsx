@@ -11,7 +11,7 @@
 
 import { useEffect } from "react";
 import { TRACKING_WORKER_URL } from "@/lib/config";
-import { getTrackingCode } from "@/lib/tracking";
+import { getTrackingCode, reportButtonEvent } from "@/lib/tracking";
 
 export function TrackingCapture() {
   useEffect(() => {
@@ -38,6 +38,23 @@ export function TrackingCapture() {
         }
       })
       .catch(() => undefined);
+  }, []);
+
+  // ফ্রি গাইড ও WhatsApp বোতামের চাপ গোনা — কোন ধাপে মানুষ থামছে বুঝতে।
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a");
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      const place =
+        a.getAttribute("data-place") ||
+        (window.location.pathname.startsWith("/book") ? "বই" : "হোম");
+      if (href.includes("wa.me/")) reportButtonEvent("wa_click", place);
+      else if (href === "/book/" || href === "/book")
+        reportButtonEvent("free_click", place);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   return null;

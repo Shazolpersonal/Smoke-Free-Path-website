@@ -1,4 +1,4 @@
-import { GIFT_WHATSAPP_URL, ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { giftWhatsAppUrl, orderWhatsAppUrl } from "@/lib/whatsapp";
 
 /**
  * Bengali Copy - All Bengali text content for the website
@@ -17,11 +17,11 @@ export const HOME_SECTIONS = {
       "এই পথে ধূমপান মানে ধোঁয়ার মাধ্যমে নেওয়া নেশা—সিগারেট, গাঁজা, ইয়াবা ও একই ধরনের অভ্যাস।",
     platformLine: "অ্যাপ ৩টি শুধু Android-এ চলে। বই ও অডিও iPhone ও কম্পিউটারেও চলবে।",
     timelineLine: "আজ রাতে প্রস্তুতি, পরের সকালই দিন ১। তারপর ৪১ দিন, প্রতিদিন একটা করে পদক্ষেপ।",
-    giftCta: { label: "প্রিয়জনের জন্য উপহার দিন →", href: GIFT_WHATSAPP_URL },
+    giftCta: { label: "প্রিয়জনের জন্য উপহার দিন →", href: giftWhatsAppUrl("হোম") },
     whatsappLine: "কেনার আগে কোনো প্রশ্ন থাকলে WhatsApp-এ লিখুন। কথা বলেই সিদ্ধান্ত নিন।",
     primaryCta: {
-      label: "আজই শুরু করুন — ৳৩৬৯",
-      href: ORDER_WHATSAPP_URL,
+      label: "WhatsApp-এ অর্ডার করুন — ৳৩৬৯",
+      href: orderWhatsAppUrl("দাম-কার্ড"),
     },
     secondaryCta: {
       label: "ফ্রি প্রিভিউ →",
@@ -116,12 +116,12 @@ export const HOME_SECTIONS = {
     medicalNote:
       "চিকিৎসা নয়। ইয়াবা/একাধিক নেশা বা তীব্র সমস্যায় ডাক্তার দেখান; জরুরিতে ৯৯৯।",
     primaryCta: {
-      label: "আজই শুরু করুন",
-      href: ORDER_WHATSAPP_URL,
+      label: "WhatsApp-এ অর্ডার করুন",
+      href: orderWhatsAppUrl("শেষ-অংশ"),
     },
     secondaryCta: {
       label: "প্রিয়জনকে উপহার দিন",
-      href: GIFT_WHATSAPP_URL,
+      href: giftWhatsAppUrl("শেষ-অংশ"),
     },
   },
 } as const;

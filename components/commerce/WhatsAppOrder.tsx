@@ -4,7 +4,7 @@ import {
   PAYMENT_ACCOUNT_NAME,
   formatBdPhoneDisplay,
 } from "@/lib/config";
-import { GIFT_WHATSAPP_URL, ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { giftWhatsAppUrl, orderWhatsAppUrl } from "@/lib/whatsapp";
 import { CopyNumberButton } from "@/components/ui/CopyNumberButton";
 
 /**
@@ -15,7 +15,7 @@ import { CopyNumberButton } from "@/components/ui/CopyNumberButton";
  */
 export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
   const isGift = variant === "gift";
-  const waUrl = isGift ? GIFT_WHATSAPP_URL : ORDER_WHATSAPP_URL;
+  const waUrl = isGift ? giftWhatsAppUrl("অর্ডার-কার্ড") : orderWhatsAppUrl("অর্ডার-কার্ড");
   const steps = [
     {
       title: "হোয়াটসঅ্যাপে বার্তা পাঠান",

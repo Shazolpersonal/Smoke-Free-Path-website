@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ShareBar } from "@/components/ui/ShareBar";
-import { GIFT_WHATSAPP_URL, ORDER_WHATSAPP_URL } from "@/lib/whatsapp";
+import { giftWhatsAppUrl, orderWhatsAppUrl } from "@/lib/whatsapp";
 import {
   SITE_URL,
   WHATSAPP_NUMBER,
@@ -13,8 +13,8 @@ import {
 export function Footer() {
   const links = [
     { href: "/book", label: "ফ্রি গাইড" },
-    { href: ORDER_WHATSAPP_URL, label: "সম্পূর্ণ প্যাকেজ কিনুন" },
-    { href: GIFT_WHATSAPP_URL, label: "উপহার দিন" },
+    { href: orderWhatsAppUrl("ফুটার"), label: "সম্পূর্ণ প্যাকেজ কিনুন" },
+    { href: giftWhatsAppUrl("ফুটার"), label: "উপহার দিন" },
     { href: "/faq", label: "সাধারণ জিজ্ঞাসা" },
     { href: "/install-guide", label: "ইনস্টল গাইড" },
     { href: "/story", label: "গল্প ও তথ্য" },

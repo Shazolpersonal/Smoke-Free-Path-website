@@ -67,6 +67,14 @@ export default function BookPage() {
                   <p>সাথে ৫টি বাংলা অডিও এখনই শুনতে পারবেন।</p>
                   <p>টাকা লাগবে না, লগইনও নয়। ভালো লাগলে তবেই সম্পূর্ণ প্যাকেজের সিদ্ধান্ত নিন।</p>
                 </div>
+                <div className="grid gap-2 sm:grid-cols-2" aria-label="ফ্রি গাইড বনাম সম্পূর্ণ প্যাকেজ">
+                  <p className="rounded-xl bg-white-pure/[0.08] px-4 py-3 font-noto-bengali text-[15px] leading-[1.7]">
+                    <strong className="font-hind-siliguri text-gold-glow">ফ্রি গাইডে:</strong> বইয়ের শুরু, অধ্যায় ১–৩ ও ৫টি অডিও।
+                  </p>
+                  <p className="rounded-xl border border-gold-royal/50 bg-white-pure/[0.1] px-4 py-3 font-noto-bengali text-[15px] leading-[1.7]">
+                    <strong className="font-hind-siliguri text-gold-glow">সম্পূর্ণ প্যাকেজে:</strong> পুরো বই, ৩৫টি অডিও ও তিন অ্যাপ — সবসহ একবারই ৳{bundlePriceBn}।
+                  </p>
+                </div>
                 <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-[1.7]">
                   বই ও অডিও সব ফোনে চলবে; অ্যাপ ৩টি শুধু Android-এ।
                 </p>
@@ -152,7 +160,7 @@ export default function BookPage() {
               </ul>
             </div>
             <div className="rounded-2xl border border-gold-royal/50 bg-white-pure/[0.1] p-4">
-              <h3 className="font-hind-siliguri text-lg font-bold text-gold-glow">সম্পূর্ণ প্যাকেজে আরও</h3>
+              <h3 className="font-hind-siliguri text-lg font-bold text-gold-glow">সম্পূর্ণ প্যাকেজে যা আরও পাবেন</h3>
               <ul className="mt-2 space-y-1.5 font-noto-bengali text-base leading-[1.7]">
                 <li>✓ পুরো বই (১৩ অধ্যায়) + ৪১ দিনের ডায়েরি</li>
                 <li>✓ ৩৫টি অডিও + প্রিন্টেবল PDF</li>

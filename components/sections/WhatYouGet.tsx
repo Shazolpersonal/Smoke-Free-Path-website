@@ -177,9 +177,12 @@ export function WhatYouGet() {
 
         {/* তিন অ্যাপ — বড় কার্ড, আসল ভিডিও পোস্টার (বানানো screenshot নয়) */}
         <div>
-          <h3 className="mb-4 text-center font-hind-siliguri text-2xl font-bold text-white-pure">
+          <h3 className="mb-2 text-center font-hind-siliguri text-2xl font-bold text-white-pure">
             সঙ্গে তিনটি অ্যাপ
           </h3>
+          <p className="mb-4 text-center font-noto-bengali text-[15px] leading-[1.7] text-ink-on-dark">
+            অ্যাপ তিনটি সম্পূর্ণ প্যাকেজে মিলবে — ফ্রি গাইডে বই-অডিওর শুরু।
+          </p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {whatYouGet.apps.map((app, index) => {
               const { icon: Icon, line } = APP_LINES[index] ?? APP_LINES[0];
@@ -223,6 +226,9 @@ export function WhatYouGet() {
                     <p className="font-noto-bengali text-[17px] leading-[1.75] text-charcoal/90">
                       {line}
                     </p>
+                    <span className="mt-auto inline-flex w-fit rounded-full bg-emerald-deep/10 px-3 py-1 font-hind-siliguri text-sm font-bold text-emerald-deep">
+                      সম্পূর্ণ প্যাকেজে
+                    </span>
                   </div>
                 </article>
               );
@@ -267,7 +273,7 @@ export function WhatYouGet() {
                     href={app.href}
                     className="inline-flex min-h-[44px] items-center font-hind-siliguri text-[15px] text-emerald-deep underline underline-offset-4 decoration-emerald-deep/30 hover:text-gold-bronze transition-colors"
                   >
-                    ফ্রি গাইডে দেখুন →
+                    অ্যাপ সম্পূর্ণ প্যাকেজে · ফ্রি গাইডে বই-অডিওর শুরু দেখুন →
                   </Link>
                 </div>
               );

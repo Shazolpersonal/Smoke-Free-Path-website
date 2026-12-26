@@ -9,11 +9,25 @@
  * Renders nothing and shows nothing to the visitor.
  */
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { TRACKING_WORKER_URL } from "@/lib/config";
 import { getTrackingCode, reportButtonEvent } from "@/lib/tracking";
 
+function placeForPath(path: string): string {
+  if (path.startsWith("/book")) return "বই";
+  if (path.startsWith("/checkout")) return "অর্ডার";
+  if (path.startsWith("/gift")) return "উপহার";
+  if (path.startsWith("/faq")) return "জিজ্ঞাসা";
+  if (path.startsWith("/story")) return "গল্প";
+  if (path.startsWith("/contact")) return "যোগাযোগ";
+  if (path.startsWith("/policy")) return "নীতি";
+  return "হোম";
+}
+
 export function TrackingCapture() {
+  const pathname = usePathname() || "/";
+  const lastBookViewPath = useRef<string | null>(null);
   useEffect(() => {
     const code = getTrackingCode();
     if (!code) return;
@@ -47,10 +61,14 @@ export function TrackingCapture() {
       if (!a) return;
       const href = a.getAttribute("href") || "";
       const place =
-        a.getAttribute("data-place") ||
-        (window.location.pathname.startsWith("/book") ? "বই" : "হোম");
+        a.getAttribute("data-place") || placeForPath(window.location.pathname);
       if (href.includes("wa.me/")) reportButtonEvent("wa_click", place);
-      else if (href === "/book/" || href === "/book")
+      else if (
+        href === "/book/" ||
+        href === "/book" ||
+        href.startsWith("/book#") ||
+        href.startsWith("/book/#")
+      )
         reportButtonEvent("free_click", place);
     };
     document.addEventListener("click", onClick, true);
@@ -60,9 +78,18 @@ export function TrackingCapture() {
 
   // পেজ দেখা, স্ক্রল, থাকার সময়, অডিও — ব্যক্তিগত তথ্য নয়, শুধু ধাপের সংখ্যা।
   useEffect(() => {
-    const path = window.location.pathname;
-    const place = path.startsWith("/book") ? "বই" : "হোম";
-    if (path.startsWith("/book")) reportButtonEvent("book_view", place);
+    const path = pathname;
+    const place = placeForPath(path);
+    // হোম থেকে ভেতরে /book/-এ গেলেও (client navigation) book_view জমা হবে;
+    // একই পেজে আবার render হলে দ্বিতীয়বার নয়।
+    if (path.startsWith("/book")) {
+      if (lastBookViewPath.current !== path) {
+        lastBookViewPath.current = path;
+        reportButtonEvent("book_view", place);
+      }
+    } else {
+      lastBookViewPath.current = null;
+    }
     const sent = new Set<string>();
     const onScroll = () => {
       const h = document.documentElement;
@@ -75,8 +102,14 @@ export function TrackingCapture() {
       }
     };
     const onPlay = (e: Event) => {
-      if ((e.target as HTMLElement)?.tagName === "AUDIO" && !sent.has("audio")) {
-        sent.add("audio"); reportButtonEvent("audio_play", place);
+      const el = e.target as HTMLAudioElement | null;
+      if (el?.tagName === "AUDIO") {
+        const file = (el.currentSrc || el.src || "").split("/").pop() || "audio";
+        const key = `audio:${file}`;
+        if (!sent.has(key)) {
+          sent.add(key);
+          reportButtonEvent("audio_play", `${place}:${file}`.slice(0, 48));
+        }
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -89,6 +122,6 @@ export function TrackingCapture() {
       document.removeEventListener("play", onPlay, true);
       timers.forEach(clearTimeout);
     };
-  }, []);
+  }, [pathname]);
   return null;
 }

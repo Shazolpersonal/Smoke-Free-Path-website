@@ -108,6 +108,7 @@ export function SosBreath() {
           )}
           <Link
             href="/book#sos"
+            data-place="হোম-SOS-ফ্রি"
             className="min-h-[48px] inline-flex items-center px-6 py-3 rounded-full border border-gold-royal/40 text-ink-on-dark font-semibold font-hind-siliguri"
           >
             পূর্ণ SOS গাইড ফ্রি পড়ুন

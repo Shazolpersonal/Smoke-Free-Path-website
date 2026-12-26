@@ -11,6 +11,7 @@ import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
 import { questionWhatsAppUrl } from "@/lib/whatsapp";
 import { PaymentNumbers } from "@/components/commerce/PaymentNumbers";
+import { DELIVERY_LINE, GATE_LINE } from "@/lib/site-copy";
 
 /**
  * PriceAndPromise — streamlined Section 5.
@@ -62,7 +63,7 @@ export function PriceAndPromise() {
 
             <div className="pt-4 border-t border-white-pure/10 space-y-2 text-[17px] font-noto-bengali leading-[1.7]">
               <p className="text-ink-on-dark">
-                {priceAndPromise.refundLine}{" "}
+                {priceAndPromise.refundLine} আবেদন WhatsApp-এও করা যাবে।{" "}
                 <Link
                   href={priceAndPromise.refundLink.href}
                   className="font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure font-hind-siliguri"
@@ -76,16 +77,17 @@ export function PriceAndPromise() {
             </div>
 
             <ol className="space-y-2 border-t border-white-pure/10 pt-4 font-noto-bengali text-[15px] leading-[1.7] text-ink-on-dark">
-              <li><strong className="font-hind-siliguri text-gold-glow">১. WhatsApp-এ বার্তা দিন</strong> — কিনতে হবে না, আগে কথা হবে।</li>
-              <li><strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে ৳৩৬৯ পাঠান</strong> — পেমেন্ট নম্বর নিচেই দেওয়া আছে। পাঠানোর আগে অ্যাকাউন্টের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন। WhatsApp নম্বরে টাকা পাঠাবেন না।</li>
-              <li><strong className="font-hind-siliguri text-gold-glow">৩. প্যাকেজ WhatsApp-এ</strong> — সকাল ৯টা–রাত ১১টায় যাচাইয়ের পর সাধারণত ১ ঘণ্টায়। রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।</li>
+              <li><strong className="font-hind-siliguri text-gold-glow">১. আগে WhatsApp-এ বার্তা</strong> — তৈরি বার্তাটা পাঠালেই হবে।</li>
+              <li><strong className="font-hind-siliguri text-gold-glow">২. তারপর পেমেন্ট নম্বরে টাকা</strong> — বিকাশ/নগদে ৳৩৬৯। — পেমেন্ট নম্বর নিচেই দেওয়া আছে। পাঠানোর আগে অ্যাকাউন্টের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন। WhatsApp নম্বরে টাকা পাঠাবেন না।</li>
+              <li><strong className="font-hind-siliguri text-gold-glow">৩. প্রমাণ, যাচাই, ডেলিভারি</strong> — TrxID অথবা স্ক্রিনশট যেকোনো একটা পাঠালেই যাচাই, তারপর ডেলিভারি — {DELIVERY_LINE}। রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।</li>
             </ol>
 
             <PaymentNumbers dark />
             <p className="font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
               পাঠাবেন ৳৩৬৯। Send Money চার্জ থাকলে আলাদা — মোটটা আপনার
               অ্যাপেই দেখাবে। ফেরতে চার্জসহ পুরো টাকা ফেরত। টাকা পাঠানোর পর
-              শুধু লেনদেনের নম্বরটি WhatsApp-এ লিখে পাঠান:{" "}
+              TrxID অথবা স্ক্রিনশট, যেকোনো একটা WhatsApp-এ পাঠান। TrxID পাঠালে
+              এভাবে লিখতে পারেন:{" "}
               <strong>পেমেন্ট করেছি। মাধ্যম: বিকাশ/নগদ। TrxID: ______। সময়: ______।</strong>
             </p>
 
@@ -95,13 +97,14 @@ export function PriceAndPromise() {
                 href={HOME_SECTIONS.hero.primaryCta.href}
                 size="lg"
                 noShimmer
+                dataPlace="দাম-কার্ড-অর্ডার"
                 className="w-full sm:w-auto"
               >
                 {priceAndPromise.orderCtaLabel}
               </CTAButton>
             </div>
             <p className="font-noto-bengali text-sm leading-[1.6] text-ink-on-dark-muted">
-              বোতামে চাপ দিলে টাকা কাটবে না — আগে WhatsApp-এ কথা হবে,
+              {GATE_LINE} বোতামে চাপ দিলেই টাকা কাটবে না —
               সিদ্ধান্ত আপনার। আপনার পরিচয় গোপন থাকবে। PIN/OTP কখনো চাওয়া হবে না।
             </p>
             <a

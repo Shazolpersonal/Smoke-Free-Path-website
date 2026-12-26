@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
   const descriptions: Record<string, string> = {
     refund:
-      "কেনার পর পুরো ৪১ দিন মেনে চলেও যদি আপনার কাজ না হয়, তাহলে নিজের ৩টি কারণ লিখলেই টাকা ফেরত — রিফান্ড পলিসি।",
+      "পুরো ৪১ দিন মেনে চলেও কাজ না হলে প্রমাণ ছাড়া ৩টি কারণে চার্জসহ পুরো টাকা ফেরত — রিফান্ড পলিসি।",
     privacy:
-      "অর্ডারে নাম, ইমেইল, মোবাইল ও TrxID এবং কল-লিংকের ৩০ দিনের কুকি — আপনার তথ্য কীভাবে ব্যবহৃত হয় তার সৎ বিবরণ।",
+      "অর্ডারে WhatsApp নম্বর, বার্তা ও পেমেন্টের প্রমাণ (TrxID অথবা স্ক্রিনশট, যেকোনো একটা) এবং কল-লিংকের ৩০ দিনের কুকি — আপনার তথ্য কীভাবে ব্যবহৃত হয় তার সৎ বিবরণ।",
     terms: "ধোঁয়া-মুক্ত পথ বই + ৩টি অ্যাপ + অডিওবুক ও PDF বান্ডেল ব্যবহারের সহজ শর্তাবলী।",
   };
   const title = titles[resolvedParams.slug] || "পলিসি | ধোঁয়া-মুক্ত পথ";
@@ -88,8 +88,8 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
           <p className="text-base text-charcoal/90 font-noto-bengali leading-relaxed mb-8 max-w-lg">
             আপনার যাত্রা শুরু করতে প্রস্তুত? কোনো দ্বিধা ছাড়া শুরু করুন, প্রতিটি ধাপে আমরা আছি আপনার পাশে।
           </p>
-          <CTAButton variant="luxe" href={orderWhatsAppUrl("নীতি")} size="lg" className="w-full sm:w-auto font-hind-siliguri">
-            চেকআউট পেজে যান
+          <CTAButton variant="luxe" href={orderWhatsAppUrl("নীতি")} size="lg" dataPlace="নীতি-অর্ডার" className="w-full sm:w-auto font-hind-siliguri">
+            WhatsApp-এ অর্ডার করুন — ৳৩৬৯
           </CTAButton>
         </div>
       </div>

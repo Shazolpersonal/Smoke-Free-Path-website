@@ -5,6 +5,7 @@ import { Gift } from "lucide-react";
 import { SectionWrapper, CTAButton, LuxeBackground } from "@/components/ui";
 import { HOME_SECTIONS } from "@/content";
 import { EASE_LUXE } from "@/lib/motion";
+import { questionWhatsAppUrl } from "@/lib/whatsapp";
 
 export function FinalCTA() {
   const { finalCta } = HOME_SECTIONS;
@@ -37,6 +38,7 @@ export function FinalCTA() {
             href={finalCta.primaryCta.href}
             size="lg"
             noShimmer
+            dataPlace="শেষ-অংশ-অর্ডার"
             ariaLabel="WhatsApp-এ অর্ডার করুন"
           >
             <span>{finalCta.primaryCta.label}</span>
@@ -47,11 +49,24 @@ export function FinalCTA() {
             tone="light"
             href={finalCta.secondaryCta.href}
             size="lg"
+            dataPlace="শেষ-অংশ-উপহার"
             icon={<Gift className="w-4 h-4" aria-hidden="true" />}
           >
             {finalCta.secondaryCta.label}
           </CTAButton>
         </div>
+
+        <p>
+          <a
+            href={questionWhatsAppUrl("শেষ-অংশ")}
+            data-place="শেষ-অংশ-প্রশ্ন"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center font-hind-siliguri text-[15px] font-semibold text-emerald-deep underline underline-offset-4 hover:text-gold-bronze"
+          >
+            কিনতে হবে না — আগে প্রশ্ন করুন →
+          </a>
+        </p>
 
         <p className="text-sm text-charcoal/75 font-noto-bengali leading-[1.65] max-w-[58ch] mx-auto">
           {finalCta.medicalNote}

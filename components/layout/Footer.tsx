@@ -12,9 +12,9 @@ import {
 /** ছোট Footer — ব্র্যান্ড, সব লিংক এক সারিতে গোছানো, যোগাযোগ ও সতর্কতা। */
 export function Footer() {
   const links = [
-    { href: "/book", label: "ফ্রি গাইড" },
-    { href: orderWhatsAppUrl("ফুটার"), label: "সম্পূর্ণ প্যাকেজ কিনুন" },
-    { href: giftWhatsAppUrl("ফুটার"), label: "উপহার দিন" },
+    { href: "/book/", label: "ফ্রি গাইড", place: "ফুটার-ফ্রি" },
+    { href: orderWhatsAppUrl("ফুটার"), label: "WhatsApp-এ অর্ডার করুন", place: "ফুটার-অর্ডার" },
+    { href: giftWhatsAppUrl("ফুটার"), label: "উপহার দিন", place: "ফুটার-উপহার" },
     { href: "/faq", label: "সাধারণ জিজ্ঞাসা" },
     { href: "/install-guide", label: "ইনস্টল গাইড" },
     { href: "/story", label: "গল্প ও তথ্য" },
@@ -64,7 +64,7 @@ export function Footer() {
           <ul className="flex flex-wrap items-center justify-center gap-x-4">
             {links.map((link) => (
               <li key={link.href + link.label}>
-                <Link href={link.href} className={linkClass}>
+                <Link href={link.href} className={linkClass} data-place={"place" in link ? link.place : undefined} {...(link.href.includes("wa.me/") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {link.label}
                 </Link>
               </li>
@@ -72,6 +72,7 @@ export function Footer() {
             <li>
               <a
                 href={`https://wa.me/${whatsappIntl}`}
+                data-place="ফুটার-WhatsApp"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={linkClass}

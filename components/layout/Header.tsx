@@ -161,7 +161,7 @@ export function Header() {
           {/* Right Side */}
           <div className="flex items-center gap-3">
             <div className="hidden md:block">
-              <CTAButton href={orderWhatsAppUrl("হেডার")} variant="luxe" size="sm" noShimmer>
+              <CTAButton href={orderWhatsAppUrl("হেডার")} variant="luxe" size="sm" noShimmer dataPlace="হেডার-অর্ডার">
                 অর্ডার করুন — ৳৩৬৯
               </CTAButton>
             </div>
@@ -241,8 +241,8 @@ export function Header() {
                   );
                 })}
                 <div className="pt-3">
-                  <CTAButton href={orderWhatsAppUrl("হেডার")} variant="luxe" fullWidth noShimmer>
-                    ৳৩৬৯ — এখনই শুরু করুন
+                  <CTAButton href={orderWhatsAppUrl("হেডার")} variant="luxe" fullWidth noShimmer dataPlace="হেডার-মোবাইল-অর্ডার">
+                    WhatsApp-এ অর্ডার করুন — ৳৩৬৯
                   </CTAButton>
                 </div>
               </nav>

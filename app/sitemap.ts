@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ).replace(/\/$/, "");
 
   // স্থির তারিখ: প্রতিটি deploy-এ সব পেজ 'সদ্য বদলেছে' দেখানো ভুল সংকেত।
-  const now = new Date("2026-12-10");
+  const now = new Date("2026-12-26");
 
   return [
     {

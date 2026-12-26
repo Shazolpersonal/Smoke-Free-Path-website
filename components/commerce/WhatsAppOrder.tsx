@@ -1,36 +1,37 @@
 import { PAYMENT_ACCOUNT_NAME } from "@/lib/config";
-import { giftWhatsAppUrl, orderWhatsAppUrl } from "@/lib/whatsapp";
+import { giftWhatsAppUrl, orderWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
+import { DELIVERY_LINE, GATE_LINE, REFUND_LINE } from "@/lib/site-copy";
 import { PaymentNumbers } from "@/components/commerce/PaymentNumbers";
 
 /**
  * হোয়াটসঅ্যাপ অর্ডার পেজ (সজলের সিদ্ধান্ত, ১৫ ডিসেম্বর ২০২৬):
- * বার্তা → বিকাশ/নগদে টাকা → স্ক্রিনশট/লেনদেনের নম্বর →
+ * আগে বার্তা → পেমেন্ট নম্বরে টাকা → TrxID অথবা স্ক্রিনশট যেকোনো একটা →
  * যাচাইয়ের পর হোয়াটসঅ্যাপেই ডাউনলোড লিংক। অটোমেট ডেলিভারির দাবি নেই।
- * ডেলিভারির সময় (সজলের সিদ্ধান্ত): সকাল ৯টা–রাত ১১টা, যাচাইয়ের পর ১ ঘণ্টার মধ্যে; বাইরে হলে পরদিন সকাল ৯টার পর।
+ * ডেলিভারি: সকাল ৯টা–রাত ১১টা, টাকা যাচাইয়ের পর ১ ঘণ্টার মধ্যে WhatsApp-এ।
  */
 export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
   const isGift = variant === "gift";
   const waUrl = isGift ? giftWhatsAppUrl("অর্ডার-কার্ড") : orderWhatsAppUrl("অর্ডার-কার্ড");
   const steps = [
     {
-      title: "হোয়াটসঅ্যাপে বার্তা পাঠান",
+      title: "আগে WhatsApp-এ বার্তা",
       body: isGift
         ? "নিচের বোতামে চাপ দিলেই তৈরি বার্তাসহ হোয়াটসঅ্যাপ খুলবে। বার্তাটি পাঠিয়ে দিন, প্রিয়জনের নামটাও লিখে দিতে পারেন।"
         : "নিচের বোতামে চাপ দিলেই তৈরি বার্তাসহ হোয়াটসঅ্যাপ খুলবে। বার্তাটি পাঠিয়ে দিন।",
     },
     {
-      title: "বিকাশ বা নগদে ৩৬৯ টাকা পাঠান",
-      body: "নিচের নম্বরে সেন্ড মানি করুন। পাঠানোর আগে অ্যাকাউন্টের নাম মিলিয়ে নিন।",
+      title: "তারপর পেমেন্ট নম্বরে টাকা",
+      body: "বিকাশ বা নগদে ৩৬৯ টাকা নিচের পেমেন্ট নম্বরে সেন্ড মানি করুন। পাঠানোর আগে অ্যাকাউন্টের নাম মিলিয়ে নিন। WhatsApp নম্বরে টাকা নয়।",
     },
     {
-      title: "স্ক্রিনশট বা লেনদেনের নম্বর পাঠান",
-      body: "টাকা পাঠানোর পর স্ক্রিনশট অথবা লেনদেনের নম্বর (TrxID) একই হোয়াটসঅ্যাপে পাঠান।",
+      title: "TrxID অথবা স্ক্রিনশট, যেকোনো একটা পাঠান",
+      body: "টাকা পাঠানোর পর TrxID অথবা স্ক্রিনশট, যেকোনো একটা একই WhatsApp-এ পাঠালেই যাচাই হবে।",
     },
     {
-      title: "যাচাইয়ের পর হোয়াটসঅ্যাপেই লিংক পাবেন",
+      title: "তারপর ডেলিভারি",
       body: isGift
-        ? "টাকা মিলিয়ে দেখার পর ডাউনলোড লিংক আপনার হোয়াটসঅ্যাপে পাঠানো হবে — সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন।"
-        : "টাকা মিলিয়ে দেখার পর ডাউনলোড লিংক এই হোয়াটসঅ্যাপেই পাঠানো হবে।",
+        ? `ডেলিভারি — ${DELIVERY_LINE}। সেখান থেকে প্রিয়জনকে পাঠিয়ে দেবেন।`
+        : `ডেলিভারি — ${DELIVERY_LINE}।`,
     },
   ];
   return (
@@ -52,7 +53,7 @@ export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
         <div className="p-6 sm:p-8 md:p-12">
           <div className="mb-8 rounded-2xl border border-emerald-deep/15 bg-cream-parchment/70 p-5 md:p-6">
             <p className="text-base font-bold text-emerald-deep font-hind-siliguri leading-[1.65] mb-3">
-              এই ৳৩৬৯ বান্ডেলে যা যা পাচ্ছেন (একবার পেমেন্ট, সারাজীবনের অ্যাক্সেস):
+              এই ৳৩৬৯ বান্ডেলে যা যা পাচ্ছেন (একবার পেমেন্ট — একবার কিনলে প্যাকেজ আপনার কাছেই থাকবে):
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base text-charcoal/90 font-noto-bengali leading-relaxed">
               <li>✅ ৩টি Android অ্যাপ (মুহূর্ত ব্রেথ, ৩৬৯ ধোঁয়া-মুক্ত পথ, পদক্ষেপ ধোঁয়া-মুক্ত পথ)</li>
@@ -83,13 +84,27 @@ export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
             ))}
           </ol>
 
+          <p className="mb-4 text-center text-sm font-noto-bengali text-charcoal/80 leading-relaxed">
+            {GATE_LINE}
+          </p>
           <a
             href={waUrl}
+            data-place={isGift ? "উপহার-অর্ডার" : "অর্ডার-কার্ড-অর্ডার"}
             target="_blank"
             rel="noopener noreferrer"
             className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-emerald-deep px-6 py-4 text-center text-lg font-bold font-hind-siliguri text-white-pure transition-all hover:bg-emerald-bright active:scale-[0.99]"
           >
-            হোয়াটসঅ্যাপে বার্তা পাঠান — ৳৩৬৯
+            WhatsApp-এ অর্ডার করুন — ৳৩৬৯
+          </a>
+
+          <a
+            href={questionWhatsAppUrl("অর্ডার-কার্ড")}
+            data-place={isGift ? "উপহার-প্রশ্ন" : "অর্ডার-কার্ড-প্রশ্ন"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-2xl border-2 border-emerald-deep/40 px-6 py-3 text-center text-base font-bold font-hind-siliguri text-emerald-deep transition-colors hover:bg-emerald-deep/5"
+          >
+            আগে প্রশ্ন করুন — কিনতে বাধ্য নন
           </a>
 
           <div className="mt-8 rounded-2xl border border-gold-royal/30 bg-cream-parchment/70 p-5 md:p-6">
@@ -105,20 +120,19 @@ export function WhatsAppOrder({ variant }: { variant: "self" | "gift" }) {
             <PaymentNumbers />
             <p className="mt-4 text-sm text-charcoal/80 font-noto-bengali leading-relaxed">
               ভুল নম্বরে পাঠাবেন না — নম্বর ও নাম দুটোই মিলিয়ে তারপর পাঠান।
-              টাকা পাঠানোর পর শুধু লেনদেনের নম্বরটি WhatsApp-এ লিখে পাঠান:{" "}
+              টাকা পাঠানোর পর TrxID অথবা স্ক্রিনশট, যেকোনো একটা WhatsApp-এ
+              পাঠান। TrxID পাঠালে এভাবে লিখতে পারেন:{" "}
               <strong>পেমেন্ট করেছি। মাধ্যম: বিকাশ/নগদ। TrxID: ______। সময়: ______।</strong>
             </p>
           </div>
 
           {/* ডেলিভারির সময়: সজলের সিদ্ধান্ত, ১৫ ডিসেম্বর ২০২৬ */}
           <p className="mt-6 rounded-xl border border-emerald-deep/15 bg-emerald-deep/5 px-4 py-3 text-center text-sm sm:text-base font-noto-bengali text-charcoal/90 leading-relaxed">
-            ডেলিভারির সময়: সকাল ৯টা–রাত ১১টার মধ্যে টাকা যাচাই হলে ১ ঘণ্টার মধ্যে ডেলিভারি; এই সময়ের বাইরে অর্ডার হলে পরদিন সকাল ৯টার পর। টাকা মিলিয়ে দেখার পর লিংক
-            হোয়াটসঅ্যাপেই পাঠানো হবে।
+            ডেলিভারি — {DELIVERY_LINE}। এই সময়ের বাইরে বার্তা রেখে যান, সকালে উত্তর পাবেন।
           </p>
 
           <p className="mt-6 text-center text-sm sm:text-base font-noto-bengali text-charcoal/90 leading-relaxed">
-            পুরো ৪১ দিন মেনে চলেও কাজ না হলে প্রমাণ ছাড়া শুধু ৩টি কারণ লিখে
-            পাঠান—চার্জসহ পুরো টাকা ফেরত।
+            {REFUND_LINE}। আবেদন WhatsApp-এও করা যাবে।
           </p>
           <p className="mt-3 text-center text-sm font-noto-bengali text-charcoal/80 leading-relaxed">
             আজ প্রস্তুতির দিন, পরের সকালই দিন ১ — ইনশাআল্লাহ।

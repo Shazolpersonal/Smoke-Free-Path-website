@@ -175,6 +175,7 @@ export default function StoryPage() {
         <div className="text-center">
           <CTAButton
             href={orderWhatsAppUrl("গল্প")}
+            dataPlace="গল্প-অর্ডার"
             variant="luxe"
             size="lg"
             className="w-full sm:w-auto font-hind-siliguri"

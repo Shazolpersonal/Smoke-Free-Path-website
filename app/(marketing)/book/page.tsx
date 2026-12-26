@@ -6,6 +6,15 @@ import { BOOK_PREVIEW_META } from "@/content";
 import { BUNDLE_PRICE } from "@/lib/config";
 import { orderWhatsAppUrl, giftWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
 import { PaymentNumbers } from "@/components/commerce/PaymentNumbers";
+import { DELIVERY_LINE, GATE_LINE, REFUND_LINE } from "@/lib/site-copy";
+
+const FREE_AUDIOS = [
+  { src: "/audio/book-preview/ch_00.mp3", title: "১. শুরুর কথা, গল্প ও জরুরি সতর্কতা" },
+  { src: "/audio/book-preview/ch_01.mp3", title: "২. অধ্যায় ১ — নেশার খাঁচা ও ছয়টি মিথ্যা অজুহাত" },
+  { src: "/audio/book-preview/ch_02.mp3", title: "৩. অধ্যায় ২ — খুশির সুইচ নষ্ট হওয়ার গল্প" },
+  { src: "/audio/book-preview/ch_03.mp3", title: "৪. অধ্যায় ৩ — আপনি কোন ধাপে আছেন?" },
+  { src: "/audio/book-preview/sos_3min_guide.mp3", title: "৫. SOS — ৩ মিনিটের জরুরি উদ্ধার" },
+] as const;
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"] as const;
 
@@ -81,22 +90,28 @@ export default function BookPage() {
                 </p>
               </div>
 
-              {/* বড় ও স্পষ্ট অডিও — চাপ দিলেই প্রথম ফ্রি অডিও বাজবে */}
+              {/* ৫টি ফ্রি অডিও একসঙ্গে দৃশ্যমান তালিকায় — ট্যাবে লুকানো নয় */}
               <div className="max-w-xl space-y-2.5">
                 <p className="flex items-center gap-2 font-hind-siliguri text-lg font-bold text-gold-glow">
                   <Headphones className="w-6 h-6 flex-none" aria-hidden="true" />
-                  অডিও শুনুন — ফ্রি
+                  ৫টি অডিও শুনুন — ফ্রি
                 </p>
-                <audio
-                  controls
-                  preload="none"
-                  src="/audio/book-preview/ch_00.mp3"
-                  aria-label="প্রথম ফ্রি অডিও: শুরুর কথা, গল্প ও জরুরি সতর্কতা"
-                  className="h-14 w-full rounded-xl bg-gold-royal shadow-lg"
-                />
-                <p className="text-sm text-ink-on-dark-muted font-noto-bengali leading-[1.7]">
-                  প্রথম অডিও: শুরুর কথা, গল্প ও জরুরি সতর্কতা। বাকি ৪টি অডিও নিচের গাইডে অধ্যায় ধরে আছে।
-                </p>
+                <ul className="space-y-2.5">
+                  {FREE_AUDIOS.map((a) => (
+                    <li key={a.src} className="rounded-xl bg-white-pure/[0.06] px-3.5 py-3">
+                      <p className="mb-2 font-noto-bengali text-[15px] font-semibold leading-[1.6] text-ink-on-dark">
+                        {a.title}
+                      </p>
+                      <audio
+                        controls
+                        preload="none"
+                        src={a.src}
+                        aria-label={`ফ্রি অডিও: ${a.title}`}
+                        className="h-11 w-full rounded-lg bg-gold-royal"
+                      />
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -108,6 +123,9 @@ export default function BookPage() {
                 </a>
                 <Link
                   href={giftWhatsAppUrl("বই")}
+                  data-place="বই-উপহার"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center min-h-[48px] px-4 py-2 text-gold-glow font-hind-siliguri text-[15px] underline underline-offset-4 hover:text-white-pure transition-colors"
                 >
                   প্রিয়জনকে উপহার দিন
@@ -175,16 +193,16 @@ export default function BookPage() {
 
           <ol className="mt-6 grid gap-3 font-noto-bengali text-base leading-[1.7] md:grid-cols-3">
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
-              <strong className="font-hind-siliguri text-gold-glow">১. WhatsApp-এ অর্ডার</strong>
-              <br />তৈরি বার্তাটা পাঠালেই হবে।
+              <strong className="font-hind-siliguri text-gold-glow">১. আগে WhatsApp-এ বার্তা</strong>
+              <br />নিচের বোতামের তৈরি বার্তাটা পাঠালেই হবে।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
-              <strong className="font-hind-siliguri text-gold-glow">২. বিকাশ/নগদে ৳৩৬৯ পাঠান</strong>
-              <br />পেমেন্ট নম্বর নিচেই দেওয়া আছে; পাঠানোর আগে হিসাবের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন। WhatsApp নম্বরে টাকা নয়।
+              <strong className="font-hind-siliguri text-gold-glow">২. তারপর পেমেন্ট নম্বরে টাকা</strong>
+              <br />বিকাশ/নগদে ৳৩৬৯। পেমেন্ট নম্বর নিচেই দেওয়া আছে; পাঠানোর আগে হিসাবের নাম <strong>সজল ইসলাম</strong> মিলিয়ে নিন। WhatsApp নম্বরে টাকা নয়।
             </li>
             <li className="rounded-2xl bg-white-pure/[0.06] p-4">
-              <strong className="font-hind-siliguri text-gold-glow">৩. WhatsApp-এ ডেলিভারি</strong>
-              <br />সকাল ৯টা–রাত ১১টায় যাচাইয়ের পর ১ ঘণ্টায়।
+              <strong className="font-hind-siliguri text-gold-glow">৩. প্রমাণ, যাচাই, ডেলিভারি</strong>
+              <br />TrxID অথবা স্ক্রিনশট যেকোনো একটা পাঠালেই যাচাই, তারপর ডেলিভারি — {DELIVERY_LINE}।
             </li>
           </ol>
 
@@ -193,7 +211,8 @@ export default function BookPage() {
             <p className="mt-3 font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
               পাঠাবেন ৳৩৬৯। Send Money চার্জ থাকলে আলাদা — মোটটা আপনার
               অ্যাপেই দেখাবে। ফেরতে চার্জসহ পুরো টাকা ফেরত। টাকা পাঠানোর পর
-              শুধু লেনদেনের নম্বরটি WhatsApp-এ লিখে পাঠান:{" "}
+              TrxID অথবা স্ক্রিনশট, যেকোনো একটা WhatsApp-এ পাঠান। TrxID পাঠালে
+              এভাবে লিখতে পারেন:{" "}
               <strong>পেমেন্ট করেছি। মাধ্যম: বিকাশ/নগদ। TrxID: ______। সময়: ______।</strong>
             </p>
           </div>
@@ -201,7 +220,7 @@ export default function BookPage() {
           <div className="mt-6 grid gap-3 font-noto-bengali text-sm leading-[1.7] sm:grid-cols-3">
             <p className="flex gap-2">
               <RotateCcw className="mt-1 h-4 w-4 flex-none text-gold-glow" aria-hidden="true" />
-              পুরো ৪১ দিন মেনে চলেও কাজ না হলে প্রমাণ ছাড়া শুধু ৩টি কারণ লিখে পাঠান — চার্জসহ পুরো টাকা ফেরত।
+              {REFUND_LINE}। আবেদন WhatsApp-এও করা যাবে।
             </p>
             <p className="flex gap-2">
               <ShieldCheck className="mt-1 h-4 w-4 flex-none text-gold-glow" aria-hidden="true" />
@@ -213,23 +232,35 @@ export default function BookPage() {
             </p>
           </div>
 
-          <a
-            href={orderWhatsAppUrl("বই")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-gold-royal px-6 py-4 text-center font-hind-siliguri text-lg font-bold text-charcoal shadow-lg transition-colors hover:bg-gold-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow sm:w-auto sm:min-w-[22rem]"
-          >
-            WhatsApp-এ অর্ডার করুন — ৳{bundlePriceBn}
-          </a>
+          <p className="mt-7 font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
+            {GATE_LINE}
+          </p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href={orderWhatsAppUrl("বই")}
+              data-place="বই-শেষ-অর্ডার"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl bg-gold-royal px-6 py-4 text-center font-hind-siliguri text-lg font-bold text-charcoal shadow-lg transition-colors hover:bg-gold-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow sm:w-auto sm:min-w-[22rem]"
+            >
+              WhatsApp-এ অর্ডার করুন — ৳{bundlePriceBn}
+            </a>
+            <a
+              href={questionWhatsAppUrl("বই")}
+              data-place="বই-শেষ-প্রশ্ন"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xl border-2 border-gold-royal/60 px-6 py-4 text-center font-hind-siliguri text-lg font-bold text-gold-glow transition-colors hover:bg-white-pure/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-glow sm:w-auto"
+            >
+              আগে প্রশ্ন করুন
+            </a>
+          </div>
           <p className="mt-4 font-noto-bengali text-sm leading-[1.7] text-ink-on-dark-muted">
-            একবারের পেমেন্ট — মাসিক চার্জ নেই। ছাপানো বই/কুরিয়ার নয়; পুরো প্যাকেজ ডিজিটাল, WhatsApp-এই পাবেন।
+            একবারের পেমেন্ট — মাসিক চার্জ নেই। একবার কিনলে প্যাকেজ আপনার কাছেই থাকবে। ছাপানো বই/কুরিয়ার নয়; পুরো প্যাকেজ ডিজিটাল, WhatsApp-এই পাবেন।
           </p>
           <p className="mt-2 font-noto-bengali text-sm text-ink-on-dark-muted">
-            বোতামে চাপ দিলেই টাকা কাটবে না — আগে WhatsApp-এ কথা হবে, তারপর আপনার সিদ্ধান্ত। আপনার পরিচয় গোপন থাকবে।
+            বোতামে চাপ দিলেই টাকা কাটবে না — আগে WhatsApp-এ কথা হবে, তারপর আপনার সিদ্ধান্ত। প্রশ্ন করলেই কিনতে হবে না। আপনার পরিচয় গোপন থাকবে।
           </p>
-          <a href={questionWhatsAppUrl("বই")} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center font-hind-siliguri text-sm font-semibold text-gold-glow underline underline-offset-4 hover:text-white-pure">
-            আগে প্রশ্ন করি — কিনতে বাধ্য নন →
-          </a>
         </section>
       </div>
     </div>

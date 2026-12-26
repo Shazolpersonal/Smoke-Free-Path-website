@@ -71,7 +71,7 @@ export default function ContactPage() {
           <p className="text-lg md:text-xl text-ink-muted font-noto-bengali leading-[1.75] max-w-2xl mx-auto">
             আমি সাহায্য করতে এখানে আছি। যেকোনো প্রশ্ন বা সমস্যায় নির্দ্বিধায় আমাকে জানান।
             <br />
-            সকাল ৯টা–রাত ১১টায় বার্তা দিলে দ্রুত উত্তর পাবেন; অর্ডার যাচাইয়ের পর সাধারণত ১ ঘণ্টায় ডেলিভারি। রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।
+            আগে WhatsApp-এ বার্তা, তারপর পেমেন্ট নম্বরে টাকা, TrxID অথবা স্ক্রিনশট যেকোনো একটা পাঠালেই যাচাই, তারপর ডেলিভারি — সকাল ৯টা–রাত ১১টা, টাকা যাচাইয়ের পর ১ ঘণ্টার মধ্যে WhatsApp-এ। রাত ১১টার পর বার্তা রেখে যান, সকালে উত্তর পাবেন।
           </p>
         </div>
 
@@ -144,9 +144,12 @@ export default function ContactPage() {
           <div className="mt-8">
             <Link
               href={orderWhatsAppUrl("যোগাযোগ")}
+              data-place="যোগাযোগ-অর্ডার"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 min-h-[52px] bg-emerald-deep text-white-pure font-bold px-8 py-4 rounded-xl shadow-luxe-md hover:bg-emerald-bright hover:shadow-luxe-lg hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 font-hind-siliguri text-base md:text-lg"
             >
-              সব ঠিক থাকলে ৳৩৬৯-এ অর্ডার করুন
+              WhatsApp-এ অর্ডার করুন — ৳৩৬৯
               <span aria-hidden="true">→</span>
             </Link>
           </div>

@@ -30,6 +30,7 @@ import { BookMarkdown } from "./BookMarkdown";
 import { SosTimerWidget } from "./SosTimerWidget";
 import { reportButtonEvent } from "@/lib/tracking";
 import { orderWhatsAppUrl, giftWhatsAppUrl, questionWhatsAppUrl } from "@/lib/whatsapp";
+import { GATE_LINE, REFUND_LINE } from "@/lib/site-copy";
 
 interface BookPreviewReaderProps {
   mode?: "compact" | "full";
@@ -466,11 +467,12 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                         সম্পূর্ণ প্যাকেজ একবারই ৳{toBnNumberString(BUNDLE_PRICE, false)} — পুরো বই, ৪১ দিনের ডায়েরি, ৩৫টি অডিও, PDF ও ৩টি অ্যাপ। মাসিক চার্জ নেই।
                       </p>
                       <p className="text-sm sm:text-base font-noto-bengali leading-[1.75] opacity-90">
-                        পুরো ৪১ দিন মেনে চলেও কাজ না হলে প্রমাণ ছাড়া ৩টি কারণ লিখলেই চার্জসহ পুরো টাকা ফেরত।
+                        {REFUND_LINE}। আবেদন WhatsApp-এও করা যাবে।
                       </p>
                       <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
                         <Link
                           href={orderWhatsAppUrl("বই")}
+                          data-place="বই-পড়া-অর্ডার"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base font-noto-bengali hover:bg-gold-soft transition-colors"
@@ -480,15 +482,16 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                         </Link>
                         <Link
                           href={questionWhatsAppUrl("বই")}
+                          data-place="বই-পড়া-প্রশ্ন"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="min-h-[48px] inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-gold-royal/50 font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
                         >
-                          আগে প্রশ্ন করি — কিনতে বাধ্য নন
+                          আগে প্রশ্ন করুন
                         </Link>
                       </div>
                       <p className="text-sm font-noto-bengali opacity-80">
-                        প্রশ্ন করলেই কিনতে হবে না। চাইলে পরের ফ্রি অধ্যায় পড়ে তারপর সিদ্ধান্ত নিন।
+                        {GATE_LINE} প্রশ্ন করলেই কিনতে হবে না। চাইলে পরের ফ্রি অধ্যায় পড়ে তারপর সিদ্ধান্ত নিন।
                       </p>
                     </div>
                   </section>
@@ -523,6 +526,9 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
 
                   <Link
                     href={orderWhatsAppUrl("বই")}
+                    data-place="বই-অধ্যায়-অর্ডার"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="min-h-[44px] inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-royal text-charcoal font-bold text-sm sm:text-base font-noto-bengali hover:bg-gold-soft transition-colors"
                   >
                     <span>সম্পূর্ণ বই ও ৩ অ্যাপ নিন — ৳{toBnNumberString(BUNDLE_PRICE, false)}</span>
@@ -567,9 +573,12 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                     </p>
                     <Link
                       href={orderWhatsAppUrl("বই")}
+                      data-place="বই-SOS-অর্ডার"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-royal text-charcoal font-bold text-sm sm:text-base font-noto-bengali hover:bg-gold-soft transition-colors"
                     >
-                      <span>সম্পূর্ণ সিস্টেম আনলক করুন — ৳৩৬৯</span>
+                      <span>WhatsApp-এ অর্ডার করুন — ৳৩৬৯</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -633,13 +642,19 @@ export function BookPreviewReader({ mode = "full" }: BookPreviewReaderProps) {
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
                       <Link
                         href={orderWhatsAppUrl("বই")}
+                        data-place="বই-লকড-অর্ডার"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gold-royal text-charcoal font-bold text-base font-noto-bengali hover:bg-gold-soft transition-colors luxe-cta-shimmer luxe-cta-auto-shimmer"
                       >
-                        <span>এখনই সম্পূর্ণ বান্ডেল নিন — ৳৩৬৯</span>
+                        <span>WhatsApp-এ অর্ডার করুন — ৳৩৬৯</span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                       <Link
                         href={giftWhatsAppUrl("বই")}
+                        data-place="বই-লকড-উপহার"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-gold-royal/50 text-gold-glow font-bold text-sm sm:text-base font-noto-bengali hover:bg-white/10 transition-colors"
                       >
                         <span>প্রিয়জনকে উপহার দিন</span>

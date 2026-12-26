@@ -22,6 +22,8 @@ interface CTAButtonProps {
   noShimmer?: boolean;
   className?: string;
   ariaLabel?: string;
+  /** analytics-এ বোতামের জায়গা আলাদা চিহ্নিত করতে (data-place)। */
+  dataPlace?: string;
 }
 
 /**
@@ -93,6 +95,7 @@ export function CTAButton({
   noShimmer = false,
   className,
   ariaLabel,
+  dataPlace,
 }: CTAButtonProps) {
   // Remove the shimmer class if caller opted out (variant="luxe" includes it by default).
   let variantClasses =
@@ -136,6 +139,10 @@ export function CTAButton({
         href={href}
         className={baseClasses}
         aria-label={ariaLabel}
+        data-place={dataPlace}
+        {...(href.includes("wa.me/")
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
         {...motionProps}
       >
         {content}

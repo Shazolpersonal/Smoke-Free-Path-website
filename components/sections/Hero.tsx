@@ -83,6 +83,7 @@ export function Hero() {
                 href="/book/"
                 size="lg"
                 noShimmer
+                dataPlace="হোম-ফ্রি"
                 className="min-h-[3.5rem] w-full sm:w-auto sm:min-w-[20rem]"
               >
                 ফ্রি গাইড দেখুন →
@@ -95,16 +96,16 @@ export function Hero() {
 
             <div className="mt-1 flex flex-col items-center lg:items-start">
               <a
-                href={orderWhatsAppUrl("হোম")} data-place="হোম"
+                href={orderWhatsAppUrl("হোম")} data-place="হোম-অর্ডার"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp-এ সম্পূর্ণ প্যাকেজ অর্ডার করুন"
-                className="inline-flex min-h-[44px] items-center font-hind-siliguri text-[15px] font-medium text-gold-glow underline underline-offset-4 transition-colors hover:text-white-pure focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal"
+                className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border-2 border-gold-royal/70 px-6 py-3 font-hind-siliguri text-base font-bold text-gold-glow transition-colors hover:bg-white-pure/10 hover:text-white-pure focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-royal sm:w-auto sm:min-w-[20rem]"
               >
-                WhatsApp-এ অর্ডার করুন →
+                WhatsApp-এ অর্ডার করুন — ৳৩৬৯
               </a>
               <p className="max-w-[26rem] font-noto-bengali text-sm leading-[1.6] text-ink-on-dark-muted">
-                বোতামে চাপ দিলে টাকা কাটবে না — আগে WhatsApp-এ কথা হবে,
+                আগে WhatsApp-এ বার্তা, তারপর পেমেন্ট নম্বরে টাকা — বোতামে চাপ দিলেই টাকা কাটবে না,
                 সিদ্ধান্ত আপনার। আপনার পরিচয় গোপন থাকবে।
               </p>
               <a

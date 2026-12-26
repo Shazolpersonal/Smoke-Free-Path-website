@@ -94,7 +94,7 @@ export const HOME_SECTIONS_EN = {
       label: "Read Refund Policy",
       href: "/policy/refund",
     },
-    deliveryLine: "After payment is matched, the book and apps usually arrive within 6 hours by both email and WhatsApp. I will personally confirm delivery on WhatsApp.",
+    deliveryLine: "First a WhatsApp message, then payment to the payment number, then TrxID or a screenshot (either one) for verification, then delivery — 9am–11pm, within 1 hour of payment verification, on WhatsApp.",
   },
   reviews: {
     heading: "Early Reader Reflections",
@@ -344,7 +344,7 @@ export const copyEn = {
     secondaryCta: HOME_SECTIONS_EN.finalCta.secondaryCta.label,
     microtext: "৳369 · One-time · Lifetime Access",
     deliveryNote:
-      "After payment is matched, delivery usually arrives within 6 hours by both email and WhatsApp. Shazol Islam will personally confirm on WhatsApp.",
+      "First a WhatsApp message, then payment to the payment number, then TrxID or a screenshot (either one) for verification, then delivery — 9am–11pm, within 1 hour of payment verification, on WhatsApp.",
     whatsappLine: HOME_SECTIONS_EN.hero.whatsappLine,
   },
 
